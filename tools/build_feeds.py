@@ -360,8 +360,9 @@ def build_llms(events):
                  "info@creartbox.nyc."
                  % ("It plays" if one else "They all play",
                     "master" if one else "masters", p["cd"], p["vinyl"]))
-        L.append("")
-        L.append("Not every record is sold as a disc; the ones that are say so below.")
+        if any(not r.get("formats", ["cd"]) for r in recs["records"]):
+            L.append("")
+            L.append("Not every record is sold as a disc; the ones that are say so below.")
         L.append("")
         for r in recs["records"]:
             n = len(r["tracks"])

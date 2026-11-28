@@ -37,7 +37,11 @@ PAGE = "discography.html"
 
 TITLE = "Recordings - CreArtBox &#183; Discography"
 
-WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
+WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six",
+         7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven",
+         12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen",
+         16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen",
+         20: "Twenty"}
 
 
 def count_word(n):
@@ -59,7 +63,13 @@ def describe(recs):
         return "The record CreArtBox has made: %s, %s. %s" % (
             esc(r["title"]), esc(r["composerLine"]), tail)
     names = [esc(r["title"]) for r in recs]
-    which = ", ".join(names[:-1]) + " and " + names[-1]
+    # a description is a sentence, not an inventory: past a handful the
+    # list stops telling anyone anything and only burns the 160 or so
+    # characters a result page will show
+    if len(names) > 4:
+        which = ", ".join(names[:4]) + " and %d more" % (len(names) - 4)
+    else:
+        which = ", ".join(names[:-1]) + " and " + names[-1]
     return "The %s records CreArtBox has made: %s. %s" % (
         count_word(len(recs)).lower(), which, tail)
 
@@ -137,10 +147,15 @@ def record_block(rec, data):
         facts.append(("Played by", esc(rec["performers"])))
     if rec.get("engineer"):
         facts.append(("Sound", esc(rec["engineer"])))
+    if rec.get("producer"):
+        facts.append(("Producer", esc(rec["producer"])))
     n = len(rec["tracks"])
     facts.append(("Running time", esc(rec["totalTime"])
                   + " &#183; %d %s" % (n, "track" if n == 1 else "tracks")))
-    facts.append(("Streaming", esc(rec["format"]) + ", the master itself &#183; "
+    # "the master itself" is the whole promise of the page, so it is only
+    # said where it is true: a record served from the CD transfer says so.
+    what = "the CD transfer" if rec.get("source") == "cd" else "the master itself"
+    facts.append(("Streaming", esc(rec["format"]) + ", " + what + " &#183; "
                   + esc(megabytes(rec["bytes"])) + " in all"))
     fact_rows = "".join(
         '<li><span class="rec-f-h">%s</span><span class="rec-f-v">%s</span></li>' % (h, v)
@@ -152,6 +167,18 @@ def record_block(rec, data):
     vinyl_note = ""
     if rec.get("vinylNote"):
         vinyl_note = '\n          <p class="rec-vinyl-note">%s</p>' % esc(rec["vinylNote"])
+
+    # A record whose tracklist never says where or when it was recorded
+    # gets no line about it. An empty caption is better than one invented.
+    tagline = ""
+    if rec.get("coverTag"):
+        tagline = '\n        <span class="rec-tag">%s</span>' % esc(rec["coverTag"])
+
+    # whoever took the picture on the sleeve gets their line
+    photo = ""
+    if rec.get("coverPhoto"):
+        photo = ('\n        <span class="rec-photo">Cover photograph: %s</span>'
+                 % esc(rec["coverPhoto"]))
 
     quiet = ""
     if not rec.get("audio"):
@@ -190,7 +217,7 @@ def record_block(rec, data):
         '      <div class="rec-cover">\n'
         '        <img src="assets/img/records/{slug}-600.jpg" width="600" height="600"\n'
         '             alt="Cover of {title}" loading="lazy">\n'
-        '        <span class="rec-tag">{tag}</span>\n'
+        '{tagline}{photo}\n'
         '      </div>\n'
         '      <div class="rec-body">\n'
         '        <h3 class="rec-t">{title}</h3>\n'
@@ -202,7 +229,7 @@ def record_block(rec, data):
         '{buy}'
         '      </div>\n'
         '    </article>\n'
-    ).format(slug=esc(rec["slug"]), title=esc(rec["title"]),
+    ).format(photo=photo, tagline=tagline, slug=esc(rec["slug"]), title=esc(rec["title"]),
              sub=esc(rec["composerLine"]), tag=esc(rec.get("coverTag", "")),
              facts=fact_rows, recorded=recorded, quiet=quiet,
              tracks=track_rows(rec), buy=buy)
@@ -237,7 +264,7 @@ TEMPLATE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..700;1,300..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=196">
+<link rel="stylesheet" href="assets/styles.css?v=197">
 <script id="cb-theme-init">document.documentElement.setAttribute("data-theme","dark");</script>
 </head>
 <body>
@@ -338,10 +365,10 @@ TEMPLATE = """<!doctype html>
       </div>
       <div>
         <p class="body">{countw} {noun}, {tracks} tracks, and what plays here is the
-        master: the uncompressed studio file, note for note, not a copy squeezed
-        down for streaming. Give it a moment to load. The player then follows you
-        around the site, so you can start something here and keep listening while
-        you read something else.</p>
+        studio file itself: uncompressed, note for note, not a copy squeezed down
+        for streaming. Each record says below exactly what it is serving you. Give
+        it a moment to load. The player then follows you around the site, so you
+        can start something here and keep listening while you read something else.</p>
         <p class="body" style="margin-top:14px">A track is between {small} and {big},
         which is the price of hearing it properly. Each one says its size below.
         On a phone, wait for Wi-Fi.</p>

@@ -8002,3 +8002,11 @@ html.after-curtain .tn-after { display: block; }
 .track-mb { display: block; font-size: .72rem; opacity: .62; margin-top: 2px; }
 .audio-dock.is-loading .ad-fill { opacity: .45; }
 .audio-dock.is-loading .ad-time { color: var(--accent); }
+.rec-photo {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-size: .68rem;
+  letter-spacing: .04em;
+  color: var(--quiet);
+}

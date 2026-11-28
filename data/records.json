@@ -3,14 +3,19 @@
   "The records CreArtBox has made, read by tools/build_discography.py and",
   "by tools/build_seo.py. Edit this, never discography.html.",
   "",
-  "Every field here is taken from the Tracklist.txt that sits beside the",
-  "masters in Bunny, or off the cover itself. Nothing is invented: if a",
-  "player is not named on the tracklist, the player is not named here.",
+  "Built from the Tracklist.txt that sits beside each set of masters in",
+  "Bunny: the works, the timings, the players, the engineer and where it",
+  "was recorded all come from there. Nothing is invented.",
   "",
   "Each track's url is the master itself, streamed from the CDN, which is",
   "the point of the page: lossless, not a compressed copy. The paths hold",
   "decomposed accents (Fernandez is spelled with a combining acute), so",
-  "they are stored here already percent-encoded. Do not retype them."
+  "they are stored here already percent-encoded. Do not retype them: every",
+  "one of them was confirmed with a request to the CDN before it landed",
+  "here.",
+  "",
+  "formats says which discs a record is actually sold as. A record with an",
+  "empty list gets no buy buttons and no offers in the structured data."
  ],
  "prices": {
   "cd": 15,
@@ -21,24 +26,451 @@
  "orderTo": "info@creartbox.nyc",
  "records": [
   {
-   "slug": "noctum",
+   "slug": "bach-goldberg-variations-selection",
+   "live": true,
+   "title": "Bach · Goldberg Variations (selection)",
+   "subtitle": "Recorded live in New York, 10 December 2023 (Circle Noir, Part II)",
+   "composerLine": "Johann Sebastian Bach · Goldberg Variations (selection)",
+   "coverTag": "Circle Noir, Part II",
+   "performers": "Harriet Langley, violin · Matthew Cohen, viola · Julia Yang, cello · Guillermo Laporta, flute · Josefina Urraca, piano",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "Recorded live in New York, 10 December 2023 (Circle Noir, Part II)",
+   "sourceNote": "Transferred from the video of the concert, which is the only recording of that night: the file you hear is lossless, the source it came from was not.",
+   "coverPhoto": "",
+   "totalTime": "64:46",
+   "format": "24-bit / 48 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd",
+    "vinyl"
+   ],
+   "vinylNote": "",
+   "bytes": 1119025764,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "Arvo Pärt",
+     "work": "Pari Intervallo",
+     "movement": "",
+     "duration": "5:53",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bach%20-%20Goldberg%20Variations%20%28selection%29/01%20Pa%CC%88rt%20-%20Pari%20Intervallo.wav",
+     "bytes": 101686278
+    },
+    {
+     "n": 2,
+     "composer": "Johann Sebastian Bach",
+     "work": "Goldberg Variations, BWV 988 (selection)",
+     "movement": "",
+     "duration": "14:07",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bach%20-%20Goldberg%20Variations%20%28selection%29/02%20Bach%20-%20Goldberg%20Variations%2C%20BWV%20988%20%28selection%29.wav",
+     "bytes": 243878790
+    },
+    {
+     "n": 3,
+     "composer": "Wolfgang Amadeus Mozart",
+     "work": "Flute Quartet in D major, K. 285",
+     "movement": "",
+     "duration": "12:01",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bach%20-%20Goldberg%20Variations%20%28selection%29/03%20Mozart%20-%20Flute%20Quartet%20in%20D%20major%2C%20K.%20285.wav",
+     "bytes": 207547302
+    },
+    {
+     "n": 4,
+     "composer": "Antonio Vivaldi",
+     "work": "Flute Concerto in G minor, RV 439 “La Notte”",
+     "movement": "",
+     "duration": "8:37",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bach%20-%20Goldberg%20Variations%20%28selection%29/04%20Vivaldi%20-%20Flute%20Concerto%20in%20G%20minor%2C%20RV%20439%20La%20Notte.wav",
+     "bytes": 148950534
+    },
+    {
+     "n": 5,
+     "composer": "Claude Debussy",
+     "work": "Petite suite, L. 65 (transcr. for flute and piano quartet)",
+     "movement": "",
+     "duration": "14:06",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bach%20-%20Goldberg%20Variations%20%28selection%29/05%20Debussy%20-%20Petite%20suite%2C%20L.%2065.wav",
+     "bytes": 243585606
+    },
+    {
+     "n": 6,
+     "composer": "Hannah Selin",
+     "work": "Dream Journal",
+     "movement": "",
+     "duration": "10:02",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bach%20-%20Goldberg%20Variations%20%28selection%29/06%20Selin%20-%20Dream%20Journal.wav",
+     "bytes": 173377254
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "slug": "brahms-piano-quartet-no-3",
+   "live": true,
+   "title": "Brahms · Piano Quartet No. 3",
+   "subtitle": "Recorded live at The DiMenna Center, New York, 17 October 2025",
+   "composerLine": "Johannes Brahms · Piano Quartet No. 3 in C minor, Op. 60",
+   "coverTag": "Live · 2025",
+   "performers": "Josefina Urraca, piano · Emma Frucht, violin · Matthew Cohen, viola · Julia Yang, cello · Guillermo Laporta, flute",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "Recorded live at The DiMenna Center, New York, 17 October 2025",
+   "sourceNote": "",
+   "coverPhoto": "Leila Abboud / Pexels",
+   "totalTime": "41:44",
+   "format": "24-bit / 48 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd",
+    "vinyl"
+   ],
+   "vinylNote": "",
+   "bytes": 721129172,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "Devin Cholodenko",
+     "work": "Twilight at Dawn",
+     "movement": "",
+     "duration": "5:59",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Brahms%20-%20Piano%20Quartet%20No.%203/01%20Cholodenko%20-%20Twilight%20at%20Dawn.wav",
+     "bytes": 103470584
+    },
+    {
+     "n": 2,
+     "composer": "Johannes Brahms",
+     "work": "Piano Quartet No. 3 in C minor, Op. 60",
+     "movement": "I. Allegro non troppo",
+     "duration": "13:42",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Brahms%20-%20Piano%20Quartet%20No.%203/02%20Brahms%20-%20Piano%20Quartet%20No.%203%20in%20C%20minor%2C%20Op.%2060%20-%20I.%20Allegro%20non%20troppo.wav",
+     "bytes": 236777346
+    },
+    {
+     "n": 3,
+     "composer": "Johannes Brahms",
+     "work": "Piano Quartet No. 3 in C minor, Op. 60",
+     "movement": "IV. Finale. Allegro comodo",
+     "duration": "9:08",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Brahms%20-%20Piano%20Quartet%20No.%203/03%20Brahms%20-%20Piano%20Quartet%20No.%203%20in%20C%20minor%2C%20Op.%2060%20-%20IV.%20Finale.%20Allegro%20comodo.wav",
+     "bytes": 157748008
+    },
+    {
+     "n": 4,
+     "composer": "Maurice Ravel",
+     "work": "Ma mère l’Oye (arr. Guillermo Laporta)",
+     "movement": "I. Pavane de la Belle au bois dormant",
+     "duration": "1:42",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Brahms%20-%20Piano%20Quartet%20No.%203/04%20Ravel%20-%20Ma%20me%CC%80re%20l%27Oye%20-%20I.%20Pavane%20de%20la%20Belle%20au%20bois%20dormant.wav",
+     "bytes": 29396014
+    },
+    {
+     "n": 5,
+     "composer": "Maurice Ravel",
+     "work": "Ma mère l’Oye (arr. Guillermo Laporta)",
+     "movement": "III. Laideronnette, impératrice des pagodes",
+     "duration": "3:22",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Brahms%20-%20Piano%20Quartet%20No.%203/05%20Ravel%20-%20Ma%20me%CC%80re%20l%27Oye%20-%20III.%20Laideronnette%2C%20impe%CC%81ratrice%20des%20pagodes.wav",
+     "bytes": 58310650
+    },
+    {
+     "n": 6,
+     "composer": "Maurice Ravel",
+     "work": "Ma mère l’Oye (arr. Guillermo Laporta)",
+     "movement": "IV. Les entretiens de la Belle et de la Bête",
+     "duration": "4:17",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Brahms%20-%20Piano%20Quartet%20No.%203/06%20Ravel%20-%20Ma%20me%CC%80re%20l%27Oye%20-%20IV.%20Les%20entretiens%20de%20la%20Belle%20et%20de%20la%20Be%CC%82te.wav",
+     "bytes": 74160036
+    },
+    {
+     "n": 7,
+     "composer": "Maurice Ravel",
+     "work": "Ma mère l’Oye (arr. Guillermo Laporta)",
+     "movement": "V. Le jardin féerique",
+     "duration": "3:33",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Brahms%20-%20Piano%20Quartet%20No.%203/07%20Ravel%20-%20Ma%20me%CC%80re%20l%27Oye%20-%20V.%20Le%20jardin%20fe%CC%81erique.wav",
+     "bytes": 61266534
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "slug": "bruch-8-pieces-op-83",
+   "live": true,
+   "title": "Bruch · 8 Pieces Op. 83",
+   "subtitle": "Recorded live at the 7th CreArt Music Festival, New York, 7 December 2023 (Echoes of Solitude)",
+   "composerLine": "Max Bruch · 8 Pieces, Op. 83",
+   "coverTag": "Echoes of Solitude",
+   "performers": "Guillermo Laporta, flute · Matthew Cohen, viola · Josefina Urraca, piano",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "Recorded live at the 7th CreArt Music Festival, New York, 7 December 2023 (Echoes of Solitude)",
+   "sourceNote": "Transferred from the video of the concert, which is the only recording of that night: the file you hear is lossless, the source it came from was not.",
+   "coverPhoto": "",
+   "totalTime": "64:40",
+   "format": "24-bit / 48 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd",
+    "vinyl"
+   ],
+   "vinylNote": "",
+   "bytes": 1117327818,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "Max Bruch",
+     "work": "8 Pieces, Op. 83 (transcr. for flute, viola and piano)",
+     "movement": "",
+     "duration": "23:48",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bruch%20-%208%20Pieces%20Op.%2083/01%20Bruch%20-%208%20Pieces%2C%20Op.%2083.wav",
+     "bytes": 411297510
+    },
+    {
+     "n": 2,
+     "composer": "Richard Strauss",
+     "work": "Morgen!, Op. 27 No. 4",
+     "movement": "",
+     "duration": "4:35",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bruch%20-%208%20Pieces%20Op.%2083/02%20Strauss%20-%20Morgen%21%2C%20Op.%2027%20No.%204.wav",
+     "bytes": 79318758
+    },
+    {
+     "n": 3,
+     "composer": "Michel van der Aa",
+     "work": "Rekindle",
+     "movement": "",
+     "duration": "9:36",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bruch%20-%208%20Pieces%20Op.%2083/03%20Van%20der%20Aa%20-%20Rekindle.wav",
+     "bytes": 165973638
+    },
+    {
+     "n": 4,
+     "composer": "Claude Debussy",
+     "work": "Sonata, L. 137 (transcr. for flute, viola and piano)",
+     "movement": "I. Pastorale. Lento, dolce rubato",
+     "duration": "7:42",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bruch%20-%208%20Pieces%20Op.%2083/04%20Debussy%20-%20Sonata%2C%20L.%20137%20-%20I.%20Pastorale.wav",
+     "bytes": 132912102
+    },
+    {
+     "n": 5,
+     "composer": "Claude Debussy",
+     "work": "Sonata, L. 137 (transcr. for flute, viola and piano)",
+     "movement": "II. Interlude. Tempo di minuetto",
+     "duration": "6:18",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bruch%20-%208%20Pieces%20Op.%2083/05%20Debussy%20-%20Sonata%2C%20L.%20137%20-%20II.%20Interlude.wav",
+     "bytes": 108944742
+    },
+    {
+     "n": 6,
+     "composer": "Claude Debussy",
+     "work": "Sonata, L. 137 (transcr. for flute, viola and piano)",
+     "movement": "III. Finale. Allegro moderato ma risoluto",
+     "duration": "5:20",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bruch%20-%208%20Pieces%20Op.%2083/06%20Debussy%20-%20Sonata%2C%20L.%20137%20-%20III.%20Finale.wav",
+     "bytes": 92243910
+    },
+    {
+     "n": 7,
+     "composer": "Nathan Schram",
+     "work": "Hear Now Berlin",
+     "movement": "",
+     "duration": "7:20",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Bruch%20-%208%20Pieces%20Op.%2083/07%20Schram%20-%20Hear%20Now%20Berlin.wav",
+     "bytes": 126637158
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "slug": "couperin-concerts-royaux",
+   "live": true,
+   "title": "Couperin · Concerts royaux",
+   "subtitle": "Recorded live at the CreArt Music Festival, New York, 9 December 2023 (Mountains we love to climb)",
+   "composerLine": "François Couperin · Les barricades mystérieuses · Concerts royaux (selection) / Hannah Selin · Chesapeake / Wolfgang Amadeus Mozart · Flute Quartet in D major, K. 285 / Antonio Vivaldi · Flute Concerto “La Notte”",
+   "coverTag": "Mountains we love to climb",
+   "performers": "Harriet Langley, violin · Matthew Cohen, viola · Julia Yang, cello · Guillermo Laporta, flute · Josefina Urraca, piano",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "Recorded live at the CreArt Music Festival, New York, 9 December 2023 (Mountains we love to climb)",
+   "sourceNote": "Transferred from the video of the concert, which is the only recording of that night: the file you hear is lossless, the source it came from was not.",
+   "coverPhoto": "",
+   "totalTime": "61:00",
+   "format": "24-bit / 48 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd",
+    "vinyl"
+   ],
+   "vinylNote": "",
+   "bytes": 1054076442,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "François Couperin",
+     "work": "Les barricades mystérieuses",
+     "movement": "",
+     "duration": "3:40",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/01%20Couperin%20-%20Les%20barricades%20myste%CC%81rieuses.wav",
+     "bytes": 63356646
+    },
+    {
+     "n": 2,
+     "composer": "Hannah Selin",
+     "work": "Chesapeake",
+     "movement": "",
+     "duration": "11:19",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/02%20Selin%20-%20Chesapeake.wav",
+     "bytes": 195680262
+    },
+    {
+     "n": 3,
+     "composer": "Wolfgang Amadeus Mozart",
+     "work": "Flute Quartet in D major, K. 285",
+     "movement": "",
+     "duration": "12:18",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/03%20Mozart%20-%20Flute%20Quartet%20in%20D%20major%2C%20K.%20285.wav",
+     "bytes": 212535174
+    },
+    {
+     "n": 4,
+     "composer": "Antonio Vivaldi",
+     "work": "Flute Concerto in G minor, RV 439 “La Notte”",
+     "movement": "",
+     "duration": "8:52",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/04%20Vivaldi%20-%20Flute%20Concerto%20in%20G%20minor%2C%20RV%20439%20La%20Notte.wav",
+     "bytes": 153117606
+    },
+    {
+     "n": 5,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "I",
+     "duration": "2:04",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/05%20Couperin%20-%20Concerts%20royaux%20-%20I.wav",
+     "bytes": 35712102
+    },
+    {
+     "n": 6,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "II",
+     "duration": "1:50",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/06%20Couperin%20-%20Concerts%20royaux%20-%20II.wav",
+     "bytes": 31622502
+    },
+    {
+     "n": 7,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "III",
+     "duration": "1:05",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/07%20Couperin%20-%20Concerts%20royaux%20-%20III.wav",
+     "bytes": 18662502
+    },
+    {
+     "n": 8,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "IV",
+     "duration": "2:08",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/08%20Couperin%20-%20Concerts%20royaux%20-%20IV.wav",
+     "bytes": 36720102
+    },
+    {
+     "n": 9,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "V",
+     "duration": "3:29",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/09%20Couperin%20-%20Concerts%20royaux%20-%20V.wav",
+     "bytes": 60163302
+    },
+    {
+     "n": 10,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "VI",
+     "duration": "2:31",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/10%20Couperin%20-%20Concerts%20royaux%20-%20VI.wav",
+     "bytes": 43459302
+    },
+    {
+     "n": 11,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "VII",
+     "duration": "2:50",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/11%20Couperin%20-%20Concerts%20royaux%20-%20VII.wav",
+     "bytes": 48902502
+    },
+    {
+     "n": 12,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "VIII",
+     "duration": "2:13",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/12%20Couperin%20-%20Concerts%20royaux%20-%20VIII.wav",
+     "bytes": 38246502
+    },
+    {
+     "n": 13,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "IX",
+     "duration": "2:44",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/13%20Couperin%20-%20Concerts%20royaux%20-%20IX.wav",
+     "bytes": 47088102
+    },
+    {
+     "n": 14,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "X",
+     "duration": "1:30",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/14%20Couperin%20-%20Concerts%20royaux%20-%20X.wav",
+     "bytes": 26035302
+    },
+    {
+     "n": 15,
+     "composer": "François Couperin",
+     "work": "Concerts royaux (selection)",
+     "movement": "XI",
+     "duration": "2:29",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Couperin%20-%20Concerts%20royaux/15%20Couperin%20-%20Concerts%20royaux%20-%20XI.wav",
+     "bytes": 42774534
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "slug": "fernandez-noctum",
    "live": false,
-   "title": "Noctum",
-   "subtitle": "Music from the opera",
-   "composerLine": "Marcos Fernández",
-   "year": "2012–2013",
-   "coverTag": "Music from the opera",
+   "title": "Fernández · Noctum",
+   "subtitle": "Music from the opera Noctum (2012–2013)",
+   "composerLine": "Marcos Fernández · Noctum",
+   "coverTag": "2012–2013",
    "performers": "CreArtBox",
    "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
    "recordedNote": "",
+   "sourceNote": "The only surviving source for this music is a 320 kbps master, so this transfer is as close to the original as there is.",
+   "coverPhoto": "",
    "totalTime": "61:10",
+   "format": "24-bit / 44.1 kHz WAV",
    "audio": true,
+   "formats": [
+    "cd",
+    "vinyl"
+   ],
    "vinylNote": "",
+   "bytes": 971058834,
    "tracks": [
     {
      "n": 1,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Obertura",
      "duration": "6:00",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/01%20Ferna%CC%81ndez%20-%20Noctum%20-%20Obertura.wav",
@@ -47,7 +479,7 @@
     {
      "n": 2,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Mundo de Ëlhua",
      "duration": "4:52",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/02%20Ferna%CC%81ndez%20-%20Noctum%20-%20Mundo%20de%20E%CC%88lhua.wav",
@@ -56,7 +488,7 @@
     {
      "n": 3,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Oración a la luna",
      "duration": "3:29",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/03%20Ferna%CC%81ndez%20-%20Noctum%20-%20Oracio%CC%81n%20a%20la%20luna.wav",
@@ -65,7 +497,7 @@
     {
      "n": 4,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Robo de la luna",
      "duration": "6:00",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/04%20Ferna%CC%81ndez%20-%20Noctum%20-%20Robo%20de%20la%20luna.wav",
@@ -74,7 +506,7 @@
     {
      "n": 5,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Despertar de Ëlhua",
      "duration": "2:20",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/05%20Ferna%CC%81ndez%20-%20Noctum%20-%20Despertar%20de%20E%CC%88lhua.wav",
@@ -83,7 +515,7 @@
     {
      "n": 6,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Seres del aire",
      "duration": "3:30",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/06%20Ferna%CC%81ndez%20-%20Noctum%20-%20Seres%20del%20aire.wav",
@@ -92,7 +524,7 @@
     {
      "n": 7,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Experimento de Erebo",
      "duration": "0:54",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/07%20Ferna%CC%81ndez%20-%20Noctum%20-%20Experimento%20de%20Erebo.wav",
@@ -101,7 +533,7 @@
     {
      "n": 8,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Mundo del agua",
      "duration": "11:47",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/08%20Ferna%CC%81ndez%20-%20Noctum%20-%20Mundo%20del%20agua.wav",
@@ -110,7 +542,7 @@
     {
      "n": 9,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Agobio de Ëlhua",
      "duration": "2:00",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/09%20Ferna%CC%81ndez%20-%20Noctum%20-%20Agobio%20de%20E%CC%88lhua.wav",
@@ -119,7 +551,7 @@
     {
      "n": 10,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Mundo teriaco",
      "duration": "11:36",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/10%20Ferna%CC%81ndez%20-%20Noctum%20-%20Mundo%20teriaco.wav",
@@ -128,7 +560,7 @@
     {
      "n": 11,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Aria del recuerdo",
      "duration": "4:44",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/11%20Ferna%CC%81ndez%20-%20Noctum%20-%20Aria%20del%20recuerdo.wav",
@@ -137,50 +569,589 @@
     {
      "n": 12,
      "composer": "Marcos Fernández",
-     "work": "Noctum",
+     "work": "Noctum (music from the opera)",
      "movement": "Eclipse final",
      "duration": "3:56",
      "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ferna%CC%81ndez%20-%20Noctum/12%20Ferna%CC%81ndez%20-%20Noctum%20-%20Eclipse%20final.wav",
      "bytes": 62532492
     }
    ],
-   "format": "24-bit / 44.1 kHz WAV",
-   "bytes": 971058834,
-   "sourceNote": "The only surviving source for this music is a 320 kbps master, so this transfer is as close to the original as there is.",
+   "source": "master"
+  },
+  {
+   "slug": "franck-violin-sonata",
+   "live": true,
+   "title": "Franck · Violin Sonata",
+   "subtitle": "Recorded live at The DiMenna Center, New York, 6 February 2026",
+   "composerLine": "César Franck · Violin Sonata in A major",
+   "coverTag": "Live · 2026",
+   "performers": "Emilie-Anne Gendron, violin · Josefina Urraca, piano",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "Recorded live at The DiMenna Center, New York, 6 February 2026",
+   "sourceNote": "",
+   "coverPhoto": "Sam J / Pexels",
+   "totalTime": "60:53",
+   "format": "24-bit / 48 kHz WAV",
+   "audio": true,
    "formats": [
     "cd",
     "vinyl"
-   ]
-  },
-  {
-   "slug": "couperin-concerts-royaux",
-   "live": true,
-   "title": "Couperin · Concerts royaux",
-   "subtitle": "Live in New York, 2023",
-   "composerLine": "François Couperin",
-   "year": "2023",
-   "coverTag": "Live in New York · 2023",
-   "performers": "CreArtBox",
-   "engineer": "",
-   "recordedNote": "Recorded live at Culture Lab LIC, New York, on 9 December 2023, at the concert Mountains we love to climb, part of the CreArt Music Festival.",
-   "sourceNote": "The cover is the album from that night, which also held Couperin's Barricades mystérieuses, Hannah Selin's Chesapeake, Mozart's K. 285 and Vivaldi's La Notte. This is the Concerts royaux from it.",
-   "totalTime": "24:50",
-   "format": "24-bit / 48 kHz WAV",
-   "audio": true,
-   "formats": [],
+   ],
    "vinylNote": "",
-   "bytes": 429385734,
+   "bytes": 1052131362,
    "tracks": [
     {
      "n": 1,
-     "composer": "François Couperin",
-     "work": "Concerts royaux",
-     "movement": "selection",
-     "duration": "24:50",
-     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/_to_delete/Couperin%2005%20sin%20dividir/master%2005%20Couperin%20-%20Concerts%20royaux%20%28selection%29.wav",
-     "bytes": 429385734
+     "composer": "Lili Boulanger",
+     "work": "Nocturne",
+     "movement": "",
+     "duration": "4:03",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Franck%20-%20Violin%20Sonata/01%20Boulanger%20-%20Nocturne.wav",
+     "bytes": 69965412
+    },
+    {
+     "n": 2,
+     "composer": "Ludwig van Beethoven",
+     "work": "Violin Sonata No. 2 in A major, Op. 12 No. 2",
+     "movement": "I. Allegro vivace",
+     "duration": "7:17",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Franck%20-%20Violin%20Sonata/02%20Beethoven%20-%20Violin%20Sonata%20No.%202%20in%20A%20major%2C%20Op.%2012%20No.%202%20-%20I.%20Allegro%20vivace.wav",
+     "bytes": 125951420
+    },
+    {
+     "n": 3,
+     "composer": "Ludwig van Beethoven",
+     "work": "Violin Sonata No. 2 in A major, Op. 12 No. 2",
+     "movement": "II. Andante, più tosto allegretto",
+     "duration": "5:30",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Franck%20-%20Violin%20Sonata/03%20Beethoven%20-%20Violin%20Sonata%20No.%202%20in%20A%20major%2C%20Op.%2012%20No.%202%20-%20II.%20Andante%2C%20piu%CC%80%20tosto%20allegretto.wav",
+     "bytes": 95134536
+    },
+    {
+     "n": 4,
+     "composer": "Ludwig van Beethoven",
+     "work": "Violin Sonata No. 2 in A major, Op. 12 No. 2",
+     "movement": "III. Allegro piacevole",
+     "duration": "5:10",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Franck%20-%20Violin%20Sonata/04%20Beethoven%20-%20Violin%20Sonata%20No.%202%20in%20A%20major%2C%20Op.%2012%20No.%202%20-%20III.%20Allegro%20piacevole.wav",
+     "bytes": 89189394
+    },
+    {
+     "n": 5,
+     "composer": "György Kurtág",
+     "work": "Tre pezzi, Op. 14e",
+     "movement": "",
+     "duration": "8:45",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Franck%20-%20Violin%20Sonata/05%20Kurta%CC%81g%20-%20Tre%20pezzi%2C%20Op.%2014e.wav",
+     "bytes": 151146730
+    },
+    {
+     "n": 6,
+     "composer": "César Franck",
+     "work": "Violin Sonata in A major",
+     "movement": "I. Allegretto ben moderato",
+     "duration": "6:57",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Franck%20-%20Violin%20Sonata/06%20Franck%20-%20Violin%20Sonata%20in%20A%20major%20-%20I.%20Allegretto%20ben%20moderato.wav",
+     "bytes": 119956226
+    },
+    {
+     "n": 7,
+     "composer": "César Franck",
+     "work": "Violin Sonata in A major",
+     "movement": "II. Allegro",
+     "duration": "8:38",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Franck%20-%20Violin%20Sonata/07%20Franck%20-%20Violin%20Sonata%20in%20A%20major%20-%20II.%20Allegro.wav",
+     "bytes": 149243082
+    },
+    {
+     "n": 8,
+     "composer": "César Franck",
+     "work": "Violin Sonata in A major",
+     "movement": "III. Recitativo-Fantasia. Ben moderato",
+     "duration": "7:52",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Franck%20-%20Violin%20Sonata/08%20Franck%20-%20Violin%20Sonata%20in%20A%20major%20-%20III.%20Recitativo-Fantasia.%20Ben%20moderato.wav",
+     "bytes": 135815924
+    },
+    {
+     "n": 9,
+     "composer": "César Franck",
+     "work": "Violin Sonata in A major",
+     "movement": "IV. Allegretto poco mosso",
+     "duration": "6:42",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Franck%20-%20Violin%20Sonata/09%20Franck%20-%20Violin%20Sonata%20in%20A%20major%20-%20IV.%20Allegretto%20poco%20mosso.wav",
+     "bytes": 115728638
     }
-   ]
+   ],
+   "source": "master"
+  },
+  {
+   "slug": "granados-piano-quintet-op-49",
+   "live": true,
+   "title": "Granados · Piano Quintet Op. 49",
+   "subtitle": "Live recording",
+   "composerLine": "Enrique Granados · Piano Quintet in G minor, Op. 49",
+   "coverTag": "Live recording",
+   "performers": "Emilie-Anne Gendron, violin · Matthew Cohen, viola · Julia Yang, cello · Guillermo Laporta, flute · Josefina Urraca, piano",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "",
+   "sourceNote": "The 24-bit master of this one is written in a form browsers refuse to decode, so what plays here is the CD transfer. That is lossless too, at 16-bit and 44.1 kHz.",
+   "coverPhoto": "Kei Scampa / Pexels",
+   "totalTime": "15:22",
+   "format": "16-bit / 44.1 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd",
+    "vinyl"
+   ],
+   "vinylNote": "",
+   "bytes": 162641034,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "Enrique Granados",
+     "work": "Piano Quintet in G minor, Op. 49",
+     "movement": "I. Allegro",
+     "duration": "5:10",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Granados%20-%20Piano%20Quintet%20Op.%2049/_kunaki/01%20Granados%20-%20Piano%20Quintet%20in%20G%20minor%2C%20Op.%2049%20-%20I.%20Allegro.wav",
+     "bytes": 54684078
+    },
+    {
+     "n": 2,
+     "composer": "Enrique Granados",
+     "work": "Piano Quintet in G minor, Op. 49",
+     "movement": "II. Allegretto quasi andantino",
+     "duration": "5:30",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Granados%20-%20Piano%20Quintet%20Op.%2049/_kunaki/02%20Granados%20-%20Piano%20Quintet%20in%20G%20minor%2C%20Op.%2049%20-%20II.%20Allegretto%20quasi%20andantino.wav",
+     "bytes": 58212078
+    },
+    {
+     "n": 3,
+     "composer": "Enrique Granados",
+     "work": "Piano Quintet in G minor, Op. 49",
+     "movement": "III. Largo. Molto presto",
+     "duration": "4:42",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Granados%20-%20Piano%20Quintet%20Op.%2049/_kunaki/03%20Granados%20-%20Piano%20Quintet%20in%20G%20minor%2C%20Op.%2049%20-%20III.%20Largo.%20Molto%20presto.wav",
+     "bytes": 49744878
+    }
+   ],
+   "source": "cd"
+  },
+  {
+   "slug": "kowalsky-heart-meditation",
+   "live": true,
+   "title": "Kowalsky · Heart Meditation",
+   "subtitle": "Live recording",
+   "composerLine": "Annamaria Kowalsky · Heart Meditation",
+   "coverTag": "Live recording",
+   "performers": "CreArtBox",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "",
+   "sourceNote": "The 24-bit master of this one is written in a form browsers refuse to decode, so what plays here is the CD transfer. That is lossless too, at 16-bit and 44.1 kHz.",
+   "coverPhoto": "Evie Shaffer / Pexels",
+   "totalTime": "10:39",
+   "format": "16-bit / 44.1 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd"
+   ],
+   "vinylNote": "",
+   "bytes": 112719716,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "Annamaria Kowalsky",
+     "work": "Heart Meditation",
+     "movement": "",
+     "duration": "10:39",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Kowalsky%20-%20Heart%20Meditation/_kunaki/01%20Kowalsky%20-%20Heart%20Meditation.wav",
+     "bytes": 112719716
+    }
+   ],
+   "source": "cd"
+  },
+  {
+   "slug": "laporta-12-preludes",
+   "live": false,
+   "title": "Laporta · 12 Preludes",
+   "subtitle": "",
+   "composerLine": "Guillermo Laporta · 12 Preludes for flute and piano",
+   "coverTag": "",
+   "performers": "Guillermo Laporta, flute · Josefina Urraca, piano",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "",
+   "sourceNote": "",
+   "coverPhoto": "",
+   "totalTime": "39:07",
+   "format": "24-bit / 44.1 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd"
+   ],
+   "vinylNote": "",
+   "bytes": 622837176,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude I",
+     "duration": "3:08",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/01%20Laporta%20-%2012%20Preludes%20-%20Prelude%20I.wav",
+     "bytes": 49696926
+    },
+    {
+     "n": 2,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude II",
+     "duration": "4:10",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/02%20Laporta%20-%2012%20Preludes%20-%20Prelude%20II.wav",
+     "bytes": 66162804
+    },
+    {
+     "n": 3,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude III",
+     "duration": "2:32",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/03%20Laporta%20-%2012%20Preludes%20-%20Prelude%20III.wav",
+     "bytes": 40202364
+    },
+    {
+     "n": 4,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude IV",
+     "duration": "4:53",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/04%20Laporta%20-%2012%20Preludes%20-%20Prelude%20IV.wav",
+     "bytes": 77458044
+    },
+    {
+     "n": 5,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude V",
+     "duration": "2:10",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/05%20Laporta%20-%2012%20Preludes%20-%20Prelude%20V.wav",
+     "bytes": 34286622
+    },
+    {
+     "n": 6,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude VI",
+     "duration": "4:07",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/06%20Laporta%20-%2012%20Preludes%20-%20Prelude%20VI.wav",
+     "bytes": 65282214
+    },
+    {
+     "n": 7,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude VII",
+     "duration": "2:41",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/07%20Laporta%20-%2012%20Preludes%20-%20Prelude%20VII.wav",
+     "bytes": 42725598
+    },
+    {
+     "n": 8,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude VIII",
+     "duration": "4:42",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/08%20Laporta%20-%2012%20Preludes%20-%20Prelude%20VIII.wav",
+     "bytes": 74511462
+    },
+    {
+     "n": 9,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude IX",
+     "duration": "3:25",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/09%20Laporta%20-%2012%20Preludes%20-%20Prelude%20IX.wav",
+     "bytes": 54342588
+    },
+    {
+     "n": 10,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude X",
+     "duration": "2:14",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/10%20Laporta%20-%2012%20Preludes%20-%20Prelude%20X.wav",
+     "bytes": 35364774
+    },
+    {
+     "n": 11,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude XI",
+     "duration": "3:08",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/11%20Laporta%20-%2012%20Preludes%20-%20Prelude%20XI.wav",
+     "bytes": 49612254
+    },
+    {
+     "n": 12,
+     "composer": "Guillermo Laporta",
+     "work": "12 Preludes for flute and piano",
+     "movement": "Prelude XII",
+     "duration": "2:05",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Laporta%20-%2012%20Preludes/12%20Laporta%20-%2012%20Preludes%20-%20Prelude%20XII.wav",
+     "bytes": 33191526
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "slug": "nikolayeva-trio-op-18",
+   "live": true,
+   "title": "Nikolayeva · Trio Op. 18",
+   "subtitle": "Live recording",
+   "composerLine": "Tatiana Nikolayeva · Trio for flute, viola and piano, Op. 18",
+   "coverTag": "Live recording",
+   "performers": "Guillermo Laporta, flute · Matthew Cohen, viola · Josefina Urraca, piano",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "Nick Rousseau",
+   "recordedNote": "",
+   "sourceNote": "The 24-bit master of this one is written in a form browsers refuse to decode, so what plays here is the CD transfer. That is lossless too, at 16-bit and 44.1 kHz.",
+   "coverPhoto": "",
+   "totalTime": "21:15",
+   "format": "16-bit / 44.1 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd",
+    "vinyl"
+   ],
+   "vinylNote": "",
+   "bytes": 224866524,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "Tatiana Nikolayeva",
+     "work": "Trio for flute, viola and piano, Op. 18",
+     "movement": "I",
+     "duration": "2:12",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Nikolayeva%20-%20Trio%20Op.%2018/_kunaki/01%20Nikolayeva%20-%20Trio%20for%20flute%2C%20viola%20and%20piano%2C%20Op.%2018%20-%20I.wav",
+     "bytes": 23284878
+    },
+    {
+     "n": 2,
+     "composer": "Tatiana Nikolayeva",
+     "work": "Trio for flute, viola and piano, Op. 18",
+     "movement": "II",
+     "duration": "1:31",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Nikolayeva%20-%20Trio%20Op.%2018/_kunaki/02%20Nikolayeva%20-%20Trio%20for%20flute%2C%20viola%20and%20piano%2C%20Op.%2018%20-%20II.wav",
+     "bytes": 15964278
+    },
+    {
+     "n": 3,
+     "composer": "Tatiana Nikolayeva",
+     "work": "Trio for flute, viola and piano, Op. 18",
+     "movement": "III",
+     "duration": "3:11",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Nikolayeva%20-%20Trio%20Op.%2018/_kunaki/03%20Nikolayeva%20-%20Trio%20for%20flute%2C%20viola%20and%20piano%2C%20Op.%2018%20-%20III.wav",
+     "bytes": 33692478
+    },
+    {
+     "n": 4,
+     "composer": "Tatiana Nikolayeva",
+     "work": "Trio for flute, viola and piano, Op. 18",
+     "movement": "IV",
+     "duration": "2:28",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Nikolayeva%20-%20Trio%20Op.%2018/_kunaki/04%20Nikolayeva%20-%20Trio%20for%20flute%2C%20viola%20and%20piano%2C%20Op.%2018%20-%20IV.wav",
+     "bytes": 26151378
+    },
+    {
+     "n": 5,
+     "composer": "Tatiana Nikolayeva",
+     "work": "Trio for flute, viola and piano, Op. 18",
+     "movement": "V",
+     "duration": "1:20",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Nikolayeva%20-%20Trio%20Op.%2018/_kunaki/05%20Nikolayeva%20-%20Trio%20for%20flute%2C%20viola%20and%20piano%2C%20Op.%2018%20-%20V.wav",
+     "bytes": 14112078
+    },
+    {
+     "n": 6,
+     "composer": "Tatiana Nikolayeva",
+     "work": "Trio for flute, viola and piano, Op. 18",
+     "movement": "VI",
+     "duration": "2:57",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Nikolayeva%20-%20Trio%20Op.%2018/_kunaki/06%20Nikolayeva%20-%20Trio%20for%20flute%2C%20viola%20and%20piano%2C%20Op.%2018%20-%20VI.wav",
+     "bytes": 31222878
+    },
+    {
+     "n": 7,
+     "composer": "Tatiana Nikolayeva",
+     "work": "Trio for flute, viola and piano, Op. 18",
+     "movement": "VII",
+     "duration": "3:22",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Nikolayeva%20-%20Trio%20Op.%2018/_kunaki/07%20Nikolayeva%20-%20Trio%20for%20flute%2C%20viola%20and%20piano%2C%20Op.%2018%20-%20VII.wav",
+     "bytes": 35632878
+    },
+    {
+     "n": 8,
+     "composer": "Tatiana Nikolayeva",
+     "work": "Trio for flute, viola and piano, Op. 18",
+     "movement": "VIII",
+     "duration": "4:14",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Nikolayeva%20-%20Trio%20Op.%2018/_kunaki/08%20Nikolayeva%20-%20Trio%20for%20flute%2C%20viola%20and%20piano%2C%20Op.%2018%20-%20VIII.wav",
+     "bytes": 44805678
+    }
+   ],
+   "source": "cd"
+  },
+  {
+   "slug": "ravel-piano-trio",
+   "live": true,
+   "title": "Ravel · Piano Trio",
+   "subtitle": "Live recording",
+   "composerLine": "Maurice Ravel · Piano Trio in A minor",
+   "coverTag": "Live recording",
+   "performers": "CreArtBox",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "",
+   "sourceNote": "The 24-bit master of this one is written in a form browsers refuse to decode, so what plays here is the CD transfer. That is lossless too, at 16-bit and 44.1 kHz.",
+   "coverPhoto": "",
+   "totalTime": "27:25",
+   "format": "16-bit / 44.1 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd",
+    "vinyl"
+   ],
+   "vinylNote": "",
+   "bytes": 290156044,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "Maurice Ravel",
+     "work": "Piano Trio in A minor",
+     "movement": "I. Modéré",
+     "duration": "9:14",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ravel%20-%20Piano%20Trio/_kunaki/01%20Ravel%20-%20Piano%20Trio%20in%20A%20minor%20-%20I.%20Mode%CC%81re%CC%81.wav",
+     "bytes": 97725678
+    },
+    {
+     "n": 2,
+     "composer": "Maurice Ravel",
+     "work": "Piano Trio in A minor",
+     "movement": "II. Pantoum. Assez vif",
+     "duration": "4:36",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ravel%20-%20Piano%20Trio/_kunaki/02%20Ravel%20-%20Piano%20Trio%20in%20A%20minor%20-%20II.%20Pantoum.%20Assez%20vif.wav",
+     "bytes": 48686478
+    },
+    {
+     "n": 3,
+     "composer": "Maurice Ravel",
+     "work": "Piano Trio in A minor",
+     "movement": "III. Passacaille. Très large",
+     "duration": "7:50",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ravel%20-%20Piano%20Trio/_kunaki/03%20Ravel%20-%20Piano%20Trio%20in%20A%20minor%20-%20III.%20Passacaille.%20Tre%CC%80s%20large.wav",
+     "bytes": 82908078
+    },
+    {
+     "n": 4,
+     "composer": "Maurice Ravel",
+     "work": "Piano Trio in A minor",
+     "movement": "IV. Final. Animé",
+     "duration": "5:45",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Ravel%20-%20Piano%20Trio/_kunaki/04%20Ravel%20-%20Piano%20Trio%20in%20A%20minor%20-%20IV.%20Final.%20Anime%CC%81.wav",
+     "bytes": 60835810
+    }
+   ],
+   "source": "cd"
+  },
+  {
+   "slug": "saint-saens-piano-quartet-in-e-major",
+   "live": true,
+   "title": "Saint-Saëns · Piano Quartet in E major",
+   "subtitle": "Live recording",
+   "composerLine": "Camille Saint-Saëns · Piano Quartet in E major",
+   "coverTag": "Live recording",
+   "performers": "CreArtBox",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "",
+   "sourceNote": "The 24-bit master of this one is written in a form browsers refuse to decode, so what plays here is the CD transfer. That is lossless too, at 16-bit and 44.1 kHz.",
+   "coverPhoto": "Mihir Koral’s / Pexels",
+   "totalTime": "18:41",
+   "format": "16-bit / 44.1 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd",
+    "vinyl"
+   ],
+   "vinylNote": "",
+   "bytes": 197744634,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "Camille Saint-Saëns",
+     "work": "Piano Quartet in E major",
+     "movement": "I. Poco andante. Allegro vivace",
+     "duration": "8:40",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Saint-Sae%CC%88ns%20-%20Piano%20Quartet%20in%20E%20major/_kunaki/01%20Saint-Sae%CC%88ns%20-%20Piano%20Quartet%20in%20E%20major%20-%20I.%20Poco%20andante.%20Allegro%20vivace.wav",
+     "bytes": 91728078
+    },
+    {
+     "n": 2,
+     "composer": "Camille Saint-Saëns",
+     "work": "Piano Quartet in E major",
+     "movement": "II. Andante",
+     "duration": "5:30",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Saint-Sae%CC%88ns%20-%20Piano%20Quartet%20in%20E%20major/_kunaki/02%20Saint-Sae%CC%88ns%20-%20Piano%20Quartet%20in%20E%20major%20-%20II.%20Andante.wav",
+     "bytes": 58212078
+    },
+    {
+     "n": 3,
+     "composer": "Camille Saint-Saëns",
+     "work": "Piano Quartet in E major",
+     "movement": "III. Allegro con fuoco",
+     "duration": "4:31",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Saint-Sae%CC%88ns%20-%20Piano%20Quartet%20in%20E%20major/_kunaki/03%20Saint-Sae%CC%88ns%20-%20Piano%20Quartet%20in%20E%20major%20-%20III.%20Allegro%20con%20fuoco.wav",
+     "bytes": 47804478
+    }
+   ],
+   "source": "cd"
+  },
+  {
+   "slug": "shostakovich-piano-trio-no-1",
+   "live": true,
+   "title": "Shostakovich · Piano Trio No. 1",
+   "subtitle": "Live recording",
+   "composerLine": "Dmitri Shostakovich · Piano Trio No. 1 in C minor, Op. 8",
+   "coverTag": "Live recording",
+   "performers": "CreArtBox",
+   "engineer": "Guillermo Laporta Castillo",
+   "producer": "",
+   "recordedNote": "",
+   "sourceNote": "The 24-bit master of this one is written in a form browsers refuse to decode, so what plays here is the CD transfer. That is lossless too, at 16-bit and 44.1 kHz.",
+   "coverPhoto": "",
+   "totalTime": "13:22",
+   "format": "16-bit / 44.1 kHz WAV",
+   "audio": true,
+   "formats": [
+    "cd",
+    "vinyl"
+   ],
+   "vinylNote": "",
+   "bytes": 141472878,
+   "tracks": [
+    {
+     "n": 1,
+     "composer": "Dmitri Shostakovich",
+     "work": "Piano Trio No. 1 in C minor, Op. 8",
+     "movement": "",
+     "duration": "13:22",
+     "url": "https://creartbox-archive.b-cdn.net/CD%20Y%20VINILOS/Shostakovich%20-%20Piano%20Trio%20No.%201/_kunaki/01%20Shostakovich%20-%20Piano%20Trio%20No.%201%20in%20C%20minor%2C%20Op.%208.wav",
+     "bytes": 141472878
+    }
+   ],
+   "source": "cd"
   }
  ]
 }
