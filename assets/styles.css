@@ -8016,3 +8016,81 @@ html.after-curtain .tn-after { display: block; }
   letter-spacing: .04em;
   color: var(--quiet);
 }
+
+/* ============================================================
+   DISCOGRAPHY GRID
+   The sleeves are the page; a record opens underneath them.
+   ============================================================ */
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 28px 24px;
+  padding: 48px 0 8px;
+}
+.rec-tile {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+.rec-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s;
+}
+.rec-tile:hover img,
+.rec-tile:focus-visible img { transform: translateY(-3px); border-color: var(--accent); }
+.rec-tile.is-open img { border-color: var(--accent); }
+.rec-tile-t {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+.rec-tile-n {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-size: .74rem;
+  color: var(--quiet);
+}
+.rec-tile.is-open .rec-tile-t { color: var(--accent); }
+
+/* Collapsed only once the script has taken over, so a page without
+   JavaScript still shows every record in full. */
+.has-rec-grid #featured-tracks .rec { display: none; }
+.has-rec-grid #featured-tracks .rec.is-open { display: grid; }
+.has-rec-grid #featured-tracks .rec { border-bottom: 0; }
+.has-rec-grid #featured-tracks .rec.is-open { border-top: 1px solid var(--rule); }
+
+.rec-body { position: relative; }
+.rec-close {
+  display: none;
+  position: absolute;
+  top: -6px;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+.rec-close:hover { border-color: var(--accent); color: var(--accent); }
+.has-rec-grid .rec-close { display: block; }
+.has-rec-grid .rec-t { padding-right: 48px; }
+
+@media (max-width: 560px) {
+  .rec-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px 16px; }
+  .rec-tile-t { font-size: .92rem; }
+}

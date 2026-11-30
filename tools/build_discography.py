@@ -220,6 +220,8 @@ def record_block(rec, data):
         '{tagline}{photo}\n'
         '      </div>\n'
         '      <div class="rec-body">\n'
+        '        <button type="button" class="rec-close" data-rec-close '
+        'aria-label="Back to the sleeves">&#215;</button>\n'
         '        <h3 class="rec-t">{title}</h3>\n'
         '        <p class="rec-sub">{sub}</p>\n'
         '        <ul class="rec-facts">{facts}</ul>{recorded}{quiet}\n'
@@ -235,14 +237,31 @@ def record_block(rec, data):
              tracks=track_rows(rec), buy=buy)
 
 
+def tile(rec):
+    """One sleeve in the grid."""
+    return (
+        '      <button type="button" class="rec-tile" data-rec="{slug}"\n'
+        '              aria-expanded="false" aria-controls="{slug}">\n'
+        '        <img src="assets/img/records/{slug}-600.jpg" width="600" height="600"\n'
+        '             alt="Cover of {title}" loading="lazy">\n'
+        '        <span class="rec-tile-t">{title}</span>\n'
+        '        <span class="rec-tile-n">{n} {noun}{tag}</span>\n'
+        '      </button>\n'
+    ).format(slug=esc(rec["slug"]), title=esc(rec["title"]),
+             n=len(rec["tracks"]),
+             noun="track" if len(rec["tracks"]) == 1 else "tracks",
+             tag=(" &#183; " + esc(rec["coverTag"])) if rec.get("coverTag") else "")
+
+
 def page(data):
     recs = data["records"]
     p = data["prices"]
+    grid = "".join(tile(r) for r in recs)
     blocks = "\n".join(record_block(r, data) for r in recs)
     total_tracks = sum(len(r["tracks"]) for r in recs)
     sizes = [t["bytes"] for r in recs for t in r["tracks"] if t.get("bytes")]
     return TEMPLATE.format(
-        title=TITLE, desc=describe(recs), blocks=blocks,
+        title=TITLE, desc=describe(recs), blocks=blocks, grid=grid,
         countw=count_word(len(recs)),
         noun="record" if len(recs) == 1 else "records",
         thisrec=("The record is" if len(recs) == 1 else "Every record is"),
@@ -264,7 +283,7 @@ TEMPLATE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..700;1,300..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=198">
+<link rel="stylesheet" href="assets/styles.css?v=199">
 <script id="cb-theme-init">document.documentElement.setAttribute("data-theme","dark");</script>
 </head>
 <body>
@@ -384,6 +403,8 @@ TEMPLATE = """<!doctype html>
 
 <section class="section tinted" style="padding-top:0;padding-bottom:64px;border-top:0">
   <div class="wrap">
+    <div class="rec-grid" id="rec-grid">
+{grid}    </div>
     <div id="featured-tracks">
 {blocks}
     </div>
@@ -415,7 +436,7 @@ TEMPLATE = """<!doctype html>
   </div>
 </footer>
 
-<script src="assets/site.js?v=63"></script>
+<script src="assets/site.js?v=64"></script>
 <div class="audio-dock" id="audio-dock" hidden aria-label="Audio player">
   <div class="ad-info">
     <div class="ad-composer" data-ad-composer>&#8212;</div>

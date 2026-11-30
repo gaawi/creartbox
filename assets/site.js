@@ -114,6 +114,9 @@ document.addEventListener("DOMContentLoaded", function () {
   // Persistent audio dock (background play across pages)
   initAudioDock();
 
+  // Discography: the sleeves are the page, a record opens under them
+  initRecordGrid();
+
   // Wire ticket buttons: [data-event="..."] => Eventbrite URL
   document.querySelectorAll("[data-event]").forEach((el) => {
     const id = el.getAttribute("data-event");
@@ -1608,4 +1611,73 @@ function initDoneEvent() {
   } catch (e) {
     /* measurement is never worth a broken page */
   }
+}
+
+/* ============================================================
+   DISCOGRAPHY GRID
+   Thirteen records laid out one under another made a page fifteen
+   thousand pixels tall, which is a scroll, not a discography. The
+   sleeves are a grid now and a record opens under them.
+
+   The panels stay in the document either way. The audio dock builds
+   its queue from every .track inside #featured-tracks, so a closed
+   record is still in the queue and the player still runs from the
+   first track of the first record to the last of the last.
+
+   Nothing is hidden in the markup: this collapses the panels itself,
+   so with JavaScript off the page is what it was, every record open.
+   ============================================================ */
+function initRecordGrid() {
+  const grid = document.getElementById("rec-grid");
+  const wrap = document.getElementById("featured-tracks");
+  if (!grid || !wrap) return;
+
+  const panels = new Map();
+  wrap.querySelectorAll(".rec").forEach((p) => panels.set(p.id, p));
+  const tiles = Array.from(grid.querySelectorAll(".rec-tile"));
+  if (!tiles.length || !panels.size) return;
+  document.body.classList.add("has-rec-grid");
+
+  function show(slug) {
+    tiles.forEach((t) => {
+      const on = t.getAttribute("data-rec") === slug;
+      t.classList.toggle("is-open", on);
+      t.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+    panels.forEach((p, id) => p.classList.toggle("is-open", id === slug));
+  }
+
+  tiles.forEach((t) => {
+    t.addEventListener("click", () => {
+      const slug = t.getAttribute("data-rec");
+      if (t.classList.contains("is-open")) {
+        show(null);
+        return;
+      }
+      show(slug);
+      const panel = panels.get(slug);
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  wrap.querySelectorAll("[data-rec-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      show(null);
+      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // A link to discography.html#shostakovich-piano-trio-no-1 should land
+  // on that record, not on a grid with everything shut.
+  function fromHash() {
+    let id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { id = ""; }
+    if (id && panels.has(id)) {
+      show(id);
+      const panel = panels.get(id);
+      if (panel) panel.scrollIntoView({ block: "start" });
+    }
+  }
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
 }

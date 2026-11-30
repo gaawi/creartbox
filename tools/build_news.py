@@ -42,8 +42,8 @@ POSTS_DIR = "news/_posts"
 OUT_DIR = "news"
 INDEX = "news.html"
 FEED = "feed.xml"
-CSS = "assets/styles.css?v=198"
-JS = "assets/site.js?v=63"
+CSS = "assets/styles.css?v=199"
+JS = "assets/site.js?v=64"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 
