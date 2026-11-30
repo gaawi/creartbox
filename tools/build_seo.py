@@ -706,6 +706,8 @@ def record_nodes():
     prices, out = data["prices"], []
     page = SITE + "/discography.html"
     for rec in data["records"]:
+        if rec.get("private"):
+            continue
         rid = page + "#" + rec["slug"]
         tracks = []
         for t in rec["tracks"]:

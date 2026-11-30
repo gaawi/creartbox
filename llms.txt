@@ -88,18 +88,10 @@ Machine-readable version of what follows: https://creartbox.nyc/events.json
 
 They all play in full on the page, streamed as the uncompressed masters rather than a squeezed copy, so a track takes a moment to load. A CD is $15 and a vinyl LP is $50, every copy signed and sent with a personal note from the artists, postage extra. Orders go to info@creartbox.nyc.
 
-- [Bach · Goldberg Variations (selection)](https://creartbox.nyc/discography.html#bach-goldberg-variations-selection), Johann Sebastian Bach · Goldberg Variations (selection). Recorded live in New York, 10 December 2023 (Circle Noir, Part II), 6 tracks, 64:46, 24-bit / 48 kHz WAV.
-  Harriet Langley, violin · Matthew Cohen, viola · Julia Yang, cello · Guillermo Laporta, flute · Josefina Urraca, piano. Signed CD and LP to order.
-- [Brahms · Piano Quartet No. 3](https://creartbox.nyc/discography.html#brahms-piano-quartet-no-3), Johannes Brahms · Piano Quartet No. 3 in C minor, Op. 60. Recorded live at The DiMenna Center, New York, 17 October 2025, 7 tracks, 41:44, 24-bit / 48 kHz WAV.
-  Josefina Urraca, piano · Emma Frucht, violin · Matthew Cohen, viola · Julia Yang, cello · Guillermo Laporta, flute. Signed CD and LP to order.
-- [Bruch · 8 Pieces Op. 83](https://creartbox.nyc/discography.html#bruch-8-pieces-op-83), Max Bruch · 8 Pieces, Op. 83. Recorded live at the 7th CreArt Music Festival, New York, 7 December 2023 (Echoes of Solitude), 7 tracks, 64:40, 24-bit / 48 kHz WAV.
-  Guillermo Laporta, flute · Matthew Cohen, viola · Josefina Urraca, piano. Signed CD and LP to order.
 - [Couperin · Concerts royaux](https://creartbox.nyc/discography.html#couperin-concerts-royaux), François Couperin · Les barricades mystérieuses · Concerts royaux (selection) / Hannah Selin · Chesapeake / Wolfgang Amadeus Mozart · Flute Quartet in D major, K. 285 / Antonio Vivaldi · Flute Concerto “La Notte”. Recorded live at the CreArt Music Festival, New York, 9 December 2023 (Mountains we love to climb), 15 tracks, 61:00, 24-bit / 48 kHz WAV.
   Harriet Langley, violin · Matthew Cohen, viola · Julia Yang, cello · Guillermo Laporta, flute · Josefina Urraca, piano. Signed CD and LP to order.
 - [Fernández · Noctum](https://creartbox.nyc/discography.html#fernandez-noctum), Marcos Fernández · Noctum. Music from the opera Noctum (2012–2013), 12 tracks, 61:10, 24-bit / 44.1 kHz WAV.
   CreArtBox. Signed CD and LP to order.
-- [Franck · Violin Sonata](https://creartbox.nyc/discography.html#franck-violin-sonata), César Franck · Violin Sonata in A major. Recorded live at The DiMenna Center, New York, 6 February 2026, 9 tracks, 60:53, 24-bit / 48 kHz WAV.
-  Emilie-Anne Gendron, violin · Josefina Urraca, piano. Signed CD and LP to order.
 - [Granados · Piano Quintet Op. 49](https://creartbox.nyc/discography.html#granados-piano-quintet-op-49), Enrique Granados · Piano Quintet in G minor, Op. 49. Live recording, 3 tracks, 15:22, 16-bit / 44.1 kHz WAV.
   Emilie-Anne Gendron, violin · Matthew Cohen, viola · Julia Yang, cello · Guillermo Laporta, flute · Josefina Urraca, piano. Signed CD and LP to order.
 - [Kowalsky · Heart Meditation](https://creartbox.nyc/discography.html#kowalsky-heart-meditation), Annamaria Kowalsky · Heart Meditation. Live recording, 1 track, 10:39, 16-bit / 44.1 kHz WAV.

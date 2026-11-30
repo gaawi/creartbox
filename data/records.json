@@ -15,7 +15,11 @@
   "here.",
   "",
   "formats says which discs a record is actually sold as. A record with an",
-  "empty list gets no buy buttons and no offers in the structured data."
+  "empty list gets no buy buttons and no offers in the structured data.",
+  "",
+  "private: true keeps a record off creartbox.nyc entirely, out of the",
+  "page, out of the structured data and out of llms.txt, while it waits",
+  "to be approved. Take the flag out and it is published."
  ],
  "prices": {
   "cd": 15,
@@ -103,7 +107,8 @@
      "bytes": 173377254
     }
    ],
-   "source": "master"
+   "source": "master",
+   "private": true
   },
   {
    "slug": "brahms-piano-quartet-no-3",
@@ -192,7 +197,8 @@
      "bytes": 61266534
     }
    ],
-   "source": "master"
+   "source": "master",
+   "private": true
   },
   {
    "slug": "bruch-8-pieces-op-83",
@@ -281,7 +287,8 @@
      "bytes": 126637158
     }
    ],
-   "source": "master"
+   "source": "master",
+   "private": true
   },
   {
    "slug": "couperin-concerts-royaux",
@@ -683,7 +690,8 @@
      "bytes": 115728638
     }
    ],
-   "source": "master"
+   "source": "master",
+   "private": true
   },
   {
    "slug": "granados-piano-quintet-op-49",

@@ -277,7 +277,9 @@ def records():
     """The discography, or nothing if the data file has gone."""
     if not os.path.exists(RECORDS_DATA):
         return None
-    return json.load(open(RECORDS_DATA, encoding="utf-8"))
+    data = json.load(open(RECORDS_DATA, encoding="utf-8"))
+    data["records"] = [r for r in data["records"] if not r.get("private")]
+    return data
 
 
 def build_llms(events):

@@ -253,8 +253,14 @@ def tile(rec):
              tag=(" &#183; " + esc(rec["coverTag"])) if rec.get("coverTag") else "")
 
 
+def public(data):
+    """The records that may be shown. A record waiting for approval is
+    not on the site at all, not merely hidden on it."""
+    return [r for r in data["records"] if not r.get("private")]
+
+
 def page(data):
-    recs = data["records"]
+    recs = public(data)
     p = data["prices"]
     grid = "".join(tile(r) for r in recs)
     blocks = "\n".join(record_block(r, data) for r in recs)
@@ -443,16 +449,18 @@ def main():
         if m:
             fresh = re.sub(pattern, m.group(0), fresh)
 
+    shown = public(data)
+    held = len(data["records"]) - len(shown)
+    note = (", %d waiting for approval" % held) if held else ""
     if fresh == old:
-        print("the discography page is current (%d record(s))" % len(data["records"]))
+        print("the discography page is current (%d record(s)%s)" % (len(shown), note))
         return 0
     if check:
         print("discography.html is out of date\n\nRun: python3 tools/build_discography.py")
         return 1
     open(PAGE, "w", encoding="utf-8").write(fresh)
-    print("wrote %s: %d record(s), %d track(s)"
-          % (PAGE, len(data["records"]),
-             sum(len(r["tracks"]) for r in data["records"])))
+    print("wrote %s: %d record(s), %d track(s)%s"
+          % (PAGE, len(shown), sum(len(r["tracks"]) for r in shown), note))
     return 0
 
 
