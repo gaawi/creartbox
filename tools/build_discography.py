@@ -139,7 +139,7 @@ def track_rows(rec, base=None):
     return "\n".join(out)
 
 
-def record_block(rec, data):
+def record_block(rec, data, covers="assets/img/records/"):
     p = data["prices"]
     to = data["orderTo"]
     facts = []
@@ -215,7 +215,7 @@ def record_block(rec, data):
     return (
         '    <article class="rec" id="{slug}">\n'
         '      <div class="rec-cover">\n'
-        '        <img src="assets/img/records/{slug}-600.jpg" width="600" height="600"\n'
+        '        <img src="{covers}{slug}-600.jpg" width="600" height="600"\n'
         '             alt="Cover of {title}" loading="lazy">\n'
         '{tagline}{photo}\n'
         '      </div>\n'
@@ -231,7 +231,8 @@ def record_block(rec, data):
         '{buy}'
         '      </div>\n'
         '    </article>\n'
-    ).format(photo=photo, tagline=tagline, slug=esc(rec["slug"]), title=esc(rec["title"]),
+    ).format(covers=covers, photo=photo, tagline=tagline,
+             slug=esc(rec["slug"]), title=esc(rec["title"]),
              sub=esc(rec["composerLine"]), tag=esc(rec.get("coverTag", "")),
              facts=fact_rows, recorded=recorded, quiet=quiet,
              tracks=track_rows(rec), buy=buy)
@@ -436,6 +437,107 @@ TEMPLATE = """<!doctype html>
 """
 
 
+REVIEW_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Not yet approved &#183; CreArtBox</title>
+<link rel="icon" type="image/svg+xml" href="../../brand/mark-wedge-box.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..700;1,300..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=199">
+<script id="cb-theme-init">document.documentElement.setAttribute("data-theme","dark");</script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-left"><span class="established">For approval &#183; not published</span></div>
+    <a class="masthead-title" href="../../index.html"><img class="logo-img" src="../../brand/logo-creartbox-reversed.svg" alt="CreArtBox"></a>
+    <div class="masthead-right"></div>
+  </div>
+</header>
+
+<main>
+
+<section class="section" id="records" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="label">Review copy</span>
+    <h2 class="h-title" style="margin-top:14px">Waiting on <em>you</em>.</h2>
+    <p class="body" style="margin-top:22px;max-width:62ch">{count} {noun} that are finished
+    and are not on creartbox.nyc. Nothing here is linked from the site, the menu or the
+    sitemap, and search engines are told to leave it alone. Listen to whatever you need,
+    then write to <a href="mailto:{order}?subject=RECORD%20APPROVAL">{order}</a> with the
+    ones you are happy to publish.</p>
+    <p class="body" style="margin-top:14px;max-width:62ch;color:var(--ink-soft);font-size:.92rem">
+    The address of this page is the only thing keeping it quiet, so pass it on carefully.</p>
+  </div>
+</section>
+
+<section class="section tinted" style="padding-top:0;padding-bottom:64px;border-top:0">
+  <div class="wrap">
+    <div id="featured-tracks">
+{blocks}
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="colophon-bot"><span>&#169; CreArtBox, Inc. &#183; review copy, not for distribution</span></div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js?v=64"></script>
+<div class="audio-dock" id="audio-dock" hidden aria-label="Audio player">
+  <div class="ad-info">
+    <div class="ad-composer" data-ad-composer>&#8212;</div>
+    <div class="ad-title" data-ad-title>Select a track</div>
+  </div>
+  <div class="ad-controls">
+    <button type="button" class="ad-btn" data-ad-prev aria-label="Previous track">&#10229;</button>
+    <button type="button" class="ad-btn ad-play" data-ad-play aria-label="Play / pause"><span class="ad-glyph"></span></button>
+    <button type="button" class="ad-btn" data-ad-next aria-label="Next track">&#10230;</button>
+  </div>
+  <div class="ad-progress" data-ad-progress>
+    <div class="ad-bar"><div class="ad-fill" data-ad-fill></div></div>
+    <div class="ad-time"><span data-ad-t-cur>0:00</span> <span data-ad-t-dur>0:00</span></div>
+  </div>
+  <button type="button" class="ad-close" data-ad-close aria-label="Close player">&#215;</button>
+</div>
+</body>
+</html>
+"""
+
+
+def review_page(data):
+    """The finished records that nobody has approved yet, on one quiet page.
+
+    A separate file under a path nobody can guess, carrying its own
+    noindex, linked from nowhere and kept out of the sitemap by
+    build_seo.py. The buy buttons are off: a record nobody has approved
+    is not for sale.
+    """
+    held = [r for r in data["records"] if r.get("private")]
+    if not held:
+        return None
+    quiet = []
+    for rec in held:
+        rec = dict(rec)
+        rec["formats"] = []
+        quiet.append(rec)
+    blocks = "\n".join(record_block(r, data, covers="covers/") for r in quiet)
+    return REVIEW_TEMPLATE.format(
+        blocks=blocks, count=count_word(len(held)),
+        noun="record" if len(held) == 1 else "records",
+        order=esc(data["orderTo"]))
+
+
 def main():
     check = "--check" in sys.argv
     os.chdir(ROOT)
@@ -452,15 +554,34 @@ def main():
     shown = public(data)
     held = len(data["records"]) - len(shown)
     note = (", %d waiting for approval" % held) if held else ""
-    if fresh == old:
+
+    # the quiet page for whatever is not approved
+    out = []
+    review = review_page(data)
+    if review:
+        rpath = os.path.join(data.get("reviewPath", "review/private"), "index.html")
+        before = open(rpath, encoding="utf-8").read() if os.path.exists(rpath) else ""
+        if before != review:
+            out.append((rpath, review))
+
+    if fresh != old:
+        out.append((PAGE, fresh))
+    if not out:
         print("the discography page is current (%d record(s)%s)" % (len(shown), note))
         return 0
     if check:
-        print("discography.html is out of date\n\nRun: python3 tools/build_discography.py")
+        print("out of date:\n  " + "\n  ".join(path for path, _ in out)
+              + "\n\nRun: python3 tools/build_discography.py")
         return 1
-    open(PAGE, "w", encoding="utf-8").write(fresh)
+    for path, text in out:
+        d = os.path.dirname(path)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        open(path, "w", encoding="utf-8").write(text)
     print("wrote %s: %d record(s), %d track(s)%s"
           % (PAGE, len(shown), sum(len(r["tracks"]) for r in shown), note))
+    if review:
+        print("wrote %s: %d record(s) for approval" % (rpath, held))
     return 0
 
 

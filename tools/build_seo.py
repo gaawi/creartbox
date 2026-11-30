@@ -63,7 +63,10 @@ LOGO = "assets/logos/logo-creartbox.png"
 # print-only, mail-only, and the redirects kept for the site's old
 # /pages/ addresses. A redirect does not want a canonical of its own and
 # must not be in the sitemap.
-SKIP_DIRS = ("newsletter/", "posters/", "pages/", "promo/")
+# review/ holds the records that are not approved yet. No managed
+# block, no canonical, no sitemap entry: it carries its own noindex
+# and is linked from nowhere.
+SKIP_DIRS = ("newsletter/", "posters/", "pages/", "promo/", "review/")
 # 404, a page that only redirects, and one kept for an old inbound link.
 # None of them should carry a managed block or appear in the sitemap: a
 # redirect in the sitemap is a page telling a crawler to index the wrong
