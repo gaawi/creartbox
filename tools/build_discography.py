@@ -258,18 +258,9 @@ def page(data):
     p = data["prices"]
     grid = "".join(tile(r) for r in recs)
     blocks = "\n".join(record_block(r, data) for r in recs)
-    total_tracks = sum(len(r["tracks"]) for r in recs)
-    sizes = [t["bytes"] for r in recs for t in r["tracks"] if t.get("bytes")]
     return TEMPLATE.format(
         title=TITLE, desc=describe(recs), blocks=blocks, grid=grid,
-        countw=count_word(len(recs)),
-        noun="record" if len(recs) == 1 else "records",
-        thisrec=("The record is" if len(recs) == 1 else "Every record is"),
-        small=megabytes(min(sizes)) if sizes else "15 MB",
-        big=megabytes(max(sizes)) if sizes else "350 MB",
-        tracks=total_tracks,
-        cd=money(p["cd"]), lp=money(p["vinyl"]),
-        order=esc(data["orderTo"]))
+        noun="record" if len(recs) == 1 else "records")
 
 
 TEMPLATE = """<!doctype html>
@@ -375,29 +366,10 @@ TEMPLATE = """<!doctype html>
 <main>
 
 <!-- ============ DISCOGRAPHY ============ -->
-<section class="section" id="records">
+<section class="section" id="records" style="padding-bottom:0">
   <div class="wrap">
-    <div class="two-col">
-      <div>
-        <span class="label">Discography &#183; lossless</span>
-        <h2 class="h-title" style="margin-top:14px">The <em>{noun}</em>.</h2>
-      </div>
-      <div>
-        <p class="body">{countw} {noun}, {tracks} tracks, and what plays here is the
-        studio file itself: uncompressed, note for note, not a copy squeezed down
-        for streaming. Each record says below exactly what it is serving you. Give
-        it a moment to load. The player then follows you around the site, so you
-        can start something here and keep listening while you read something else.</p>
-        <p class="body" style="margin-top:14px">A track is between {small} and {big},
-        which is the price of hearing it properly. Each one says its size below.
-        On a phone, wait for Wi-Fi.</p>
-        <p class="body" style="margin-top:14px">{thisrec} also a physical object:
-        a CD at {cd} and a vinyl LP at {lp}, signed, and sent with a
-        personal note from the artists. Shipping is charged on top and depends on
-        where you are. Orders and questions go to
-        <a href="mailto:{order}">{order}</a>.</p>
-      </div>
-    </div>
+    <span class="label">Discography &#183; lossless</span>
+    <h2 class="h-title" style="margin-top:14px">The <em>{noun}</em>.</h2>
   </div>
 </section>
 
