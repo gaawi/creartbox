@@ -4336,12 +4336,16 @@ i.fa { font-style: normal; }
   border-left-color: #131820;
 }
 .track.playing .track-play .tp-glyph {
-  /* Pause icon: two vertical bars via box-shadow */
-  width: 4px; height: 12px;
+  /* Pause: two bars drawn inside one box, not a bar plus a box-shadow.
+     A shadow takes up no space, so the button centred the 4px bar and
+     left the second one hanging off to the right, which put the whole
+     icon three pixels off centre. */
+  width: 10px; height: 12px;
   border: 0;
-  background: #131820;
-  box-shadow: 6px 0 0 #131820;
   margin-left: 0;
+  box-shadow: none;
+  background: linear-gradient(to right,
+    #131820 0 4px, transparent 4px 6px, #131820 6px 10px);
 }
 .track-meta { min-width: 0; }
 .track-composer {
@@ -4447,11 +4451,13 @@ i.fa { font-style: normal; }
   margin-left: 2px;
 }
 .audio-dock.playing .ad-play .ad-glyph {
-  width: 4px; height: 14px;
+  /* the same two bars in one box, for the same reason */
+  width: 10px; height: 14px;
   border: 0;
-  background: #131820;
-  box-shadow: 6px 0 0 #131820;
   margin-left: 0;
+  box-shadow: none;
+  background: linear-gradient(to right,
+    #131820 0 4px, transparent 4px 6px, #131820 6px 10px);
 }
 .ad-progress { display: flex; flex-direction: column; gap: 4px; }
 .ad-bar {
