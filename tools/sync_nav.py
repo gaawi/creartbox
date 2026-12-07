@@ -25,9 +25,6 @@ NAV = [("news.html", "News")]
 FOOT = [("news.html", "News"), ("presenters.html", "For presenters")]
 # in the footer, under Program, next to the calendar it belongs with
 FOOT_PROGRAM = [("classical-concerts-nyc.html", "Coming to a concert"),
-                # until the draw on 4 December 2026, then take this line
-                # out and run tools/build_lottery.py --off
-                ("lottery.html", "Free tickets"),
                 ("discography.html", "Recordings")]
 # inside a submenu, after an item that is already there:
 #   (the submenu link to sit behind, the page, the label)

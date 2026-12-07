@@ -8094,3 +8094,14 @@ html.after-curtain .tn-after { display: block; }
   .rec-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px 16px; }
   .rec-tile-t { font-size: .92rem; }
 }
+
+/* the lottery is over: the page stays for anyone arriving from the news */
+.lot-closed {
+  margin: 22px 0 0;
+  max-width: 54ch;
+  padding: 14px 16px;
+  border-left: 2px solid var(--accent);
+  background: rgba(0,0,0,0.18);
+  font-size: 1rem;
+  line-height: 1.6;
+}
