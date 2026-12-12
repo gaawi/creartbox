@@ -71,8 +71,21 @@ SKIP_DIRS = ("newsletter/", "posters/", "pages/", "promo/", "review/")
 # None of them should carry a managed block or appear in the sitemap: a
 # redirect in the sitemap is a page telling a crawler to index the wrong
 # address.
-SKIP_FILES = {"404.html", "composer-opportunities.html",
-              "concerts/tectonic-lullaby-2026.html"}
+SKIP_FILES = {"404.html", "composer-opportunities.html"}
+
+# Redirect stubs are found, not listed. archive_past.py leaves one at the
+# address of every concert it files, so a hand-kept list would go stale
+# every season, and a redirect in the sitemap is a page telling a crawler
+# to index the wrong address.
+REDIRECT_RE = re.compile(r'<meta http-equiv="refresh"', re.I)
+
+
+def is_redirect(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return REDIRECT_RE.search(fh.read(2048)) is not None
+    except OSError:
+        return False
 
 # Pages that get the managed block but stay out of the sitemap. The
 # analytics tag lives in that block, so skipping a page outright takes
@@ -995,6 +1008,8 @@ def pages(sitemap_only=False):
     for pattern in ("*.html", "*/*.html"):
         for path in sorted(glob.glob(pattern)):
             if path in SKIP_FILES or path.startswith(SKIP_DIRS):
+                continue
+            if is_redirect(path):
                 continue
             if sitemap_only and path in NOINDEX_FILES:
                 continue

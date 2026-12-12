@@ -191,6 +191,43 @@ def relink(event):
     return touched
 
 
+REDIRECT = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} &#183; CreArtBox</title>
+<!-- {title} has happened and lives in the archive now. This address was
+     published: it was on the site, in a news post, in whatever was sent
+     out and in whatever anyone shared. It redirects rather than 404s. -->
+<link rel="canonical" href="https://creartbox.nyc/archive.html#y{year}">
+<meta http-equiv="refresh" content="0; url=/archive.html#y{year}">
+<style>
+  html {{ background: #070706; color: #f4f1ea;
+         font-family: Georgia, "Times New Roman", serif; }}
+  body {{ margin: 0; display: grid; place-items: center; min-height: 100vh;
+         padding: 24px; text-align: center; }}
+  a {{ color: #FFC403; }}
+</style>
+</head>
+<body>
+  <p>{title} is over. <a href="/archive.html#y{year}">See it in the archive</a>.</p>
+  <script>location.replace("/archive.html#y{year}");</script>
+</body>
+</html>
+"""
+
+
+def redirect(event):
+    """What stays behind at the old address of a concert that is over.
+
+    Deleting the page threw away every link anyone had made to it: the
+    news post, the mail that went out, a listing, a search result. The
+    address keeps working and sends people to the archive.
+    """
+    return REDIRECT.format(title=event["title"], year=event["year"])
+
+
 def main():
     check = "--check" in sys.argv
     calendar = open("concerts.html", encoding="utf-8").read()
@@ -215,7 +252,8 @@ def main():
         archive = add_entry(archive, event)
         calendar = calendar.replace(event["row"], "\n")
         moved = relink(event)
-        os.remove("concerts/%s.html" % event["slug"])
+        open("concerts/%s.html" % event["slug"], "w",
+             encoding="utf-8").write(redirect(event))
         print("%s -> archive.html, %d (%d work(s))%s" % (
             event["slug"], event["year"], len(event["program"]),
             ("   relinked: " + ", ".join(moved)) if moved else ""))
