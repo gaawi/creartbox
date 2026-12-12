@@ -3,7 +3,7 @@
   "url": "https://creartbox.nyc/",
   "description": "A New York chamber music ensemble, founded 2013. Classical and contemporary music with original stage design and visual art.",
   "note": "Upcoming concerts only. Each event carries two things: `composers` for anyone searching by name, and `evening` for anyone choosing what to do on a given night, which is most people. Tickets are sold on Eventbrite at the url under tickets.",
-  "generated": "2026-11-24",
+  "generated": "2026-12-12",
   "calls": [
     {
       "url": "https://creartbox.nyc/calls/scores-international.html",
@@ -17,139 +17,6 @@
     }
   ],
   "events": [
-    {
-      "name": "Winterlight",
-      "url": "https://creartbox.nyc/concerts/winterlight-2026.html",
-      "startDate": "2026-12-11T19:30:00-05:00",
-      "composers": [
-        "Hannah Selin",
-        "Maurice Ravel",
-        "Oliver Caplan",
-        "Igor Stravinsky"
-      ],
-      "programme": [
-        {
-          "composer": "Hannah Selin",
-          "work": "Tectonic Lullaby",
-          "scoring": "for piano quintet",
-          "duration": "PT10M"
-        },
-        {
-          "composer": "Maurice Ravel",
-          "work": "Ma Mère l'Oye",
-          "scoring": "",
-          "duration": "PT17M"
-        },
-        {
-          "composer": "Oliver Caplan",
-          "work": "Canciones de Monteverde",
-          "scoring": "for flute and string trio",
-          "duration": "PT12M"
-        },
-        {
-          "composer": "Igor Stravinsky",
-          "work": "Petroushka",
-          "scoring": "chamber arrangement",
-          "duration": "PT40M"
-        }
-      ],
-      "venue": {
-        "name": "The DiMenna Center for Classical Music",
-        "street": "450 West 37th Street",
-        "city": "New York",
-        "region": "NY",
-        "postalCode": "10018",
-        "country": "US"
-      },
-      "series": "New York Series",
-      "performers": [
-        "Guillermo Laporta",
-        "Josefina Urraca",
-        "Emilie-Anne Gendron",
-        "Matthew Cohen",
-        "Julia Yang"
-      ],
-      "description": "Stravinsky's Petroushka and Ravel's Ma Mère l'Oye with visual projections, and a world premiere by Hannah Selin. The DiMenna Center, New York, December 11, 2026.",
-      "evening": {
-        "startsAt": "7:30 pm",
-        "musicMinutes": 79,
-        "interval": false,
-        "musicEndsAbout": "8:55 pm",
-        "dress": "No dress code. People come as they are.",
-        "priceFrom": "$15",
-        "gettingThere": "Midtown Manhattan, between Ninth and Tenth Avenues. The A, C and E stop at 34th Street-Penn Station and the 7 at 34th Street-Hudson Yards, both a few minutes' walk.",
-        "nearby": "A few blocks from Hudson Yards and from the northern end of the High Line, so there is somewhere to walk before or after.",
-        "eatNearby": [
-          {
-            "name": "Ci Siamo",
-            "what": "Italian, smart",
-            "price": "$$$",
-            "ensemblePick": true
-          },
-          {
-            "name": "Zou Zou's",
-            "what": "Mediterranean, remarkable room",
-            "price": "$$$",
-            "ensemblePick": true
-          },
-          {
-            "name": "Casa Louie",
-            "what": "Italian, small and warm",
-            "price": "$$",
-            "ensemblePick": true
-          },
-          {
-            "name": "Mercado Little Spain",
-            "what": "Spanish, informal and loud",
-            "price": "$$",
-            "ensemblePick": false
-          },
-          {
-            "name": "Kyma",
-            "what": "Greek, fish and shellfish",
-            "price": "$$$",
-            "ensemblePick": false
-          },
-          {
-            "name": "BondST Hudson Yards",
-            "what": "Japanese, modern",
-            "price": "$$$",
-            "ensemblePick": false
-          },
-          {
-            "name": "Queensyard",
-            "what": "Contemporary British, looks at the Vessel",
-            "price": "$$$",
-            "ensemblePick": false
-          },
-          {
-            "name": "The Tavern by WS",
-            "what": "American, smart and comfortable",
-            "price": "$$$",
-            "ensemblePick": false
-          },
-          {
-            "name": "Peak",
-            "what": "The view across Manhattan",
-            "price": "$$$$",
-            "ensemblePick": false
-          },
-          {
-            "name": "Estiatorio Milos",
-            "what": "Greek, the grand one",
-            "price": "$$$$",
-            "ensemblePick": false
-          }
-        ]
-      },
-      "tickets": {
-        "url": "https://www.eventbrite.com/e/winterlight-ravel-ma-mere-loye-stravinsky-petroushka-tickets-2004163929263",
-        "lowPrice": "15",
-        "highPrice": "70",
-        "currency": "USD",
-        "availability": "InStock"
-      }
-    },
     {
       "name": "The Chamber Music Society of Louisville",
       "url": "https://creartbox.nyc/concerts/louisville-chamber-music-society-2027.html",

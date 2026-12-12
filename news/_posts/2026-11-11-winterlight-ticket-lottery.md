@@ -6,11 +6,11 @@ tag: Tickets
 image: assets/img/ensemble.jpg
 alt: CreArtBox in performance
 caption: CreArtBox at The DiMenna Center.
-link: Enter the lottery | lottery.html
-link: Winterlight, 11 December | concerts/winterlight-2026.html
+link: How the lottery worked | lottery.html
+link: Winterlight, 11 December | archive.html#y2026
 ---
 
-New York, NY, 11 November 2026. For [Winterlight](concerts/winterlight-2026.html), on 11 December, CreArtBox is giving away twenty tickets. They go as ten pairs, by lottery, to people who write to **info@creartbox.nyc** with **WINTERLIGHT LOTTERY** in the subject line and one sentence on why they would like to come. Entries close at midnight on 3 December. The draw is on 4 December, a week before the concert, and everyone who entered hears the result the same day.
+New York, NY, 11 November 2026. For [Winterlight](archive.html#y2026), on 11 December, CreArtBox is giving away twenty tickets. They go as ten pairs, by lottery, to people who write to **info@creartbox.nyc** with **WINTERLIGHT LOTTERY** in the subject line and one sentence on why they would like to come. Entries close at midnight on 3 December. The draw is on 4 December, a week before the concert, and everyone who entered hears the result the same day.
 
 [How to enter is here](lottery.html), and it takes about a minute.
 
@@ -40,6 +40,6 @@ Your email address is used to tell you the result and then it is deleted. We wil
 
 ## The concert
 
-[Winterlight](concerts/winterlight-2026.html) is on Friday 11 December at 7:30 pm, at The DiMenna Center for Classical Music, 450 West 37th Street. The programme is the world premiere of Hannah Selin&#x27;s *Tectonic Lullaby*, Ravel&#x27;s *Ma Mère l&#x27;Oye* with projections built from historical editions of the fairy tales it draws on, Oliver Caplan&#x27;s *Canciones de Monteverde*, chosen through the open call, and Stravinsky&#x27;s *Petroushka* in a chamber arrangement.
+[Winterlight](archive.html#y2026) is on Friday 11 December at 7:30 pm, at The DiMenna Center for Classical Music, 450 West 37th Street. The programme is the world premiere of Hannah Selin&#x27;s *Tectonic Lullaby*, Ravel&#x27;s *Ma Mère l&#x27;Oye* with projections built from historical editions of the fairy tales it draws on, Oliver Caplan&#x27;s *Canciones de Monteverde*, chosen through the open call, and Stravinsky&#x27;s *Petroushka* in a chamber arrangement.
 
-If you win, that is the evening. If you do not, [tickets start at $15](concerts/winterlight-2026.html), and we would rather see you there than not.
+If you win, that is the evening. If you do not, [tickets start at $15](archive.html#y2026), and we would rather see you there than not.
