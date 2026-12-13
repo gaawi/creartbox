@@ -22,7 +22,8 @@ import sys
 NAV = [("news.html", "News")]
 # in the footer, under The Organization: presenters look there, and the
 # strip has no room for a tenth item
-FOOT = [("news.html", "News"), ("presenters.html", "For presenters")]
+FOOT = [("news.html", "News"), ("presenters.html", "For presenters"),
+        ("pay.html", "Pay an invoice")]
 # in the footer, under Program, next to the calendar it belongs with
 FOOT_PROGRAM = [("classical-concerts-nyc.html", "Coming to a concert"),
                 ("discography.html", "Recordings")]
