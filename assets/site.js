@@ -679,11 +679,30 @@ function initTransparentMasthead() {
   if (!document.body.classList.contains("hero-transparent")) return;
   const masthead = document.querySelector(".masthead");
   if (!masthead) return;
+
+  /* The bar floats over the hero image with no background of its own, so
+     it has to turn solid before anything scrolls underneath it. It used
+     to do that at six tenths of the window height, which is a desktop
+     measurement: there the heading sits low in a tall hero. On a phone
+     the heading starts about a hundred pixels down, so it slid under a
+     transparent bar after one flick of the thumb and the two sets of
+     white letters lay on top of each other.
+
+     So the trigger is the hero's own first line instead of a fraction of
+     the window: the moment it reaches the bar, the bar fills in. The
+     class only changes colours, never the bar's height, so there is
+     nothing for this to oscillate against. */
+  const hero = document.querySelector(".hero-fullbleed, .hero");
+  const first = hero && hero.querySelector(".hero-tag, .hero-content h1, h1");
+
   const onScroll = () => {
-    const threshold = Math.min(window.innerHeight * 0.6, 540);
-    masthead.classList.toggle("scrolled", window.scrollY > threshold);
+    const solid = first
+      ? first.getBoundingClientRect().top <= masthead.getBoundingClientRect().bottom
+      : window.scrollY > Math.min(window.innerHeight * 0.6, 540);
+    masthead.classList.toggle("scrolled", solid);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
   onScroll();
 }
 

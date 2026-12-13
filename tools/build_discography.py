@@ -415,7 +415,7 @@ TEMPLATE = """<!doctype html>
   </div>
 </footer>
 
-<script src="assets/site.js?v=64"></script>
+<script src="assets/site.js?v=65"></script>
 <div class="audio-dock" id="audio-dock" hidden aria-label="Audio player">
   <div class="ad-info">
     <div class="ad-composer" data-ad-composer>&#8212;</div>
@@ -493,7 +493,7 @@ REVIEW_TEMPLATE = """<!doctype html>
   </div>
 </footer>
 
-<script src="../../assets/site.js?v=64"></script>
+<script src="../../assets/site.js?v=65"></script>
 <div class="audio-dock" id="audio-dock" hidden aria-label="Audio player">
   <div class="ad-info">
     <div class="ad-composer" data-ad-composer>&#8212;</div>

@@ -176,7 +176,7 @@ def page_html(program, pages, ratio, pw, ph):
   </div>
 </footer>
 
-<script src="../assets/site.js?v=64"></script>
+<script src="../assets/site.js?v=65"></script>
 <script src="../assets/program-viewer.js?v=1"></script>
 </body>
 </html>
