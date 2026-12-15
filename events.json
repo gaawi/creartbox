@@ -3,17 +3,17 @@
   "url": "https://creartbox.nyc/",
   "description": "A New York chamber music ensemble, founded 2013. Classical and contemporary music with original stage design and visual art.",
   "note": "Upcoming concerts only. Each event carries two things: `composers` for anyone searching by name, and `evening` for anyone choosing what to do on a given night, which is most people. Tickets are sold on Eventbrite at the url under tickets.",
-  "generated": "2026-12-12",
+  "generated": "2026-12-15",
   "calls": [
     {
       "url": "https://creartbox.nyc/calls/scores-international.html",
       "who": "International, any nationality",
-      "deadline": "15 December 2026"
+      "deadline": "20 December 2026"
     },
     {
       "url": "https://creartbox.nyc/calls/scores-american.html",
       "who": "American composers",
-      "deadline": "15 December 2026"
+      "deadline": "20 December 2026"
     }
   ],
   "events": [

@@ -68,8 +68,8 @@ Machine-readable version of what follows: https://creartbox.nyc/events.json
 
 ## Open calls for composers
 
-- [Call for Scores, International, any nationality](https://creartbox.nyc/calls/scores-international.html). Deadline 15 December 2026.
-- [Call for Scores, American composers](https://creartbox.nyc/calls/scores-american.html). Deadline 15 December 2026.
+- [Call for Scores, International, any nationality](https://creartbox.nyc/calls/scores-international.html). Deadline 20 December 2026.
+- [Call for Scores, American composers](https://creartbox.nyc/calls/scores-american.html). Deadline 20 December 2026.
 
 ## Records
 
