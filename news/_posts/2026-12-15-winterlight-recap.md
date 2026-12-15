@@ -1,7 +1,7 @@
 ---
 title: Petroushka without the dancers
 date: 2026-12-15
-dek: Two of the four works we played on 11 December were written for forces we do not have, and both came with pictures attached. Getting them into a room with five players meant deciding twice over what to keep, and the arrangements turned out to be the thing people wanted to talk about afterwards.
+dek: A premiere whose electronics nobody had heard, not even the players, made live off a microphone in the piano. Two works written for forces we do not have and for eyes as much as ears. The arrangements are what people stayed to talk about.
 tag: Concert
 image: assets/img/news/winterlight-2026.jpg
 alt: The DiMenna Center during Winterlight, with illustrations from Ma Mère l'Oye projected across the back wall
@@ -32,9 +32,11 @@ The rule has not changed since the first CreArtBox evening. Nothing on stage is 
 
 ## Both composers were in the hall
 
-The evening opened with a world premiere. Hannah Selin, a composer, violist and vocalist, wrote *Tectonic Lullaby* for piano quintet, and on 11 December it was played in public for the first time anywhere. She was there for it, and she had also made a sound space for the evening, so the first thing the audience heard that night was hers as well.
+The evening opened with a world premiere. Hannah Selin, a composer, violist and vocalist, wrote *Tectonic Lullaby* for piano quintet, and on 11 December it was played in public for the first time anywhere. She was in the hall for it, and she was also playing.
 
-Oliver Caplan was in the hall too, for *Canciones de Monteverde*. His piece reached the programme through our International Call for Scores, which is worth explaining: when it was chosen, nobody here knew whose it was, because the first round is read with the names taken off. Caplan has a career and a catalogue and none of it was in the room. What he heard on the night was the version we made with flute, which is its own kind of nerve-racking for a composer and, as far as we could tell, a good evening for him.
+The piece has an electronic layer, a sound space built live off a microphone inside the piano, and she made it in the moment. Not a prepared track, not something rehearsed into shape over the autumn. Nobody had heard it before the concert, and that includes the five of us on stage. You can rehearse a premiere until you are sure of it. You cannot rehearse that. The quintet went out and played a piece whose other half was being invented behind them while they played it, in front of an audience, once.
+
+Oliver Caplan was in the hall too, for *Canciones de Monteverde*. His piece reached the programme through our International Call for Scores, which is worth explaining: when it was chosen, nobody here knew whose it was, because the first round is read with the names taken off. Caplan has a career and a catalogue and none of it was in the room. What he heard on the night was the version we made with flute.
 
 ## Who played it
 
