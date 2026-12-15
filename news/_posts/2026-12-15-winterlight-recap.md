@@ -26,6 +26,8 @@ That sounds like a small distinction and it is not. Starting from the orchestra,
 
 >> Starting from the orchestra, every decision is a loss. Starting from the piano, every decision is a gain.
 
+![The flutist playing, close, lit against a dark hall](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0038.jpg "The flute is one of the gains: an orchestral line that the four-hand original never had anywhere to put.")
+
 ## And where the pictures went
 
 *Ma Mère l'Oye* has the same problem from the other direction. Ravel wrote it in 1908 on tales by Perrault, Madame d'Aulnoy and Madame Leprince de Beaumont: Sleeping Beauty, Tom Thumb, Beauty and the Beast. Those tales had been illustrated for two hundred years before he touched them, and the audience he wrote for had the pictures in their heads already. Most of ours do not.
@@ -48,6 +50,8 @@ Oliver Caplan was in the hall too, for *Canciones de Monteverde*. His piece reac
 
 Guillermo Laporta, flute. Josefina Urraca, piano. Emilie-Anne Gendron, violin. Matthew Cohen, viola. Julia Yang, cello.
 
+![A violinist and a cellist playing, heads close together](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0276.jpg "Violin and cello, mid-phrase.")
+
 All five of the core ensemble, which is worth saying because it is not a given. We use substitutes when a date needs them, and a programme does not always call for everyone: *Currents*, six weeks earlier, went out without flute at all. On 11 December the five people whose names are on the ensemble were the five people on the stage.
 
 ## Seventy-nine minutes
@@ -57,6 +61,8 @@ No interval. Doors at 7:30, out by about five to nine. We keep doing this on pur
 ## What the room did
 
 We sold CDs at a concert for the first time: recordings of past evenings, on a table at the back, which is an ordinary thing for a band to do and a thing chamber ensembles mostly do not. They went. Between the discs and the donations, 11 December took considerably more than our nights usually take.
+
+![The audience applauding, seen from among them, the players standing on stage](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0341.jpg "The applause, from inside the audience.")
 
 We are putting that next to the twenty free seats on purpose, because the two are supposed to contradict each other and did not. The argument for the lottery was that the barrier to a first chamber concert is not fifteen dollars, it is not knowing whether you will like it, and that a hall with more people in it is worth more than twenty unsold tickets. An evening that gave seats away and then took more money than usual is the first evidence we have that this is true rather than merely a nice thing to say.
 
