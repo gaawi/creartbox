@@ -8157,3 +8157,29 @@ html.after-curtain .tn-after { display: block; }
 @media (max-width: 560px) {
   .news-pull { margin: 28px 0; padding: 20px 18px; }
 }
+
+/* the related posts in the sidebar, each with its own frame */
+.news-side-list > li > a {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.news-side-thumb {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+.news-side-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.news-side-list > li > a:hover .news-side-thumb img { transform: scale(1.05); }
+.news-side-text { display: block; min-width: 0; }
+@media (max-width: 860px) {
+  .news-side-list > li > a { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }
+}

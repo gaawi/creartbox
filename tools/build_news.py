@@ -42,7 +42,7 @@ POSTS_DIR = "news/_posts"
 OUT_DIR = "news"
 INDEX = "news.html"
 FEED = "feed.xml"
-CSS = "assets/styles.css?v=202"
+CSS = "assets/styles.css?v=203"
 JS = "assets/site.js?v=65"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
@@ -374,11 +374,17 @@ def post_page(post, others):
     side = ""
     if others:
         rows = "\n".join(
-            '          <li><a href="{p}news/{slug}.html">'
+            '          <li><a href="{p}news/{slug}.html">{thumb}'
+            '<span class="news-side-text">'
             '<span class="news-side-date">{date}</span>'
-            '<span class="news-side-title">{title}</span></a></li>'.format(
+            '<span class="news-side-title">{title}</span></span></a></li>'.format(
                 p=prefix, slug=o["slug"], date=short_date(o["dt"]),
-                title=inline(o["title"], prefix))
+                title=inline(o["title"], prefix),
+                # a headline in a sidebar is a list; a headline with the
+                # picture beside it is something you might click
+                thumb=('<span class="news-side-thumb">'
+                       '<img src="%s" alt="" loading="lazy"></span>'
+                       % src_of(o["image"], prefix)) if o.get("image") else "")
             for o in others)
         side = ('      <aside class="news-side">\n'
                 '        <div class="news-side-h">More from the news</div>\n'
