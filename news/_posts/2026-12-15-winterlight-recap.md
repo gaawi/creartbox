@@ -12,7 +12,7 @@ link: The 2026/27 season | concerts.html
 
 The evening opened with a first performance. *Tectonic Lullaby*, by Hannah Selin, written for piano quintet, had never been played in public anywhere before 11 December. Selin is a composer, violist and vocalist, she was in the hall, and she was working: the piece carries an electronic layer and she ran it live, some of it off a microphone in the piano, the quintet feeding its own sound into the thing answering it. That layer was still being finished when the audience came in. Ten minutes.
 
-![The pianist at the keyboard, lit warm, seen from the side](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0043_1.jpg "Part of the electronics came off a microphone in this piano.")
+![The piano seen from the side, the rest of the quintet playing behind it](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0159.jpg "Part of the electronics came off a microphone in this piano.")
 
 The other sixty-nine minutes were a piece chosen without knowing whose it was, and two large works written for forces we do not have.
 
@@ -36,7 +36,7 @@ So we went and found them. What filled the back wall of The DiMenna Center durin
 
 Those ones are animated, built in After Effects over the autumn, frame by frame against the score. The Ravel needed finding and restoring. *Petroushka* needed drawing.
 
-![The hall with a projection filling the back wall above the piano and the audience](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0237.jpg "The second of the two projection designs, horizontal across the wall of The DiMenna Center.")
+![A drawn head with flowing hair projected across the back wall, the players small beneath it](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0202e.jpg "The projections at their most graphic, across the wall of The DiMenna Center.")
 
 The rule has not changed since the first CreArtBox evening. Nothing on stage is decoration. If a projection is not doing the work the music is doing at that moment, it comes out. That is quick to write and it is where the rehearsal time goes.
 
@@ -62,7 +62,7 @@ We are putting that next to the twenty free seats on purpose, because the two ar
 
 What we felt from the stage was an audience sitting close and paying attention, and staying afterwards. That is an impression and not a measurement. The money is the measurement.
 
-![The five players and the composers standing at the end of the concert](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0367.jpg "The end of the evening, 11 December 2026.")
+![The players and composers standing together on stage at the end of the concert](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0189.jpg "The end of the evening, 11 December 2026. Photograph by Tao Ho, like all 75.")
 
 Seventy-five photographs from the night are [in the archive](archive/winterlight-2026-12.html), in web size and at full resolution, all of them by Tao Ho. The projections are in most of them, which is the quickest way to see what the argument above actually looked like.
 

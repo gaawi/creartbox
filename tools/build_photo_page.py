@@ -97,16 +97,17 @@ PAGES = [
         # by the ensemble: the fairy-tale figures across the wall, which
         # survive being made small where a wide stage does not.
         "cover": "_DSC0235e.jpg",
-        # Six more, opening on the bow, then the players close and the
-        # room wide in turn:
-        #   MG_0367  the whole company on their feet at the end
-        #   0043_1   the pianist in profile, warm, over the keys
-        #   MG_0081  the flute, hands only
-        #   MG_0110  the cellist, looking up from the part
-        #   MG_0120  the violinist, black and white, head down
-        #   0237     the other projection, horizontal across the wall
-        "second": ["_MG_0367.jpg", "_DSC0043_1.jpg", "_MG_0081.jpg",
-                   "_MG_0110.jpg", "_MG_0120.jpg", "_DSC0237.jpg"],
+        # The ensemble's six, in a rhythm: the wall, a player, two
+        # players, the piano, and the two ways a concert ends.
+        #   0202e    the drawn head and its hair across the wall, the
+        #            most graphic the projections ever got
+        #   MG_0038  the flute, close, in the dark
+        #   MG_0276  violin and cello, heads together
+        #   MG_0159  the piano from the side, the quintet behind it
+        #   0189     the bow, composers on stage with the players
+        #   MG_0341  the applause, from inside the audience
+        "second": ["_DSC0202e.jpg", "_MG_0038.jpg", "_MG_0276.jpg",
+                   "_MG_0159.jpg", "_DSC0189.jpg", "_MG_0341.jpg"],
     },
 ]
 
