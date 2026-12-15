@@ -401,11 +401,17 @@ body.hero-transparent .masthead.scrolled .nav-strip a.active::after { background
 .hero-fullbleed h1 {
   font-family: var(--serif);
   color: #ffffff;
-  font-size: clamp(38px, 5.4vw, 88px);
+  /* One line at every width. The headline measures 12.15 times its own
+     font size, and the gutter is 20px at the narrow end, so 7vw always
+     leaves room: 22px of line in 23px of space at 320, and the 88px cap
+     takes over long before the screen runs out. Change the words and
+     this number has to be measured again. */
+  font-size: min(7vw, 88px);
+  white-space: nowrap;
   line-height: 1.05;
   letter-spacing: -0.022em;
   font-weight: 300;
-  max-width: 22ch;
+  max-width: none;
   margin: 24px 0 0;
   text-shadow: 0 2px 12px rgba(0,0,0,0.28);
 }
@@ -2926,8 +2932,8 @@ figure { margin: 0; }
   .give-card { padding: 24px 18px; }
   .give-custom input { padding: 14px 14px; font-size: 17px; }
   .give-custom .sym { padding: 0 14px; font-size: 18px; }
-  /* Hero text fits better on small screens */
-  .hero-fullbleed h1 { font-size: clamp(34px, 9vw, 60px); }
+  /* the hero headline sizes itself from the viewport now, so that it
+     stays on one line; nothing to override here */
   .hero-fullbleed .hero-content { padding-bottom: 32px; }
   .hero-fullbleed .hero-cta { width: 100%; }
   .hero-fullbleed .hero-cta .btn { flex: 1; justify-content: center; }
@@ -8194,35 +8200,41 @@ html.after-curtain .tn-after { display: block; }
 .hero-mark {
   display: block;
   width: 96px;
+  --mark-half: 48px;
   height: auto;
   margin: 0 0 26px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-mark {
-    animation: hero-mark-in 900ms cubic-bezier(.2,.7,.2,1) both;
+    animation: hero-mark-in 1150ms cubic-bezier(.3,.8,.25,1) both;
   }
   .hero-content h1 {
-    animation: hero-rise 700ms cubic-bezier(.2,.7,.2,1) 620ms both;
+    animation: hero-rise 700ms cubic-bezier(.2,.7,.2,1) 1120ms both;
   }
   .hero-content .hero-tag {
-    animation: hero-rise 600ms cubic-bezier(.2,.7,.2,1) 420ms both;
+    animation: hero-rise 600ms cubic-bezier(.2,.7,.2,1) 980ms both;
   }
   .hero-content .hero-row {
-    animation: hero-rise 700ms cubic-bezier(.2,.7,.2,1) 820ms both;
+    animation: hero-rise 700ms cubic-bezier(.2,.7,.2,1) 1320ms both;
   }
   .hero-content .hero-next {
-    animation: hero-rise 700ms cubic-bezier(.2,.7,.2,1) 980ms both;
+    animation: hero-rise 700ms cubic-bezier(.2,.7,.2,1) 1470ms both;
   }
 }
 @keyframes hero-mark-in {
-  0%   { opacity: 0; transform: translateY(10px) scale(.82); }
-  60%  { opacity: 1; transform: translateY(0) scale(1.04); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  /* It opens in the middle of the frame, holds there, and slides to its
+     corner as the title comes up. The margin carries it because a
+     percentage margin resolves against the column, which is the only
+     way to say "the centre of this column" without measuring it. */
+  0%   { opacity: 0; margin-left: calc(50% - var(--mark-half)); transform: scale(.88); }
+  18%  { opacity: 1; margin-left: calc(50% - var(--mark-half)); transform: scale(1); }
+  55%  { opacity: 1; margin-left: calc(50% - var(--mark-half)); transform: scale(1); }
+  100% { opacity: 1; margin-left: 0; transform: scale(1); }
 }
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 560px) {
-  .hero-mark { width: 72px; margin-bottom: 16px; }
+  .hero-mark { width: 72px; --mark-half: 36px; margin-bottom: 16px; }
 }
