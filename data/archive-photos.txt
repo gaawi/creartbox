@@ -205,13 +205,13 @@ winterlight-2026-12 | Winterlight, The DiMenna Center, 11 December 2026
   web _DSC0185.jpg
   web _DSC0189.jpg
   web _DSC0198.jpg
-  web _DSC0202.jpg
+  web _DSC0202e.jpg
   web _DSC0212.jpg
   web _DSC0214.jpg
   web _DSC0218.jpg
   web _DSC0228.jpg
   web _DSC0231.jpg
-  web _DSC0235.jpg
+  web _DSC0235e.jpg
   web _DSC0237.jpg
   web _MG_0006.jpg
   web _MG_0009.jpg
@@ -280,13 +280,13 @@ winterlight-2026-12 | Winterlight, The DiMenna Center, 11 December 2026
   hd _DSC0185.jpg
   hd _DSC0189.jpg
   hd _DSC0198.jpg
-  hd _DSC0202.jpg
+  hd _DSC0202e.jpg
   hd _DSC0212.jpg
   hd _DSC0214.jpg
   hd _DSC0218.jpg
   hd _DSC0228.jpg
   hd _DSC0231.jpg
-  hd _DSC0235.jpg
+  hd _DSC0235e.jpg
   hd _DSC0237.jpg
   hd _MG_0006.jpg
   hd _MG_0009.jpg

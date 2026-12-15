@@ -96,7 +96,7 @@ PAGES = [
         # and the one that stands for the night in archive.html, chosen
         # by the ensemble: the fairy-tale figures across the wall, which
         # survive being made small where a wide stage does not.
-        "cover": "_DSC0235.jpg",
+        "cover": "_DSC0235e.jpg",
         # Six more, the players close and the room wide, in turn:
         #   0043_1   the pianist in profile, warm, over the keys
         #   MG_0081  the flute, hands only
