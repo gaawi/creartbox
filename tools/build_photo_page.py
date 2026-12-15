@@ -84,28 +84,28 @@ PAGES = [
         "month": "Dec", "day": "11", "year": "2026",
         "venue": "The DiMenna Center \u00b7 450 W 37th St",
         "place": "New York, NY",
-        # The ensemble picked the first three; the fourth closes the
-        # evening, the way Currents ends on the bow.
+        # The cover opens the page, then the ensemble's own three.
+        #   0235e    the fairy-tale figures across the back wall, the
+        #            frame that stands for the night in the archive
         #   0132     the stage wide, violin, bass and piano in warm wood
         #   0161     the room itself, the audience out of focus and the
         #            stage burning behind them
-        #   0231     Ma Mere l'Oye on the back wall, the ballerina and
-        #            the moon: the projections are what the night was
-        #   MG_0367  the whole company on their feet at the end
-        "top": ["_DSC0132.jpg", "_DSC0161.jpg", "_DSC0231.jpg", "_MG_0367.jpg"],
+        #   0231     Ma Mere l'Oye again, the ballerina and the moon
+        "top": ["_DSC0235e.jpg", "_DSC0132.jpg", "_DSC0161.jpg", "_DSC0231.jpg"],
         # and the one that stands for the night in archive.html, chosen
         # by the ensemble: the fairy-tale figures across the wall, which
         # survive being made small where a wide stage does not.
         "cover": "_DSC0235e.jpg",
-        # Six more, the players close and the room wide, in turn:
+        # Six more, opening on the bow, then the players close and the
+        # room wide in turn:
+        #   MG_0367  the whole company on their feet at the end
         #   0043_1   the pianist in profile, warm, over the keys
         #   MG_0081  the flute, hands only
         #   MG_0110  the cellist, looking up from the part
         #   MG_0120  the violinist, black and white, head down
         #   0237     the other projection, horizontal across the wall
-        #   MG_0342  the company on stage, seen past the audience
-        "second": ["_DSC0043_1.jpg", "_MG_0081.jpg", "_MG_0110.jpg",
-                   "_MG_0120.jpg", "_DSC0237.jpg", "_MG_0342.jpg"],
+        "second": ["_MG_0367.jpg", "_DSC0043_1.jpg", "_MG_0081.jpg",
+                   "_MG_0110.jpg", "_MG_0120.jpg", "_DSC0237.jpg"],
     },
 ]
 
@@ -155,6 +155,13 @@ def page(spec, shots):
             for n in names)
 
     chosen = [n for n in spec.get("top", []) if n in web] or web[:4]
+    # The frame that stands for the night in archive.html opens the
+    # night's own page too. A visitor who clicks a thumbnail should land
+    # on the photograph they clicked, not hunt for it further down.
+    cover = spec.get("cover")
+    if cover and cover in web:
+        chosen = [cover] + [n for n in chosen if n != cover]
+        chosen = chosen[:4]
     top = "".join(
         '<a class="g-item" href="{b}/web/{n}" target="_blank">'
         '<img src="{b}/web/{n}" alt="{t}"></a>'.format(b=base, n=html.escape(n), t=title)
