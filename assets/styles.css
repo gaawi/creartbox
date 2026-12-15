@@ -8132,30 +8132,27 @@ html.after-curtain .tn-after { display: block; }
 
 /* ============================================================
    NEWS: pull quotes
-   A line lifted out of the column and set large, the way a magazine
-   breaks a long read. Not a blockquote: nobody is being quoted.
+   A line lifted out of the column, boxed. Squared off and kept small:
+   it punctuates the column instead of interrupting it.
    ============================================================ */
 .news-pull {
-  margin: 38px 0;
-  padding: 26px 28px;
-  border-top: 2px solid var(--accent);
-  border-bottom: 1px solid var(--rule);
+  margin: 30px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--ink);
+  border-left-width: 3px;
+  border-left-color: var(--accent);
   background: var(--paper-2);
 }
 .news-pull p {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-size: 1.12rem;
+  line-height: 1.45;
   text-wrap: balance;
 }
-@media (min-width: 1100px) {
-  /* out into the margin, where a magazine would put it */
-  .news-pull { margin-left: -56px; margin-right: -56px; padding-left: 56px; padding-right: 56px; }
-}
 @media (max-width: 560px) {
-  .news-pull { margin: 28px 0; padding: 20px 18px; }
+  .news-pull { margin: 24px 0; padding: 15px 16px; }
+  .news-pull p { font-size: 1.04rem; }
 }
 
 /* the related posts in the sidebar, each with its own frame */

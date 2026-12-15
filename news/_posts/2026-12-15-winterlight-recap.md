@@ -1,5 +1,5 @@
 ---
-title: Hannah Selin's Tectonic Lullaby, half of it invented on the night
+title: Tectonic Lullaby, and a Petroushka with no dancers
 date: 2026-12-15
 dek: The electronics in Hannah Selin's premiere were made live live, some of it off a microphone in the piano, and nobody had heard them, including the five of us playing. Ravel and Stravinsky arranged from the piano outwards, the pictures put back on the wall, twenty seats given away, and the best night we have had at a merchandise table.
 tag: Concert
@@ -10,17 +10,11 @@ link: All 75 photographs | archive/winterlight-2026-12.html
 link: The 2026/27 season | concerts.html
 ---
 
-*Tectonic Lullaby*, by Hannah Selin, was played in public for the first time anywhere on 11 December, at The DiMenna Center, and half of it did not exist until that moment.
-
-Selin is a composer, violist and vocalist. She wrote the piece for piano quintet, she was in the hall, and she was working: the piece has an electronic layer and she built it live. Some of it came off a microphone in the piano, the quintet feeding its own sound into the thing that was answering it, and some of it did not. No prepared track. Nothing rehearsed into shape over the autumn. Nobody had heard it before the concert, and that includes the five of us on stage.
-
-The quintet had rehearsed its half of the piece all autumn. The other half arrived at the same time as the audience did. So five players who knew their parts cold walked out and played them against something nobody could have practised with, because it did not exist yet, and they got one go at it.
+The evening opened with a first performance. *Tectonic Lullaby*, by Hannah Selin, written for piano quintet, had never been played in public anywhere before 11 December. Selin is a composer, violist and vocalist, she was in the hall, and she was working: the piece carries an electronic layer and she ran it live, some of it off a microphone in the piano, the quintet feeding its own sound into the thing answering it. That layer was still being finished when the audience came in. Ten minutes.
 
 ![The pianist at the keyboard, lit warm, seen from the side](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0043_1.jpg "Part of the electronics came off a microphone in this piano.")
 
->> The quintet had rehearsed its half all autumn. The other half arrived at the same time as the audience did.
-
-That was ten minutes of the evening. The other sixty-nine were two large works written for forces we do not have, and a piece chosen without knowing whose it was.
+The other sixty-nine minutes were a piece chosen without knowing whose it was, and two large works written for forces we do not have.
 
 ## Where an arrangement starts
 
@@ -70,7 +64,7 @@ What we felt from the stage was an audience sitting close and paying attention, 
 
 ![The five players and the composers standing at the end of the concert](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0367.jpg "The end of the evening, 11 December 2026.")
 
-Seventy-five photographs from the night are [in the archive](archive/winterlight-2026-12.html), in web size and at full resolution. The projections are in most of them, which is the quickest way to see what the argument above actually looked like.
+Seventy-five photographs from the night are [in the archive](archive/winterlight-2026-12.html), in web size and at full resolution, all of them by Tao Ho. The projections are in most of them, which is the quickest way to see what the argument above actually looked like.
 
 The records are [here](discography.html), the same ones that were on the table.
 

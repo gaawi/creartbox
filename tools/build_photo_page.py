@@ -77,6 +77,7 @@ PAGES = [
     {
         "slug": "winterlight-2026-12",
         "title": "Winterlight",
+        "photographer": "Tao Ho",
         "folder": "2026-12-11-winterlight-photos",
         "originals": "hd",
         "source": "d2664fb5^:concerts/winterlight-2026.html",
@@ -317,7 +318,7 @@ def page(spec, shots):
     <button class="allphotos-modal-close" data-allphotos-close aria-label="Close">&#215;</button>
     <header class="allphotos-modal-head">
       <h2>{title} - all photos</h2>
-      <p>{nweb} web-size JPGs (click to open full size, right-click to save).</p>
+      <p>{nweb} web-size JPGs (click to open full size, right-click to save).{credit}</p>
     </header>
     <div class="ga-grid">{gallery}</div>
 {originals}  </div>
@@ -348,7 +349,9 @@ def page(spec, shots):
            css=css, js=js, top=top, topn=len(chosen),
            description=description, performers=performers, programme=programme,
            nweb=len(web), gallery=grid(web, "web", "ga-item", ""),
-           originals=originals, booklet=booklet, more=more)
+           originals=originals, booklet=booklet, more=more,
+           credit=(" Photographs by %s." % html.escape(spec["photographer"]))
+                  if spec.get("photographer") else "")
 
 
 def sync_cover(spec, src):
