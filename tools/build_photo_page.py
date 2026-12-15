@@ -74,6 +74,39 @@ PAGES = [
         "second": ["_DSC0634.jpg", "_MG_0437.jpg", "_DSC0483.jpg",
                    "_MG_0531.jpg", "_DSC0656.jpg", "_DSC0612.jpg"],
     },
+    {
+        "slug": "winterlight-2026-12",
+        "title": "Winterlight",
+        "folder": "2026-12-11-winterlight-photos",
+        "originals": "hd",
+        "source": "d2664fb5^:concerts/winterlight-2026.html",
+        "part_of": "New York Series \u00b7 Winter",
+        "month": "Dec", "day": "11", "year": "2026",
+        "venue": "The DiMenna Center \u00b7 450 W 37th St",
+        "place": "New York, NY",
+        # The ensemble picked the first three; the fourth closes the
+        # evening, the way Currents ends on the bow.
+        #   0132     the stage wide, violin, bass and piano in warm wood
+        #   0161     the room itself, the audience out of focus and the
+        #            stage burning behind them
+        #   0231     Ma Mere l'Oye on the back wall, the ballerina and
+        #            the moon: the projections are what the night was
+        #   MG_0367  the whole company on their feet at the end
+        "top": ["_DSC0132.jpg", "_DSC0161.jpg", "_DSC0231.jpg", "_MG_0367.jpg"],
+        # and the one that stands for the night in archive.html, chosen
+        # by the ensemble: the fairy-tale figures across the wall, which
+        # survive being made small where a wide stage does not.
+        "cover": "_DSC0235.jpg",
+        # Six more, the players close and the room wide, in turn:
+        #   0043_1   the pianist in profile, warm, over the keys
+        #   MG_0081  the flute, hands only
+        #   MG_0110  the cellist, looking up from the part
+        #   MG_0120  the violinist, black and white, head down
+        #   0237     the other projection, horizontal across the wall
+        #   MG_0342  the company on stage, seen past the audience
+        "second": ["_DSC0043_1.jpg", "_MG_0081.jpg", "_MG_0110.jpg",
+                   "_MG_0120.jpg", "_DSC0237.jpg", "_MG_0342.jpg"],
+    },
 ]
 
 
