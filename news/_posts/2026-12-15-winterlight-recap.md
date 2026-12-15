@@ -14,11 +14,11 @@ link: The 2026/27 season | concerts.html
 
 Selin is a composer, violist and vocalist. She wrote the piece for piano quintet, she was in the hall, and she was working: the piece has an electronic layer and she built it live. Some of it came off a microphone in the piano, the quintet feeding its own sound into the thing that was answering it, and some of it did not. No prepared track. Nothing rehearsed into shape over the autumn. Nobody had heard it before the concert, and that includes the five of us on stage.
 
-You can rehearse a premiere until you are sure of it. You cannot rehearse that. The quintet walked out and played a piece whose other half was being invented behind them while they played it, in front of an audience, once.
+The quintet had rehearsed its half of the piece all autumn. The other half arrived at the same time as the audience did. So five players who knew their parts cold walked out and played them against something nobody could have practised with, because it did not exist yet, and they got one go at it.
 
 ![The pianist at the keyboard, lit warm, seen from the side](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0043_1.jpg "Part of the electronics came off a microphone in this piano.")
 
->> You can rehearse a premiere until you are sure of it. You cannot rehearse that.
+>> The quintet had rehearsed its half all autumn. The other half arrived at the same time as the audience did.
 
 That was ten minutes of the evening. The other sixty-nine were two large works written for forces we do not have, and a piece chosen without knowing whose it was.
 
