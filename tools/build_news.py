@@ -42,7 +42,7 @@ POSTS_DIR = "news/_posts"
 OUT_DIR = "news"
 INDEX = "news.html"
 FEED = "feed.xml"
-CSS = "assets/styles.css?v=201"
+CSS = "assets/styles.css?v=202"
 JS = "assets/site.js?v=65"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
@@ -97,6 +97,18 @@ BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
 ITAL_RE = re.compile(r"(?<!\*)\*([^*]+)\*(?!\*)")
 
 
+def src_of(src, prefix):
+    """Where an image actually lives.
+
+    A post can point at a file in the repository, which is relative to
+    the page and takes the prefix, or at one already on the CDN, which
+    does not: "../https://..." fetches nothing. The archive galleries
+    stream from Bunny and a post should be able to use the same frames
+    without a copy of each one landing in here.
+    """
+    return src if src.startswith(("http://", "https://", "/")) else prefix + src
+
+
 def inline(text, prefix):
     out = html.escape(text.strip(), quote=True)
 
@@ -137,11 +149,18 @@ def markdown(body, prefix):
         elif IMAGE_RE.match(line.strip()):
             alt, src, cap = IMAGE_RE.match(line.strip()).groups()
             blocks.append(
-                '<figure class="news-fig"><img src="{p}{src}" alt="{alt}" loading="lazy">{cap}'
+                '<figure class="news-fig"><img src="{src}" alt="{alt}" loading="lazy">{cap}'
                 '</figure>'.format(
-                    p=prefix, src=src, alt=html.escape(alt, quote=True),
+                    src=src_of(src, prefix), alt=html.escape(alt, quote=True),
                     cap=('<figcaption class="cap">%s</figcaption>' % inline(cap, prefix))
                     if cap else ""))
+            i += 1
+        elif line.startswith(">>"):
+            # a line lifted out of the piece and set large, the way a
+            # magazine breaks a column. No attribution: it is the
+            # article's own voice, not somebody being quoted.
+            blocks.append('<aside class="news-pull"><p>%s</p></aside>'
+                          % inline(line[2:].strip(), prefix))
             i += 1
         elif line.startswith(">"):
             # a quotation, and under it, after an empty > line, who said it
@@ -168,7 +187,7 @@ def markdown(body, prefix):
             blocks.append('<ul class="news-ul">%s</ul>' % "".join(items))
         else:
             para = []
-            while i < len(lines) and lines[i].strip() and not lines[i].startswith(("## ", "- ", ">", "![")):
+            while i < len(lines) and lines[i].strip() and not lines[i].startswith(("## ", "- ", ">", ">>", "![")):
                 para.append(lines[i].strip())
                 i += 1
             first = not blocks

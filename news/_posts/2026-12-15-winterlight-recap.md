@@ -1,7 +1,7 @@
 ---
-title: Petroushka without the dancers
+title: Hannah Selin's Tectonic Lullaby, half of it invented on the night
 date: 2026-12-15
-dek: A premiere whose electronics nobody had heard, not even the players, made live off a microphone in the piano. Two works written for forces we do not have and for eyes as much as ears. The arrangements are what people stayed to talk about.
+dek: The electronics in Hannah Selin's premiere were made live live, some of it off a microphone in the piano, and nobody had heard them, including the five of us playing. Ravel and Stravinsky arranged from the piano outwards, the pictures put back on the wall, twenty seats given away, and the best night we have had at a merchandise table.
 tag: Concert
 image: assets/img/news/winterlight-2026.jpg
 alt: The DiMenna Center during Winterlight, with illustrations from Ma Mère l'Oye projected across the back wall
@@ -10,15 +10,27 @@ link: All 75 photographs | archive/winterlight-2026-12.html
 link: The 2026/27 season | concerts.html
 ---
 
-Stravinsky wrote *Petroushka* for the Ballets Russes. It has a fairground, three puppets, a crowd and a death at the end, and in 1911 you watched all of that while you listened. Take the dancers away and put five musicians on a bare stage and the music still works. Everyone knows it works, because that is how it is nearly always played now. But two things have gone missing, and the concert hall has quietly agreed not to mention either of them.
+*Tectonic Lullaby*, by Hannah Selin, was played in public for the first time anywhere on 11 December, at The DiMenna Center, and half of it did not exist until that moment.
 
-We spent the autumn mentioning them.
+Selin is a composer, violist and vocalist. She wrote the piece for piano quintet, she was in the hall, and she was working: the piece has an electronic layer and she built it live. Some of it came off a microphone in the piano, the quintet feeding its own sound into the thing that was answering it, and some of it did not. No prepared track. Nothing rehearsed into shape over the autumn. Nobody had heard it before the concert, and that includes the five of us on stage.
+
+You can rehearse a premiere until you are sure of it. You cannot rehearse that. The quintet walked out and played a piece whose other half was being invented behind them while they played it, in front of an audience, once.
+
+![The pianist at the keyboard, lit warm, seen from the side](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0043_1.jpg "Part of the electronics came off a microphone in this piano.")
+
+>> You can rehearse a premiere until you are sure of it. You cannot rehearse that.
+
+That was ten minutes of the evening. The other sixty-nine were two large works written for forces we do not have, and a piece chosen without knowing whose it was.
 
 ## Where an arrangement starts
+
+Stravinsky wrote *Petroushka* for the Ballets Russes: a fairground, three puppets, a crowd and a death at the end, and in 1911 you watched all of that while you listened. Take the dancers away, put five musicians on a bare stage, and the music still works. Everyone knows it works, because that is how it is nearly always played now. But two things have gone missing, and the concert hall has quietly agreed not to mention either of them.
 
 The obvious way to get an orchestral score to five players is to cut it down. We went the other way round. For both the Stravinsky and the Ravel we started from the piano, four hands in the case of *Ma Mère l'Oye*, which is where Ravel began too, and then worked back out towards the orchestral version, pulling in the colours that only the orchestra has and that the piano had to leave behind.
 
 That sounds like a small distinction and it is not. Starting from the orchestra, every decision is a loss: which line goes, which doubling you can live without. Starting from the piano, every decision is a gain: this is the moment that wants the flute, this is where the viola can do what the horns were doing. You end up with a different piece than you would have got by subtraction, and the arrangements are what people stayed behind to talk about.
+
+>> Starting from the orchestra, every decision is a loss. Starting from the piano, every decision is a gain.
 
 ## And where the pictures went
 
@@ -28,13 +40,13 @@ So we went and found them. What filled the back wall of The DiMenna Center durin
 
 *Petroushka* needed the opposite. There was nothing to restore, because what the audience of 1911 saw was dancers, and we were not going to mime a ballet with five music stands. What the dancers carried was the story, so the projections carry the story instead: the fairground, the three puppets, the jealousy and the end of it, told illustratively across the wall while the music does its own telling. You can follow the plot of a ballet you have never seen, which is more than most concert performances of *Petroushka* offer you.
 
+Those ones are animated, built in After Effects over the autumn, frame by frame against the score. The Ravel needed finding and restoring. *Petroushka* needed drawing.
+
+![The hall with a projection filling the back wall above the piano and the audience](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0237.jpg "The second of the two projection designs, horizontal across the wall of The DiMenna Center.")
+
 The rule has not changed since the first CreArtBox evening. Nothing on stage is decoration. If a projection is not doing the work the music is doing at that moment, it comes out. That is quick to write and it is where the rehearsal time goes.
 
-## Both composers were in the hall
-
-The evening opened with a world premiere. Hannah Selin, a composer, violist and vocalist, wrote *Tectonic Lullaby* for piano quintet, and on 11 December it was played in public for the first time anywhere. She was in the hall for it, and she was also playing.
-
-The piece has an electronic layer, a sound space built live off a microphone inside the piano, and she made it in the moment. Not a prepared track, not something rehearsed into shape over the autumn. Nobody had heard it before the concert, and that includes the five of us on stage. You can rehearse a premiere until you are sure of it. You cannot rehearse that. The quintet went out and played a piece whose other half was being invented behind them while they played it, in front of an audience, once.
+## The piece nobody could name
 
 Oliver Caplan was in the hall too, for *Canciones de Monteverde*. His piece reached the programme through our International Call for Scores, which is worth explaining: when it was chosen, nobody here knew whose it was, because the first round is read with the names taken off. Caplan has a career and a catalogue and none of it was in the room. What he heard on the night was the version we made with flute.
 
@@ -42,10 +54,24 @@ Oliver Caplan was in the hall too, for *Canciones de Monteverde*. His piece reac
 
 Guillermo Laporta, flute. Josefina Urraca, piano. Emilie-Anne Gendron, violin. Matthew Cohen, viola. Julia Yang, cello.
 
+All five of the core ensemble, which is worth saying because it is not a given. We use substitutes when a date needs them, and a programme does not always call for everyone: *Currents*, six weeks earlier, went out without flute at all. On 11 December the five people whose names are on the ensemble were the five people on the stage.
+
 ## Seventy-nine minutes
 
 No interval. Doors at 7:30, out by about five to nine. We keep doing this on purpose. An interval is twenty minutes of queueing that breaks a programme in half, and an evening that ends before nine leaves the rest of the night to the people who came. Twenty of them were there on free seats: ten pairs given away by lottery in the weeks before, drawn a week ahead so the winners could plan an evening instead of being handed one.
 
+## What the room did
+
+We sold CDs at a concert for the first time: recordings of past evenings, on a table at the back, which is an ordinary thing for a band to do and a thing chamber ensembles mostly do not. They went. Between the discs and the donations, 11 December took considerably more than our nights usually take.
+
+We are putting that next to the twenty free seats on purpose, because the two are supposed to contradict each other and did not. The argument for the lottery was that the barrier to a first chamber concert is not fifteen dollars, it is not knowing whether you will like it, and that a hall with more people in it is worth more than twenty unsold tickets. An evening that gave seats away and then took more money than usual is the first evidence we have that this is true rather than merely a nice thing to say.
+
+What we felt from the stage was an audience sitting close and paying attention, and staying afterwards. That is an impression and not a measurement. The money is the measurement.
+
+![The five players and the composers standing at the end of the concert](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0367.jpg "The end of the evening, 11 December 2026.")
+
 Seventy-five photographs from the night are [in the archive](archive/winterlight-2026-12.html), in web size and at full resolution. The projections are in most of them, which is the quickest way to see what the argument above actually looked like.
+
+The records are [here](discography.html), the same ones that were on the table.
 
 The New York Series returns on **23 April 2027** with *Pressure and Release*, given over entirely to the open call: seven works, seven composers, one evening. The calendar is [here](concerts.html).
