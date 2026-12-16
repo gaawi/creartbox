@@ -1,77 +1,81 @@
 ---
-title: Tectonic Lullaby, and a Petroushka with no dancers
+title: Winterlight: From Tectonic Lullaby to Petroushka
 date: 2026-12-15
-dek: The electronics in Hannah Selin's premiere were made live live, some of it off a microphone in the piano, and nobody had heard them, including the five of us playing. Ravel and Stravinsky arranged from the piano outwards, the pictures put back on the wall, twenty seats given away, and the best night we have had at a merchandise table.
+dek: The second concert of our 2026/27 New York Series, with the world premiere of Hannah Selin's Tectonic Lullaby, Oliver Caplan's Canciones de Monteverde with flute, and new chamber arrangements of Ravel and Stravinsky alongside two visual productions.
 tag: Concert
 image: assets/img/news/winterlight-2026.jpg
 alt: The DiMenna Center during Winterlight, with illustrations from Ma Mère l'Oye projected across the back wall
-caption: Ma Mère l'Oye at The DiMenna Center, 11 December 2026.
+caption: Ma Mère l'Oye at The DiMenna Center, December 11, 2026.
 link: All 75 photographs | archive/winterlight-2026-12.html
 link: The 2026/27 season | concerts.html
 ---
 
-The evening opened with a first performance. *Tectonic Lullaby*, by Hannah Selin, written for piano quintet, had never been played in public anywhere before 11 December. Selin is a composer, violist and vocalist, she was in the hall, and she was working: the piece carries an electronic layer and she ran it live, some of it off a microphone in the piano, the quintet feeding its own sound into the thing answering it. That layer was still being finished when the audience came in. Ten minutes.
+On December 11, we returned to The DiMenna Center for *Winterlight*, the second concert of our 2026/27 New York Series. The program brought together music by Hannah Selin, Oliver Caplan, Maurice Ravel and Igor Stravinsky, alongside two visual productions we had been developing throughout the fall.
 
-![The piano seen from the side, the rest of the quintet playing behind it](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0159.jpg "Part of the electronics came off a microphone in this piano.")
+## Two contemporary works
 
-The other sixty-nine minutes were a piece chosen without knowing whose it was, and two large works written for forces we do not have.
+The evening began with the world premiere of *Tectonic Lullaby* by composer, violist and vocalist Hannah Selin.
 
-## Where an arrangement starts
+Written for our five musicians and electronics, the piece incorporates sounds captured directly from the piano during the performance. Hannah operated the electronics herself from the hall, processing the sounds of the ensemble in real time. We continued working with her on the electronic elements of the piece until shortly before the concert.
 
-Stravinsky wrote *Petroushka* for the Ballets Russes: a fairground, three puppets, a crowd and a death at the end, and in 1911 you watched all of that while you listened. Take the dancers away, put five musicians on a bare stage, and the music still works. Everyone knows it works, because that is how it is nearly always played now. But two things have gone missing, and the concert hall has quietly agreed not to mention either of them.
+We also performed Oliver Caplan's *Canciones de Monteverde* in a version incorporating the flute. Oliver, who joined us for the evening, was selected through our International Call for Scores, in which submissions are initially reviewed anonymously.
 
-The obvious way to get an orchestral score to five players is to cut it down. We went the other way round. For both the Stravinsky and the Ravel we started from the piano, four hands in the case of *Ma Mère l'Oye*, which is where Ravel began too, and then worked back out towards the orchestral version, pulling in the colours that only the orchestra has and that the piano had to leave behind.
+Having both composers with us gave us the opportunity to work directly with them during rehearsals and discuss their music with members of the audience after the performance.
 
-That sounds like a small distinction and it is not. Starting from the orchestra, every decision is a loss: which line goes, which doubling you can live without. Starting from the piano, every decision is a gain: this is the moment that wants the flute, this is where the viola can do what the horns were doing. You end up with a different piece than you would have got by subtraction, and the arrangements are what people stayed behind to talk about.
+## Ravel and Stravinsky
 
->> Starting from the orchestra, every decision is a loss. Starting from the piano, every decision is a gain.
+One of the most interesting aspects of preparing this program was developing the chamber arrangements of Ravel's *Ma Mère l'Oye* and Stravinsky's *Petroushka*.
 
-![The flutist playing, close, lit against a dark hall](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0038.jpg "The flute is one of the gains: an orchestral line that the four-hand original never had anywhere to put.")
+Rather than reducing the orchestral scores to fit our instrumentation, we used the piano versions as our starting point. In the case of *Ma Mère l'Oye*, this also meant returning to Ravel's original composition for piano four hands.
 
-## And where the pictures went
+From there, we studied the orchestral scores and gradually incorporated some of their instrumental colors and textures into our arrangements. Working this way gave us considerable freedom to explore the possibilities of the flute, violin, viola, cello and piano.
 
-*Ma Mère l'Oye* has the same problem from the other direction. Ravel wrote it in 1908 on tales by Perrault, Madame d'Aulnoy and Madame Leprince de Beaumont: Sleeping Beauty, Tom Thumb, Beauty and the Beast. Those tales had been illustrated for two hundred years before he touched them, and the audience he wrote for had the pictures in their heads already. Most of ours do not.
+![Guillermo Laporta during the performance](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0038.jpg "Guillermo Laporta, flute.")
 
-So we went and found them. What filled the back wall of The DiMenna Center during the Ravel is not an illustrator's response to the music. It is the original illustrations themselves, out of historical editions of those tales, put back where they came from.
+## Bringing the stories to the stage
 
-*Petroushka* needed the opposite. There was nothing to restore, because what the audience of 1911 saw was dancers, and we were not going to mime a ballet with five music stands. What the dancers carried was the story, so the projections carry the story instead: the fairground, the three puppets, the jealousy and the end of it, told illustratively across the wall while the music does its own telling. You can follow the plot of a ballet you have never seen, which is more than most concert performances of *Petroushka* offer you.
+The visual work for these two pieces followed quite different approaches.
 
-Those ones are animated, built in After Effects over the autumn, frame by frame against the score. The Ravel needed finding and restoring. *Petroushka* needed drawing.
+For *Ma Mère l'Oye*, we researched historical editions of the fairy tales that inspired Ravel, including Sleeping Beauty, Tom Thumb and Beauty and the Beast. We selected and restored illustrations from these publications, adapting them for projection during the performance.
 
-![A drawn head with flowing hair projected across the back wall, the players small beneath it](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0202e.jpg "The projections at their most graphic, across the wall of The DiMenna Center.")
+It was a particularly enjoyable process of discovering the visual world surrounding these stories and bringing some of that imagery into the concert hall.
 
-The rule has not changed since the first CreArtBox evening. Nothing on stage is decoration. If a projection is not doing the work the music is doing at that moment, it comes out. That is quick to write and it is where the rehearsal time goes.
+For *Petroushka*, originally conceived as a ballet, we wanted the audience to be able to follow the story without the presence of dancers. Over the course of several months, we developed a series of animated illustrations synchronized with the score, depicting the fairground, its characters and the events of the ballet.
 
-## The piece nobody could name
+![Visual production during Petroushka](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0202e.jpg "The projections during Petroushka, at The DiMenna Center.")
 
-Oliver Caplan was in the hall too, for *Canciones de Monteverde*. His piece reached the programme through our International Call for Scores, which is worth explaining: when it was chosen, nobody here knew whose it was, because the first round is read with the names taken off. Caplan has a career and a catalogue and none of it was in the room. What he heard on the night was the version we made with flute.
+An important part of our work at CreArtBox is finding ways to integrate visual elements into a live chamber music performance while respecting the music itself.
 
-## Who played it
+>> Much of the preparation involves deciding when an image can contribute something to the experience, and when it is better to let the music speak on its own.
 
-Guillermo Laporta, flute. Josefina Urraca, piano. Emilie-Anne Gendron, violin. Matthew Cohen, viola. Julia Yang, cello.
+## The musicians
 
-![A violinist and a cellist playing, heads close together](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0276.jpg "Violin and cello, mid-phrase.")
+*Winterlight* brought together all five members of the CreArtBox ensemble:
 
-All five of the core ensemble, which is worth saying because it is not a given. We use substitutes when a date needs them, and a programme does not always call for everyone: *Currents*, six weeks earlier, went out without flute at all. On 11 December the five people whose names are on the ensemble were the five people on the stage.
+- Guillermo Laporta, flute
+- Josefina Urraca, piano
+- Emilie-Anne Gendron, violin
+- Matthew Cohen, viola
+- Julia Yang, cello
 
-## Seventy-nine minutes
+![Emilie-Anne Gendron and Julia Yang during Winterlight](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0276.jpg "Emilie-Anne Gendron and Julia Yang.")
 
-No interval. Doors at 7:30, out by about five to nine. We keep doing this on purpose. An interval is twenty minutes of queueing that breaks a programme in half, and an evening that ends before nine leaves the rest of the night to the people who came. Twenty of them were there on free seats: ten pairs given away by lottery in the weeks before, drawn a week ahead so the winners could plan an evening instead of being handed one.
+The program lasted 79 minutes and was performed without intermission.
 
-## What the room did
+## The audience
 
-We sold CDs at a concert for the first time: recordings of past evenings, on a table at the back, which is an ordinary thing for a band to do and a thing chamber ensembles mostly do not. They went. Between the discs and the donations, 11 December took considerably more than our nights usually take.
+In the weeks leading up to *Winterlight*, we organized a ticket lottery, giving away ten pairs of tickets as part of our ongoing effort to make chamber music more accessible.
 
-![The audience applauding, seen from among them, the players standing on stage](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0341.jpg "The applause, from inside the audience.")
+We also brought copies of our recordings to the concert for the first time. We were pleasantly surprised by the response, both in CD sales and in donations, and particularly by how many people stayed afterwards to meet the musicians and talk about the program.
 
-We are putting that next to the twenty free seats on purpose, because the two are supposed to contradict each other and did not. The argument for the lottery was that the barrier to a first chamber concert is not fifteen dollars, it is not knowing whether you will like it, and that a hall with more people in it is worth more than twenty unsold tickets. An evening that gave seats away and then took more money than usual is the first evidence we have that this is true rather than merely a nice thing to say.
+It was a wonderful way to finish our concerts in New York for 2026.
 
-What we felt from the stage was an audience sitting close and paying attention, and staying afterwards. That is an impression and not a measurement. The money is the measurement.
+![The audience at the end of Winterlight](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0341.jpg "The end of the evening, December 11, 2026.")
 
-![The players and composers standing together on stage at the end of the concert](https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_DSC0189.jpg "The end of the evening, 11 December 2026. Photograph by Tao Ho, like all 75.")
+Thank you to everyone who joined us, to our composers and musicians, and to the production team, volunteers, collaborators and staff at The DiMenna Center who helped make the evening possible.
 
-Seventy-five photographs from the night are [in the archive](archive/winterlight-2026-12.html), in web size and at full resolution, all of them by Tao Ho. The projections are in most of them, which is the quickest way to see what the argument above actually looked like.
+## Photographs and upcoming concerts
 
-The records are [here](discography.html), the same ones that were on the table.
+A collection of 75 photographs by Tao Ho is now available in our [performance archive](archive/winterlight-2026-12.html). You can also explore our recordings in our [discography](discography.html).
 
-The New York Series returns on **23 April 2027** with *Pressure and Release*, given over entirely to the open call: seven works, seven composers, one evening. The calendar is [here](concerts.html).
+Our New York Series continues on **April 23, 2027**, with *Pressure and Release*, a program entirely dedicated to seven composers selected through our International Call for Scores.
