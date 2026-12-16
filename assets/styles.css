@@ -6095,7 +6095,17 @@ button.myBtn_multi, .eventpast a.button {
   font-family: var(--display); font-weight: 400; font-size: clamp(34px, 5vw, 58px);
   line-height: 1.06; letter-spacing: -0.02em; margin: 12px 0 0;
 }
-.news-article .news-dek { font-size: 19px; line-height: 1.55; color: var(--papel-medio); }
+/* On a post the standfirst is not a summary of the piece, it is a label
+   saying what the piece is. So it is set as one: small, boxed, with the
+   amber rule the pull quotes use, rather than as a second headline. */
+.news-article .news-dek {
+  display: inline-block;
+  font-size: 12.5px; line-height: 1.5; font-weight: 500;
+  letter-spacing: 0.02em; color: var(--papel-dim);
+  margin: 18px 0 0; max-width: 46em;
+  padding: 7px 13px;
+  border: 1px solid var(--rule); border-left: 3px solid var(--senal);
+}
 .news-hero { margin: 32px 0 0; }
 .news-hero img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; }
 .news-hero .cap { margin-top: 8px; }

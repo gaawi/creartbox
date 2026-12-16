@@ -42,7 +42,7 @@ POSTS_DIR = "news/_posts"
 OUT_DIR = "news"
 INDEX = "news.html"
 FEED = "feed.xml"
-CSS = "assets/styles.css?v=207"
+CSS = "assets/styles.css?v=208"
 JS = "assets/site.js?v=65"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
@@ -283,8 +283,9 @@ def card(post, prefix, featured=False):
     img = ""
     if post.get("image"):
         img = ('<a class="news-card-media" href="{p}news/{slug}.html">'
-               '<img src="{p}{src}" alt="{alt}" loading="lazy"></a>'.format(
-                   p=prefix, slug=post["slug"], src=post["image"],
+               '<img src="{src}" alt="{alt}" loading="lazy"></a>'.format(
+                   p=prefix, slug=post["slug"],
+                   src=src_of(post["image"], prefix),
                    alt=html.escape(post.get("alt", ""), quote=True)))
     return ('      <article class="news-card{big}{bare}">\n'
             '        {img}\n'
@@ -352,8 +353,8 @@ def post_page(post, others):
         # the hero is cropped to a band, so a photograph whose subject sits
         # low in the frame says where to crop from: focus: center 70%
         spot = post.get("focus", "")
-        hero = ('    <figure class="news-hero"><img src="{p}{src}" alt="{alt}"{spot}>{cap}</figure>\n'
-                .format(p=prefix, src=post["image"],
+        hero = ('    <figure class="news-hero"><img src="{src}" alt="{alt}"{spot}>{cap}</figure>\n'
+                .format(p=prefix, src=src_of(post["image"], prefix),
                         spot=' style="object-position:%s"' % spot if spot else "",
                         alt=html.escape(post.get("alt", ""), quote=True),
                         cap=('<figcaption class="cap">%s</figcaption>' % inline(cap, prefix))

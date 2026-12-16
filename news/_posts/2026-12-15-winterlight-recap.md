@@ -1,11 +1,11 @@
 ---
 title: Winterlight: From Tectonic Lullaby to Petroushka
 date: 2026-12-15
-dek: A concert recap written for our blog by the editors at CreArtBox, looking back at Winterlight at The DiMenna Center on December 11, 2026.
+dek: A concert recap looking back at our concert at The DiMenna Center on December 11, 2026.
 tag: Concert
-image: assets/img/news/winterlight-2026.jpg
-alt: The DiMenna Center during Winterlight, with illustrations from Ma Mère l'Oye projected across the back wall
-caption: Ma Mère l'Oye at The DiMenna Center, December 11, 2026.
+image: https://creartbox-archive.b-cdn.net/archive-creartbox/2026-12-11-winterlight-photos/web/_MG_0159.jpg
+alt: Josefina Urraca at the piano during Winterlight, with cello and violin playing behind her
+caption: Winterlight at The DiMenna Center, December 11, 2026.
 link: All 75 photographs | archive/winterlight-2026-12.html
 link: The 2026/27 season | concerts.html
 ---
