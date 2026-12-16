@@ -1,7 +1,7 @@
 ---
 title: Winterlight: From Tectonic Lullaby to Petroushka
 date: 2026-12-15
-dek: The second concert of our 2026/27 New York Series, with the world premiere of Hannah Selin's Tectonic Lullaby, Oliver Caplan's Canciones de Monteverde with flute, and new chamber arrangements of Ravel and Stravinsky alongside two visual productions.
+dek: A concert recap written for our blog by the editors at CreArtBox, looking back at Winterlight at The DiMenna Center on December 11, 2026.
 tag: Concert
 image: assets/img/news/winterlight-2026.jpg
 alt: The DiMenna Center during Winterlight, with illustrations from Ma Mère l'Oye projected across the back wall
