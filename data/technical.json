@@ -11,6 +11,10 @@
     "The order in the file is the order on the page: a section can open with a",
     "paragraph, carry a sub-heading and a list, and close with more paragraphs.",
     "",
+    "A paragraph that opens with a label (Setup, Control, Operation, Note) sets",
+    "the label in **bold** so a technical director can find the line they want",
+    "without reading the paragraph.",
+    "",
     "Anything still to be settled can be written as [TBD: the question]. It",
     "renders as an amber marker so it cannot be published unseen, and the",
     "generator counts them and prints where they are.",
@@ -29,6 +33,8 @@
     ["Email", "[guillermo@creartbox.nyc](mailto:guillermo@creartbox.nyc)"],
     ["Phone", "[+1 (646) 287-3158](tel:+16462873158)"]
   ],
+
+  "closing": "All technical requirements can be discussed and adapted to the venue.",
 
   "footLines": [
     "CreArtBox, Inc.",
@@ -54,7 +60,7 @@
           "4 armless chairs.",
           "4 music stands."
         ]},
-        {"p": "Note: We can study the venue together with the presenter and explore different seating arrangements for both musicians and audience, taking into account the venue's experience, acoustics and projection possibilities."}
+        {"p": "**Note:** We can study the venue together with the presenter and explore different seating arrangements for both musicians and audience, taking into account the venue's experience, acoustics and projection possibilities."}
       ]
     },
     {
@@ -79,19 +85,20 @@
           "4 × ETC Source Four (Lekos) or equivalent for musician specials.",
           "4 × RGBW LED PAR fixtures for side lighting.",
           "4 × RGBW LED PAR fixtures for backlighting.",
-          "Dimmable house lights.",
-          "DMX connection at stage level.",
-          "A house lighting technician to assist with setup, patching and focusing."
+          "Dimmable house lights."
         ]},
+        {"p": "**Setup:** A house lighting technician to assist with setup, patching and focusing."},
+        {"p": "**Control:** House lighting console or DMX connection at stage level for direct control from CreArtBox's computer."},
         {"p": "The equipment listed above is a reference rather than a strict requirement. If the venue has fewer or different fixtures, we can adapt the lighting design accordingly."},
         {"sub": "Option B — CreArtBox lighting equipment"},
         {"p": "For venues without a suitable lighting system, CreArtBox can provide:"},
         {"ul": [
-          "8 × PAR 16 fixtures, positioned around the musicians using microphone stands or compact lighting stands.",
-          "8 × ADJ Dotz Par LED fixtures, positioned directly on the stage floor.",
-          "Cables and lighting control equipment."
+          "8 × PAR 16 fixtures.",
+          "8 × ADJ Dotz Par LED fixtures.",
+          "All necessary lighting cables."
         ]},
-        {"p": "This lighting setup requires no overhead rigging. All fixtures are installed at stage level and integrated into the stage setup."},
+        {"p": "**Setup:** PAR 16 fixtures are positioned around the musicians using microphone stands or compact lighting stands. LED fixtures are positioned directly on the stage floor. This option requires no overhead rigging."},
+        {"p": "**Control:** Computer and lighting control equipment provided by CreArtBox."},
         {"p": "Associated transportation costs, including additional checked baggage or rental vehicle expenses, must be covered by the presenter."}
       ]
     },
@@ -99,8 +106,9 @@
       "n": "5",
       "title": "Video Projection",
       "blocks": [
-        {"p": "CreArtBox concerts can be presented without video projections, in a traditional chamber music concert format."},
-        {"sub": "Option A — Architectural projection"},
+        {"sub": "Option A — No projection"},
+        {"p": "Traditional chamber music concert format, with stage lighting only. No video projection equipment or blackout is required."},
+        {"sub": "Option B — Architectural projection (video mapping)"},
         {"p": "For concert halls, churches and other venues where projections can be integrated into the architecture."},
         {"ul": [
           "4 × projectors, minimum 4,000 ANSI lumens each.",
@@ -108,10 +116,12 @@
           "HDMI connections from each projector to a central computer position.",
           "Full blackout, except for mandatory safety lighting."
         ]},
-        {"p": "Projectors are usually positioned behind the audience or along the sides of the venue, depending on the surfaces used. They must be movable so that we can determine their placement during setup."},
-        {"p": "Projections are directed onto walls and ceilings rather than screens. A single projector may be sufficient in some venues, but multiple projectors allow us to create a more immersive experience. When setup time allows, we use video mapping."},
+        {"p": "**Setup:** Projectors are usually positioned behind the audience or along the sides of the venue to project directly onto walls and ceilings. They must be movable, as their placement is determined individually for each venue."},
+        {"p": "**Control:** CreArtBox provides the central computer, private Wi-Fi router, QLab, mapping software and video content. MiniMad units are preferred when compatible with the production to avoid long HDMI cable runs throughout the venue."},
+        {"p": "**Operation:** Video cues are triggered via QLab Remote or, preferably, by a classical musician following the score."},
+        {"p": "A single projector may be sufficient in some spaces, but multiple projectors allow us to create a more immersive experience. When setup time allows, we use video mapping."},
         {"p": "If necessary, CreArtBox can provide four 3,500 ANSI lumen projectors. Associated transportation costs must be covered by the presenter."},
-        {"sub": "Option B — Theatre projection"},
+        {"sub": "Option C — Theatre projection (cyclorama)"},
         {"p": "For theatres with an existing cyclorama."},
         {"ul": [
           "1 × projector, minimum 8,000 ANSI lumens.",
@@ -121,12 +131,8 @@
           "HDMI connection to the central computer position.",
           "Full blackout, except for mandatory safety lighting."
         ]},
-        {"sub": "Playback and operation — Both options"},
-        {"ul": [
-          "CreArtBox provides the central computer, private Wi-Fi router, QLab, video content and mapping software.",
-          "When compatible with the production, MiniMad units are preferred to avoid long HDMI cable runs throughout the venue."
-        ]},
-        {"p": "Video cues can be triggered from the stage using QLab Remote or, preferably, by a classical musician who can follow the score during the performance."}
+        {"p": "**Control:** CreArtBox provides the central computer, private Wi-Fi router, QLab and video content."},
+        {"p": "**Operation:** Video cues are triggered via QLab Remote or, preferably, by a classical musician following the score."}
       ]
     },
     {
@@ -138,22 +144,6 @@
           "Programs including electronics require a house sound system. Specific requirements will be provided in advance.",
           "One microphone for spoken introductions, if available."
         ]}
-      ]
-    },
-    {
-      "n": "7",
-      "title": "Technical Advance",
-      "blocks": [
-        {"p": "Please provide the following information before the engagement:"},
-        {"ul": [
-          "Stage dimensions and venue floor plan.",
-          "Piano make and model.",
-          "Lighting equipment inventory.",
-          "Projector specifications.",
-          "Blackout capabilities.",
-          "Available technical personnel."
-        ]},
-        {"p": "All technical requirements can be discussed and adapted to the venue."}
       ]
     }
   ]

@@ -23,18 +23,18 @@ const DATA = path.join(ROOT, "data", "technical.json");
 const OUT = path.join(ROOT, "downloads", "creartbox-technical-rider.pdf");
 const STAMP = path.join(ROOT, "downloads", "creartbox-technical-rider.sha1");
 
-// the running footer takes its address from the rider itself, so the two
-// cannot name different people
-const rider = JSON.parse(fs.readFileSync(DATA, "utf8"));
-const email = (rider.contactTop || [])
-  .filter(([k]) => /email/i.test(k))
-  .map(([, v]) => v.replace(/^\[([^\]]+)\].*$/, "$1"))[0] || "info@creartbox.nyc";
-
+// Chromium renders the running footer in a document of its own with
+// resource loading switched off: a web font will not load there, by URL
+// or as a data URI (a woff2 offered under three MIME types each fell
+// back to the default face). So the footer carries the page number
+// alone, where a neutral face at 8pt in the corner passes unnoticed,
+// and every word of the rider stays in the site's own Archivo. The
+// address a presenter needs is in the masthead on the first page and in
+// the closing block on the last, both of them set in it.
 const FOOT = `
   <div style="width:100%;font-family:Helvetica,Arial,sans-serif;font-size:8pt;
-              color:#666;padding:0 14mm;display:flex;justify-content:space-between;">
-    <span>CreArtBox, Inc. &middot; Technical Rider &middot; ${email}</span>
-    <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
+              color:#777;padding:0 15mm;text-align:right;">
+    <span class="pageNumber"></span> / <span class="totalPages"></span>
   </div>`;
 
 (async () => {
@@ -49,6 +49,11 @@ const FOOT = `
   const page = await browser.newPage();
   await page.goto("file://" + PAGE, { waitUntil: "networkidle" });
   await page.emulateMedia({ media: "print" });
+  // the logo is display:none on screen and only appears in print, so wait
+  // for it rather than trusting networkidle to have fetched a hidden image
+  await page.waitForFunction(
+    () => Array.from(document.images).every((i) => i.complete && i.naturalWidth > 0),
+    null, { timeout: 15000 });
   await page.pdf({
     path: OUT,
     format: "Letter",
@@ -56,7 +61,7 @@ const FOOT = `
     displayHeaderFooter: true,
     headerTemplate: "<span></span>",
     footerTemplate: FOOT,
-    margin: { top: "14mm", bottom: "15mm", left: "16mm", right: "16mm" },
+    margin: { top: "13mm", bottom: "14mm", left: "15mm", right: "15mm" },
   });
   await browser.close();
 

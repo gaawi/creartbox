@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo_block                                       # noqa: E402
 
 SITE = "https://creartbox.nyc"
-CSS = "assets/styles.css?v=215"
+CSS = "assets/styles.css?v=218"
 JS = "assets/site.js?v=65"
 DATA = "data/technical.json"
 OUT = "technical.html"
@@ -52,6 +52,8 @@ ENTITY_RE = re.compile(r"&amp;(#[0-9]+|#x[0-9A-Fa-f]+|[a-zA-Z]+);")
 
 def texts(data):
     """Every piece of prose in the rider, with where it sits."""
+    if data.get("closing"):
+        yield "closing line", data["closing"]
     for s in data["sections"]:
         where = "%s. %s" % (s["n"], s["title"])
         for block in s["blocks"]:
@@ -203,11 +205,14 @@ def page(data):
         '        <div class="rider-who-row"><dt>{k}</dt><dd>{v}</dd></div>'.format(
             k=inline(k), v=inline(v)) for k, v in data["contactTop"])
     tail = "<br>\n        ".join(inline(x) for x in data["footLines"])
+    closing = ('    <p class="rider-p rider-close">%s</p>' % inline(data["closing"])
+               if data.get("closing") else "")
     return (head("Technical Rider · CreArtBox", DESCRIPTION) + """
 <section class="section rider">
   <div class="wrap">
 
     <header class="rider-head">
+      <img class="rider-logo" src="brand/logo-creartbox-primary.svg" alt="CreArtBox" width="300" height="42">
       <h1 class="rider-title">{doc}</h1>
       <p class="rider-rev">{rev}</p>
       <dl class="rider-who">
@@ -220,6 +225,8 @@ def page(data):
 {sections}
     </div>
 
+{closing}
+
     <footer class="rider-foot">
       <p>{tail}</p>
     </footer>
@@ -228,7 +235,7 @@ def page(data):
 </section>
 """.format(doc=inline(data["docTitle"]), rev=inline(data["revision"]), pdf=PDF,
            who=who, sections="\n".join(section_block(s) for s in data["sections"]),
-           tail=tail)
+           closing=closing, tail=tail)
             + foot())
 
 
