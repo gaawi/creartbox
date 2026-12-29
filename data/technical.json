@@ -2,182 +2,156 @@
   "_README": [
     "The technical rider, built by tools/build_technical.py into technical.html.",
     "",
-    "One document, numbered sections, in the order a technical director reads",
-    "them. Variants by venue stay inside the section they belong to, not as",
-    "separate riders: a hall with no lighting rig is a line in LIGHTING, not a",
-    "different document.",
+    "Each section is a list of blocks, in the order they appear:",
+    "  {\"p\":  \"a paragraph\"}",
+    "  {\"ul\": [\"a bullet\", \"another bullet\"]}",
     "",
-    "Every row is [label, text, who]. `who` is one of:",
-    "  P   furnished by the presenter",
-    "  E   supplied by the ensemble, carried with us",
-    "  P/E either: yours if you have it, ours if you do not",
-    "  -   information, not an item to be provided",
+    "A section can open with a paragraph, carry a list, and close with more",
+    "paragraphs: the order in the file is the order on the page.",
     "",
-    "Anything still to be settled is written as [TBD: the question]. It renders",
-    "as an amber marker so it cannot be published unseen, and the generator",
-    "counts them and prints where they are. Replace the whole marker, brackets",
-    "included, with the answer.",
+    "Anything still to be settled can be written as [TBD: the question]. It",
+    "renders as an amber marker so it cannot be published unseen, and the",
+    "generator counts them and prints where they are.",
     "",
-    "Inline markup in any value: **bold**, *italic*, [label](url)."
+    "Inline markup in any text: **bold**, *italic*, [label](url)."
   ],
 
-  "org": "CreArtBox, Inc.",
-  "docTitle": "Technical Rider",
-  "revision": "Revision 1 · December 2026",
+  "docTitle": "CreArtBox &#8212; Technical Rider",
+  "revision": "December 2026",
   "contact": "info@creartbox.nyc",
-  "standfirst": "This rider forms part of the engagement agreement and is subject to advance. Where an item cannot be met, contact us before the contract is signed: most of it can be arranged when it is raised in time.",
-
-  "legend": [
-    ["P", "Furnished by the presenter, at the presenter's expense."],
-    ["E", "Supplied by the ensemble and carried with us, at no cost to the presenter."],
-    ["P/E", "Either. Yours if the venue has it, ours if it does not. House equipment is preferred in every case where it exists."],
-    ["&#8211;", "Information. Not an item to be provided."]
+  "contactLines": [
+    "[info@creartbox.nyc](mailto:info@creartbox.nyc)",
+    "[creartbox.nyc](https://creartbox.nyc/)",
+    "CreArtBox, Inc. &#183; New York"
   ],
 
   "sections": [
     {
       "n": "1",
-      "title": "Ensemble and touring party",
-      "rows": [
-        ["Musicians", "Five: flute, violin, viola, cello, piano. Some programs use fewer. Instrumentation for the engaged program is confirmed at advance.", "-"],
-        ["Touring crew", "None. Lighting and video are operated from the stage by a member of the ensemble. No technician travels with the group.", "-"],
-        ["Program duration", "[TBD: typical running time, and do you play with or without intermission?]", "-"],
-        ["Electronics", "Certain programs carry a live electronic part. See §7. We state at contract which programs these are.", "-"]
+      "title": "Ensemble",
+      "blocks": [
+        {"ul": [
+          "Flute, violin, viola, cello and piano.",
+          "Depending on the program, CreArtBox also travels as a trio or quartet.",
+          "The flutist serves as the ensemble's technical director."
+        ]}
       ]
     },
     {
       "n": "2",
       "title": "Stage",
-      "rows": [
-        ["Minimum playing area", "[TBD: minimum width and depth, and the comfortable size?]", "P"],
-        ["Risers", "Not required.", "-"],
-        ["Chairs", "Armless, of playing height. [TBD: how many, and do you travel with your own?]", "P/E"],
-        ["Music stands", "[TBD: how many, and do you travel with your own?]", "P/E"],
-        ["Piano position", "[TBD: where does the piano sit, and which way does the lid open, relative to the projection surface?]", "-"],
-        ["Masking", "Black masking where available. The ensemble plays on an open stage; no soft goods are required.", "P"]
+      "blocks": [
+        {"ul": [
+          "4 armless chairs.",
+          "4 music stands."
+        ]},
+        {"p": "Drawing on our experience performing in a wide variety of venues, we can suggest alternative arrangements for both musicians and audience seating to create a more immersive experience and make the best use of video projections, depending on the space."}
       ]
     },
     {
       "n": "3",
       "title": "Piano",
-      "note": "Not an item the ensemble can substitute for. The instrument is the venue's in every case.",
-      "rows": [
-        ["Instrument", "**Steinway Model B** (6'11\") or an equivalent concert grand in good regulation and voicing.", "P"],
-        ["Tuning", "**Tuned on the day of the performance**, after any load-in that disturbs the room temperature, not in the days before.", "P"],
-        ["Pitch", "[TBD: A=440 or A=442?]", "P"],
-        ["Tuner", "[TBD: at the presenter's expense? That is the normal arrangement and it belongs in writing here.]", "P"],
-        ["Bench", "Adjustable, in working order.", "P"],
-        ["Not acceptable", "Digital instruments and upright pianos.", "-"],
-        ["Access", "[TBD: how long before the performance does the pianist need the instrument?]", "P"]
+      "blocks": [
+        {"ul": [
+          "Steinway Model B or equivalent grand piano.",
+          "Tuned on the day of the performance.",
+          "Adjustable piano bench."
+        ]}
       ]
     },
     {
       "n": "4",
-      "title": "Blackout",
-      "note": "The one requirement the ensemble cannot bring with it.",
-      "rows": [
-        ["Requirement", "Full blackout for any program carrying projection. House and work lights to zero, exit signage excepted, and daylight excluded.", "P"],
-        ["Where blackout is not achievable", "The program is performed **acoustic, without lighting or projection**, and loses nothing it requires. Daytime engagements and rooms with clear glazing are workable on this basis. Advise at advance so the engagement is planned for that version from the outset.", "-"]
+      "title": "Lighting",
+      "blocks": [
+        {"p": "CreArtBox adapts its lighting design to the venue's existing equipment."},
+        {"ul": [
+          "House lighting system preferred.",
+          "DMX connection at stage level, when available.",
+          "The flutist can trigger lighting and video cues from the stage using QLab Remote. However, we prefer to work with a lighting technician and a classical musician who can follow the score and trigger cues.",
+          "For venues without a lighting system, CreArtBox can provide 8 PAR 16 fixtures and 8 ADJ Dotz Par LED fixtures. Associated transportation costs, including additional checked baggage or rental vehicle expenses, must be covered by the presenter."
+        ]}
       ]
     },
     {
       "n": "5",
-      "title": "Lighting",
-      "note": "House rig preferred wherever one exists. The ensemble's fixtures are carried so that a venue without a rig remains possible, not to replace one that has it.",
-      "rows": [
-        ["Minimum rig", "[TBD: the real minimum your design needs in a hall, by function. How many front wash, how many side, how many specials, any backlight, and do you ever call a follow spot?]", "P"],
-        ["Ensemble-supplied rig", "8 × PAR 16 and 8 × ADJ Dotz Par LED, with floor stands and cable, for venues with no installed rig. Transported by air or road.", "E"],
-        ["Carriage", "[TBD: is the carriage or excess-baggage cost on the ensemble's fixtures quoted separately in the fee, or absorbed?]", "-"],
-        ["Console", "ETC Eos family or equivalent, operated by house personnel. Alternatively a DMX line terminated at stage level, in which case the ensemble runs the cues from the stage from QLab, which we carry.", "P/E"],
-        ["Design delivery", "Plot and cue sheet, written per work rather than one state for the evening, supplied in advance. [TBD: how far in advance?]", "E"],
-        ["Stand lights", "Dimmable, fed from the board, hooded or otherwise masked. Unshielded stand lights spill onto the projection surface and raise its black level.", "P"],
-        ["House lights", "On a dimmer that reaches zero, with control available for the audience at applause.", "P"]
+      "title": "Video Projection",
+      "blocks": [
+        {"p": "CreArtBox's visuals can be adapted to a wide variety of spaces and projection surfaces."},
+        {"ul": [
+          "Minimum 3,000 ANSI lumens per projector; 4,000 or more preferred.",
+          "Larger projection surfaces may require brighter projectors.",
+          "Up to four projectors can be connected to the ensemble's computer.",
+          "Projection surfaces can include screens, cycloramas or plain walls.",
+          "Full blackout is required for programs with projections, except for mandatory safety lighting."
+        ]},
+        {"p": "CreArtBox provides all video content, playback software and media control equipment."},
+        {"p": "If necessary, the ensemble can provide up to four 3,500-lumen projectors. Associated transportation costs must be covered by the presenter."},
+        {"p": "Programs without projections can also be presented by prior arrangement."}
       ]
     },
     {
       "n": "6",
-      "title": "Video projection",
-      "note": "House projector preferred where one is installed: brighter, already rigged and already aligned.",
-      "rows": [
-        ["Advance information required", "Before any projector is specified or hired, the presenter supplies two measurements: **surface width and height**, and **throw distance** from the projector position to that surface. Brightness and lens follow from these.", "P"],
-        ["Surface", "Cyclorama, front-projection screen, or a plain pale wall behind the ensemble. A suitable wall is preferred to a framed screen. [TBD: minimum width and height, and the aspect ratio your content is mastered in?]", "P"],
-        ["Projector, house or hired", "[TBD: minimum brightness you specify, and how it scales with surface area?] One unit per surface. Lens sized to throw by the supplier.", "P"],
-        ["Projector, ensemble-supplied", "4 × 3,500 ANSI lumens, [TBD: you wrote 1200x768. Projectors of this class are normally 1280x768 or 1280x800. Which is on the plate?]. Suited to a darkened room of modest size; not a substitute for a house machine in a large hall.", "E"],
-        ["Resolution", "[TBD: native resolution of your content, and what you specify for a hired projector?]", "-"],
-        ["Signal", "[TBD: HDMI? Cable run required from the media server position to the projector, and does a hire need to include an HDBaseT extender?]", "P"],
-        ["Media server and content", "Supplied and operated by the ensemble. Nothing on the projection side needs to be hired or staffed beyond the projector itself.", "E"],
-        ["Sightlines", "Image sits above and behind the ensemble. Verify from the first row and the extreme side seats at advance.", "-"]
+      "title": "Audio",
+      "blocks": [
+        {"ul": [
+          "No amplification is required for acoustic programs.",
+          "Programs including electronics require a house sound system. Specific requirements will be provided in advance.",
+          "One microphone for spoken introductions, if available."
+        ]}
       ]
     },
     {
       "n": "7",
-      "title": "Audio",
-      "rows": [
-        ["Programs without electronics", "No reinforcement. Five acoustic instruments.", "-"],
-        ["Programs with electronics", "[TBD: how many channels, what microphone on the piano, what you need from the house PA, and do you bring your own interface and microphones?]", "P/E"],
-        ["Speech", "[TBD: is a microphone required for spoken introductions from the stage, and above what room size?]", "P"],
-        ["Recording", "[TBD: do you require a board feed or house recording as standard, or is that negotiated per engagement?]", "P"]
+      "title": "Power and Connectivity",
+      "blocks": [
+        {"ul": [
+          "Power outlets at stage level.",
+          "HDMI connections for video projection.",
+          "DMX connection for lighting control, where available.",
+          "No internet connection is required."
+        ]},
+        {"p": "CreArtBox provides its own computer, playback system and wireless control network."}
       ]
     },
     {
       "n": "8",
-      "title": "Power",
-      "rows": [
-        ["At stage level", "[TBD: how many outlets, on how many circuits, and where relative to the piano and the ensemble?]", "P"],
-        ["Ensemble-supplied rig", "[TBD: total draw of the lighting and projection kit, and is a standard domestic supply sufficient?]", "P"]
+      "title": "Technical Personnel",
+      "blocks": [
+        {"p": "Technical personnel requirements depend on the venue, available equipment and program."}
       ]
     },
     {
       "n": "9",
-      "title": "Network and control",
-      "rows": [
-        ["Wireless", "A private wireless router at stage level, supplied and operated by the ensemble. House Wi-Fi is not used and is not required.", "E"],
-        ["Operation", "Lighting cues and video playback are triggered from the stage by a performer. **No operator is required to follow the score.**", "E"],
-        ["Venue restrictions", "Venues that prohibit non-house access points must advise at advance.", "-"]
+      "title": "Schedule",
+      "blocks": [
+        {"p": "Load-in, technical setup and rehearsal times will be agreed with the presenter in advance."}
       ]
     },
     {
       "n": "10",
-      "title": "Personnel furnished by the presenter",
-      "note": "Three cases. The applicable one is fixed at advance.",
-      "rows": [
-        ["Venue with no installed rig", "None. The ensemble loads in, rigs, operates and strikes its own equipment.", "-"],
-        ["Venue with a rig, no crew on the date", "One lighting technician, for load-in and focus only. Not required for the performance: once the rig is focused and a DMX line is available at stage level, the ensemble runs the cues.", "P"],
-        ["Theatre with a house crew", "House crew per standard practice for a visiting company: stage crew for load-in, a lighting operator where the ensemble is not patching DMX, and an audio operator for programs carrying electronics.", "P"],
-        ["Front of house", "House staff per standard practice. [TBD: do you require a merchandise table for recordings, and staffing for it?]", "P"]
+      "title": "Hospitality",
+      "blocks": [
+        {"ul": [
+          "Dressing room with restroom access.",
+          "Drinking water for the musicians."
+        ]}
       ]
     },
     {
       "n": "11",
-      "title": "Schedule",
-      "rows": [
-        ["Venue with no installed rig", "[TBD: hours required in the room before doors?]", "-"],
-        ["Venue with a rig", "[TBD: hours required, and how much of that is focus?]", "-"],
-        ["Theatre", "[TBD: hours required, and is a separate focus call needed the day before?]", "-"],
-        ["Rehearsal", "[TBD: do you need a stage rehearsal with lighting and video, and of what length?]", "-"],
-        ["Strike", "Immediately following the final performance.", "-"]
-      ]
-    },
-    {
-      "n": "12",
-      "title": "Dressing rooms and hospitality",
-      "rows": [
-        ["Rooms", "[TBD: what do you ask for? One room for five, lockable, with a mirror and access to a restroom?]", "P"],
-        ["Warm-up", "[TBD: a separate room for warm-up, and does the pianist need stage access?]", "P"],
-        ["Catering", "[TBD: still water at the stage, and anything else?]", "P"]
-      ]
-    },
-    {
-      "n": "13",
-      "title": "Advance",
-      "note": "Sent with the contract, these settle the rider in one exchange.",
-      "rows": [
-        ["Room", "Seating capacity, whether the room can be fully darkened, and at what hour the performance falls.", "P"],
-        ["Piano", "Make, model and size; dates of last tuning and last regulation.", "P"],
-        ["Lighting", "Rig inventory and plan, console, and whether a DMX line can be terminated at stage level.", "P"],
-        ["Projection", "Surface width and height, throw distance, installed projector if any, and available inputs.", "P"],
-        ["Crew", "Which personnel are available on the date, and for how many hours.", "P"],
-        ["Power", "Outlet positions and circuits at stage level.", "P"]
+      "title": "Technical Advance",
+      "blocks": [
+        {"p": "Please provide the following information before the engagement:"},
+        {"ul": [
+          "Stage dimensions and venue floor plan.",
+          "Piano make and model.",
+          "Lighting equipment inventory.",
+          "Projector specifications.",
+          "Projection surface dimensions and throw distance.",
+          "Blackout capabilities.",
+          "Available technical personnel."
+        ]},
+        {"p": "All technical requirements can be discussed and adapted to the venue."}
       ]
     }
   ]

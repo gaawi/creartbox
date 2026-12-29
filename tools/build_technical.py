@@ -4,23 +4,21 @@
     python3 tools/build_technical.py            # write technical.html
     python3 tools/build_technical.py --check    # fail if out of date
 
-One document, numbered sections, from data/technical.json. Not three
-riders by venue size: a hall with no lighting rig is a line inside
-LIGHTING, which is where a technical director looks for it, and a rider
-that comes in variants is a rider somebody sends the wrong copy of.
+One document, numbered sections, from data/technical.json. Each section
+is a list of blocks in the order they appear, so a section can open with
+a paragraph, carry a list and close with more paragraphs.
 
-Every row carries who furnishes it, in the margin: P for the presenter,
-E for the ensemble, P/E for either. That column is the one a presenter
-reads the document for, so it is set in the margin of every row rather
-than described once in a paragraph.
+The PDF is a separate step, because it needs a browser:
 
-Anything still to be settled is written in the data file as
-[TBD: the question]. It renders as an amber marker, so an unfinished
-answer cannot be published without being seen, and this script counts
-them and prints where they are. There is no --check failure for a TBD:
-the rider is meant to go out before every number is known.
+    node tools/render_rider.js
+
+It prints the same page, so the two cannot say different things. This
+script records the hash of the data file next to the PDF and --check
+fails when they disagree, which is what stops a rider going out of date
+in the one copy presenters actually forward.
 """
 
+import hashlib
 import html
 import json
 import os
@@ -31,20 +29,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo_block                                       # noqa: E402
 
 SITE = "https://creartbox.nyc"
-CSS = "assets/styles.css?v=210"
+CSS = "assets/styles.css?v=211"
 JS = "assets/site.js?v=65"
 DATA = "data/technical.json"
 OUT = "technical.html"
+PDF = "downloads/creartbox-technical-rider.pdf"
+STAMP = "downloads/creartbox-technical-rider.sha1"
 
-DESCRIPTION = ("Technical rider for CreArtBox: stage, piano, blackout, lighting, "
-               "video projection, audio, power, personnel and schedule, with each "
-               "item marked as furnished by the presenter or supplied by the ensemble.")
-
-WHO_CLASS = {"P": "who-p", "E": "who-e", "P/E": "who-pe"}
-WHO_TITLE = {"P": "Furnished by the presenter",
-             "E": "Supplied by the ensemble",
-             "P/E": "Either, by arrangement",
-             "-": "Information"}
+DESCRIPTION = ("Technical rider for CreArtBox: ensemble, stage, piano, lighting, "
+               "video projection, audio, power, personnel, schedule and technical "
+               "advance. Available as a PDF.")
 
 
 # ------------------------------------------------------------------ text
@@ -53,20 +47,24 @@ TBD_RE = re.compile(r"\[TBD:\s*([^\]]*)\]")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
 ITAL_RE = re.compile(r"(?<!\*)\*([^*]+)\*(?!\*)")
+ENTITY_RE = re.compile(r"&amp;(#[0-9]+|#x[0-9A-Fa-f]+|[a-zA-Z]+);")
+
+
+def texts(data):
+    """Every piece of prose in the rider, with where it sits."""
+    for s in data["sections"]:
+        where = "%s. %s" % (s["n"], s["title"])
+        for block in s["blocks"]:
+            if "p" in block:
+                yield where, block["p"]
+            for line in block.get("ul", []):
+                yield where, line
 
 
 def tbd_questions(data):
-    """Every open question, with the section it sits in."""
-    found = []
-    for section in data["sections"]:
-        where = "%s %s" % (section["n"], section["title"])
-        for row in section["rows"]:
-            for cell in row[:2]:
-                for m in TBD_RE.finditer(cell):
-                    found.append((where, row[0], m.group(1).strip()))
-        for m in TBD_RE.finditer(section.get("note", "")):
-            found.append((where, "note", m.group(1).strip()))
-    return found
+    return [(where, m.group(1).strip())
+            for where, text in texts(data)
+            for m in TBD_RE.finditer(text)]
 
 
 def inline(text):
@@ -74,7 +72,8 @@ def inline(text):
 
     The TBD marker is resolved first and comes out as finished HTML, so
     the link pattern cannot mistake it for a label: both open with a
-    bracket, and only one of them is followed by a parenthesis.
+    bracket, and only one of them is followed by a parenthesis. An
+    entity written deliberately in the data survives the escaping.
     """
     out = html.escape(text, quote=True)
     out = TBD_RE.sub(
@@ -84,8 +83,20 @@ def inline(text):
         lambda m: '<a href="{}">{}</a>'.format(m.group(2), m.group(1)), out)
     out = BOLD_RE.sub(r"<strong>\1</strong>", out)
     out = ITAL_RE.sub(r"<em>\1</em>", out)
-    # an entity written deliberately in the data survives escaping
-    return out.replace("&amp;#8211;", "&#8211;")
+    return ENTITY_RE.sub(r"&\1;", out)
+
+
+def plain(text):
+    """The same text with the markup taken out, for a meta tag."""
+    out = TBD_RE.sub("", text)
+    out = LINK_RE.sub(r"\1", out)
+    out = BOLD_RE.sub(r"\1", out)
+    out = ITAL_RE.sub(r"\1", out)
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def data_hash():
+    return hashlib.sha1(open(DATA, "rb").read()).hexdigest()
 
 
 # ----------------------------------------------------------------- pieces
@@ -168,85 +179,48 @@ def foot():
 
 # ------------------------------------------------------------- the blocks
 
-def who_tag(code):
-    label = "&#8211;" if code == "-" else html.escape(code)
-    return '<span class="who {c}" title="{t}">{l}</span>'.format(
-        c=WHO_CLASS.get(code, "who-n"),
-        t=html.escape(WHO_TITLE.get(code, ""), quote=True), l=label)
+def block_html(block):
+    if "p" in block:
+        return '        <p class="rider-p">%s</p>' % inline(block["p"])
+    items = "\n".join('          <li>%s</li>' % inline(x) for x in block["ul"])
+    return '        <ul class="rider-ul">\n%s\n        </ul>' % items
 
 
 def section_block(s):
-    note = ('        <p class="rider-note">%s</p>\n' % inline(s["note"])
-            if s.get("note") else "")
-    rows = "\n".join(
-        '          <div class="rider-row">{who}<dt>{k}</dt><dd>{v}</dd></div>'.format(
-            who=who_tag(row[2] if len(row) > 2 else "-"),
-            k=inline(row[0]), v=inline(row[1]))
-        for row in s["rows"])
     return """      <section class="rider-sec" id="s{n}">
-        <h2 class="rider-h"><span class="rider-n">{n}</span>{title}</h2>
-{note}        <dl class="rider-dl">
-{rows}
-        </dl>
-      </section>""".format(n=html.escape(s["n"]), title=inline(s["title"]),
-                           note=note, rows=rows)
-
-
-def legend_block(legend):
-    return "\n".join(
-        '        <div class="rider-key-row">{who}<span>{t}</span></div>'.format(
-            who=who_tag("-" if code == "&#8211;" else code), t=inline(text))
-        for code, text in legend)
-
-
-def contents_block(sections):
-    return "\n".join(
-        '          <li><a href="#s{n}"><span class="rider-n">{n}</span>{t}</a></li>'.format(
-            n=html.escape(s["n"]), t=inline(s["title"])) for s in sections)
+        <h2 class="rider-h"><span class="rider-n">{n}.</span> {title}</h2>
+{blocks}
+      </section>""".format(
+        n=html.escape(s["n"]), title=inline(s["title"]),
+        blocks="\n".join(block_html(b) for b in s["blocks"]))
 
 
 def page(data):
-    return (head(data["docTitle"] + " · CreArtBox", DESCRIPTION) + """
+    contact = "<br>\n        ".join(inline(x) for x in data["contactLines"])
+    return (head("Technical Rider · CreArtBox", DESCRIPTION) + """
 <section class="section rider">
   <div class="wrap">
 
     <header class="rider-head">
-      <p class="rider-org">{org}</p>
       <h1 class="rider-title">{doc}</h1>
       <p class="rider-rev">{rev}</p>
-      <p class="rider-stand">{stand}</p>
+      <p class="rider-dl"><a class="btn btn-s" href="{pdf}" download>Download as PDF <span class="ar">&#8595;</span></a></p>
     </header>
-
-    <div class="rider-key">
-{legend}
-    </div>
-
-    <nav class="rider-toc" aria-label="Contents">
-      <ol>
-{toc}
-      </ol>
-    </nav>
 
     <div class="rider-body">
 {sections}
     </div>
 
     <footer class="rider-foot">
-      <p>Advance and technical enquiries:
-        <a href="mailto:{contact}?subject=Technical%20advance">{contact}</a><br>
-        {org} &#183; 10&#8211;48 47th Road, Unit 1, Queens, NY 11101</p>
-      <p class="rider-print">This page prints to a single document. Use your browser&#x27;s
-        print command and save as PDF to forward it.</p>
+      <p class="rider-foot-h">Technical contact</p>
+      <p>{contact}</p>
     </footer>
 
   </div>
 </section>
-""".format(org=inline(data["org"]), doc=inline(data["docTitle"]),
-           rev=inline(data["revision"]), stand=inline(data["standfirst"]),
-           legend=legend_block(data["legend"]),
-           toc=contents_block(data["sections"]),
+""".format(doc=inline(data["docTitle"]), rev=inline(data["revision"]), pdf=PDF,
            sections="\n".join(section_block(s) for s in data["sections"]),
-           contact=data["contact"])
+           contact=contact)
             + foot())
 
 
@@ -263,28 +237,43 @@ def write(path, wanted, check, stale):
         open(path, "w", encoding="utf-8").write(seo_block.carry(current, wanted))
 
 
+def pdf_state():
+    """Whether the PDF next to the page was made from this data."""
+    if not os.path.exists(PDF):
+        return "missing"
+    stamped = ""
+    if os.path.exists(STAMP):
+        stamped = open(STAMP, encoding="utf-8").read().strip()
+    return "current" if stamped == data_hash() else "stale"
+
+
 def main():
     check = "--check" in sys.argv
     data = json.load(open(DATA, encoding="utf-8"))
     stale = []
     write(OUT, page(data), check, stale)
+    pdf = pdf_state()
 
     if check:
-        if stale:
-            print("rider out of date")
-            print("\nRun: python3 tools/build_technical.py")
+        if stale or pdf != "current":
+            if stale:
+                print("rider out of date")
+                print("  Run: python3 tools/build_technical.py")
+            if pdf != "current":
+                print("rider PDF is " + pdf)
+                print("  Run: node tools/render_rider.js")
             raise SystemExit(1)
-        print("rider up to date")
-    elif stale:
-        print("wrote " + OUT)
+        print("rider up to date, PDF current")
     else:
-        print("rider already current")
+        print("wrote " + OUT if stale else "rider already current")
+        if pdf != "current":
+            print("PDF is %s. Run: node tools/render_rider.js" % pdf)
 
     open_qs = tbd_questions(data)
     if open_qs:
         print("\n%d item(s) still to settle in %s:" % (len(open_qs), DATA))
-        for where, label, question in open_qs:
-            print("  §%-34s %-28s %s" % (where, label, question))
+        for where, question in open_qs:
+            print("  %-28s %s" % (where, question))
 
 
 if __name__ == "__main__":

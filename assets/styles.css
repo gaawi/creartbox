@@ -8252,114 +8252,50 @@ html.after-curtain .tn-after { display: block; }
 /* ------------------------------------------------------------
    Technical rider (technical.html)
 
-   A document, not a web page: one column, numbered sections,
-   and a margin column carrying who furnishes each line. That
-   margin is what the presenter opens the rider for, so it is
-   on every row rather than explained once in a paragraph.
+   A document, not a web page. One column, numbered sections,
+   and a print stylesheet that turns it into white paper,
+   because the copy that matters is the PDF a presenter
+   forwards to their technical director.
    ------------------------------------------------------------ */
 
-.rider .wrap { max-width: 980px; }
+.rider .wrap { max-width: 860px; }
 
-/* --- masthead of the document --------------------------------------- */
-.rider-head { border-bottom: 2px solid var(--senal); padding-bottom: 20px; }
-.rider-org {
-  font-family: var(--texto); font-size: 11px; font-weight: 600;
-  letter-spacing: 0.2em; text-transform: uppercase; color: var(--papel-dim);
-  margin: 0 0 10px;
-}
+.rider-head { border-bottom: 2px solid var(--senal); padding-bottom: 22px; }
 .rider-title {
-  font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.4vw, 46px);
-  line-height: 1.05; letter-spacing: -0.015em; margin: 0; color: var(--papel);
+  font-family: var(--display); font-weight: 400; font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1; letter-spacing: -0.015em; margin: 0; color: var(--papel);
 }
 .rider-rev {
-  font-family: var(--texto); font-size: 12px; letter-spacing: 0.08em;
-  color: var(--papel-mudo); margin: 10px 0 0;
+  font-family: var(--texto); font-size: 13px; letter-spacing: 0.06em;
+  color: var(--papel-dim); margin: 10px 0 0;
 }
-.rider-stand {
-  font-family: var(--texto); font-size: 14.5px; line-height: 1.65;
-  color: var(--papel-medio); margin: 18px 0 0; max-width: 62ch;
-}
+.rider-dl { margin: 22px 0 0; }
 
-/* --- who furnishes it ------------------------------------------------ */
-.who {
-  display: inline-block; min-width: 34px; padding: 2px 0 3px;
-  font-family: var(--texto); font-size: 10.5px; font-weight: 700;
-  letter-spacing: 0.1em; text-align: center; line-height: 1.3;
-  border: 1px solid currentColor; border-radius: 2px;
-}
-.who-p  { color: var(--senal); }
-.who-e  { color: #7FC8A9; }
-.who-pe { color: var(--papel-dim); }
-.who-n  { color: var(--papel-mudo); border-color: transparent; }
-
-.rider-key {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 36px;
-  margin: 26px 0 0; padding: 20px 22px;
-  border: 1px solid var(--filete); background: var(--foso);
-}
-.rider-key-row {
-  display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start;
-  font-family: var(--texto); font-size: 13px; line-height: 1.55;
-  color: var(--papel-medio);
-}
-@media (max-width: 720px) { .rider-key { grid-template-columns: 1fr; } }
-
-/* --- contents -------------------------------------------------------- */
-.rider-toc { margin: 34px 0 0; padding: 0 0 26px; border-bottom: 1px solid var(--filete); }
-.rider-toc ol {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px 30px;
-}
-.rider-toc a {
-  display: block; font-family: var(--texto); font-size: 13px; line-height: 1.5;
-  color: var(--papel-dim);
-}
-.rider-toc a:hover, .rider-toc a:focus-visible { color: var(--senal); }
-@media (max-width: 860px) { .rider-toc ol { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .rider-toc ol { grid-template-columns: 1fr; } }
-
-.rider-n {
-  display: inline-block; min-width: 2.2em;
-  font-variant-numeric: tabular-nums; color: var(--papel-mudo);
-}
-
-/* --- the sections ---------------------------------------------------- */
-.rider-sec { padding: 34px 0 6px; }
+.rider-sec { padding: 30px 0 4px; }
 .rider-sec + .rider-sec { border-top: 1px solid var(--filete); }
 .rider-h {
-  font-family: var(--texto); font-size: 12px; font-weight: 700;
-  letter-spacing: 0.2em; text-transform: uppercase; color: var(--papel);
-  margin: 0 0 16px;
+  font-family: var(--texto); font-size: 15px; font-weight: 700;
+  letter-spacing: 0.02em; color: var(--papel); margin: 0 0 14px;
 }
-.rider-h .rider-n { color: var(--senal); }
-.rider-note {
-  font-family: var(--texto); font-size: 13.5px; line-height: 1.6; font-style: italic;
-  color: var(--papel-dim); margin: -6px 0 18px; max-width: 70ch;
-}
+.rider-h .rider-n { color: var(--senal); font-variant-numeric: tabular-nums; }
 
-.rider-dl { margin: 0; }
-.rider-row {
-  display: grid; grid-template-columns: 44px 210px 1fr; gap: 0 20px;
-  align-items: start; padding: 11px 0; border-top: 1px solid var(--filete);
+.rider-p {
+  font-family: var(--texto); font-size: 15px; line-height: 1.68;
+  color: var(--papel-medio); margin: 0 0 12px; max-width: 74ch;
 }
-.rider-row:first-child { border-top: 0; }
-.rider-row dt {
-  font-family: var(--texto); font-size: 13.5px; font-weight: 600;
-  line-height: 1.5; color: var(--papel-dim); margin: 0;
+.rider-ul { list-style: none; margin: 0 0 14px; padding: 0; max-width: 74ch; }
+.rider-ul li {
+  position: relative; padding: 0 0 9px 20px;
+  font-family: var(--texto); font-size: 15px; line-height: 1.68;
+  color: var(--papel-medio);
 }
-.rider-row dd {
-  font-family: var(--texto); font-size: 14.5px; line-height: 1.62;
-  color: var(--papel-medio); margin: 0; max-width: 72ch;
+.rider-ul li::before {
+  content: ""; position: absolute; left: 0; top: 11px;
+  width: 7px; height: 1px; background: var(--senal);
 }
-.rider-row dd strong { color: var(--papel); font-weight: 600; }
-@media (max-width: 760px) {
-  .rider-row { grid-template-columns: 44px 1fr; gap: 0 14px; }
-  .rider-row dd { grid-column: 2; padding-top: 4px; }
-}
+.rider-p strong, .rider-ul li strong { color: var(--papel); font-weight: 600; }
 
-/* an unanswered item, visible on purpose: the rider goes out before
-   every number is known, and a blank reads as an oversight while an
-   amber marker reads as a thing still being settled */
+/* an unanswered item, visible on purpose */
 .tbd {
   display: inline; padding: 1px 7px 2px;
   border: 1px solid var(--senal); border-radius: 2px;
@@ -8369,23 +8305,48 @@ html.after-curtain .tn-after { display: block; }
 .tbd b { font-weight: 700; letter-spacing: 0.08em; font-size: 0.9em; }
 .tbd i { font-style: italic; color: var(--papel-dim); }
 
-/* --- foot of the document -------------------------------------------- */
 .rider-foot {
   margin-top: 34px; padding-top: 22px; border-top: 2px solid var(--senal);
-  font-family: var(--texto); font-size: 14px; line-height: 1.7;
+  font-family: var(--texto); font-size: 15px; line-height: 1.8;
   color: var(--papel-medio);
 }
-.rider-foot p { margin: 0 0 10px; }
-.rider-print { font-size: 12.5px; color: var(--papel-mudo); }
+.rider-foot p { margin: 0; }
+.rider-foot-h {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--papel-mudo); margin-bottom: 8px;
+}
+.rider-foot a { color: var(--senal); }
 
-/* --- print -----------------------------------------------------------
-   The rider exists to be forwarded to a technical director, who prints
-   it. Print a document on paper, not a photograph of a dark website. */
+/* --- print, and the PDF rendered from it -----------------------------
+   tools/render_rider.js prints this page with Chromium, so these rules
+   are the PDF. Black on white, no furniture, nothing that breaks across
+   a page boundary mid-item. */
 @media print {
-  .masthead, .nav-strip, .colophon, .rider-toc, .rider-print { display: none !important; }
-  .rider .wrap { max-width: none; }
+  .masthead, .nav-strip, .colophon, .rider-dl { display: none !important; }
+
+  html, body { background: #fff !important; }
+  .rider .wrap { max-width: none; padding: 0; }
   .section { padding: 0 !important; }
-  .rider-sec { break-inside: avoid; padding: 18px 0 2px; }
-  .rider-row { break-inside: avoid; }
-  .rider-key { background: none; }
+
+  .rider-title, .rider-h, .rider-p strong, .rider-ul li strong { color: #000 !important; }
+  .rider-p, .rider-ul li, .rider-foot { color: #1a1a1a !important; }
+  .rider-rev, .rider-foot-h { color: #555 !important; }
+  .rider-h .rider-n, .rider-foot a { color: #000 !important; }
+  .rider-ul li::before { background: #000 !important; }
+  .rider-head, .rider-foot { border-color: #000 !important; }
+  .rider-sec + .rider-sec { border-color: #ccc !important; }
+  .tbd { color: #000 !important; border-color: #000 !important; }
+  .tbd i { color: #444 !important; }
+
+  .rider-title { font-size: 24pt; }
+  .rider-h { font-size: 11.5pt; margin-top: 2pt; }
+  .rider-p, .rider-ul, .rider-ul li { font-size: 10pt; line-height: 1.5; }
+  /* the page margins set the measure; a ch-based max-width would be
+     computed against two different font sizes and wrap the bullets
+     wider than the paragraphs */
+  .rider-p, .rider-ul { max-width: none; }
+  .rider-sec { padding: 14pt 0 2pt; break-inside: avoid; }
+  .rider-ul li, .rider-p { break-inside: avoid; }
+  .rider-foot { break-inside: avoid; }
+  a[href]::after { content: none !important; }
 }
