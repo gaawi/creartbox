@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo_block                                       # noqa: E402
 
 SITE = "https://creartbox.nyc"
-CSS = "assets/styles.css?v=220"
+CSS = "assets/styles.css?v=222"
 JS = "assets/site.js?v=65"
 DATA = "data/technical.json"
 OUT = "technical.html"

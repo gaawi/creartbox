@@ -8355,7 +8355,9 @@ html.after-curtain .tn-after { display: block; }
   .rider-title, .rider-h, .rider-sub, .rider-p strong, .rider-ul li strong { color: #000 !important; }
   .rider-who dd, .rider-who a { color: #1a1a1a !important; }
   .rider-who dt { color: #555 !important; }
-  .rider-sub { border-color: #999 !important; }
+  /* a hair lighter and thinner than the rule under a section head, so
+     the two levels are never mistaken for each other */
+  .rider-sub { border-bottom: 0.4pt solid #bbb !important; }
   .rider-p, .rider-ul li, .rider-foot { color: #1a1a1a !important; }
   .rider-rev, .rider-foot-h { color: #555 !important; }
   .rider-h .rider-n, .rider-foot a { color: #000 !important; }
@@ -8367,7 +8369,7 @@ html.after-curtain .tn-after { display: block; }
     width: auto; height: auto; top: 0; color: #000 !important;
   }
   .rider-head, .rider-foot { border-color: #000 !important; }
-  .rider-sec + .rider-sec { border-color: #ccc !important; }
+  .rider-sec + .rider-sec { border: 0 !important; }
   .tbd { color: #000 !important; border-color: #000 !important; }
   .tbd i { color: #444 !important; }
 
@@ -8395,9 +8397,25 @@ html.after-curtain .tn-after { display: block; }
   .rider-head { padding-bottom: 5pt; }
 
   .rider-sec:first-child { padding-top: 0; }
-  .rider-sec { padding: 5pt 0 1pt; }
-  .rider-h { font-size: 8.5pt; margin: 0 0 3pt; }
-  .rider-sub { font-size: 8pt; margin: 5pt 0 2pt; padding-bottom: 1.5pt; max-width: none; }
+  .rider-sec { padding: 7pt 0 1pt; }
+
+  /* The rider is dense, so the section heads have to be found at a
+     glance rather than read. The number carries that: set large, it
+     is the landmark a technical director scans for, and the words sit
+     on its baseline. */
+  .rider-h {
+    display: flex; align-items: baseline; gap: 4pt;
+    font-size: 9.5pt; margin: 0 0 4pt;
+    padding-bottom: 2.5pt; border-bottom: 0.75pt solid #000;
+  }
+  .rider-h .rider-n {
+    font-size: 15pt; font-weight: 700; line-height: 1;
+    letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  }
+  .rider-sub {
+    font-size: 8pt; font-weight: 700; margin: 6pt 0 2pt;
+    padding-bottom: 1.5pt; max-width: none;
+  }
   .rider-p, .rider-ul, .rider-ul li { font-size: 8pt; line-height: 1.33; }
   .rider-p, .rider-ul { max-width: none; }
   .rider-p { margin-bottom: 3pt; }
