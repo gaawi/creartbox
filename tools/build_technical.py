@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Build the technical requirements page for presenters.
+"""Build the technical rider.
 
     python3 tools/build_technical.py            # write technical.html
     python3 tools/build_technical.py --check    # fail if out of date
 
-Everything on the page comes from data/technical.json. The page answers
-one question in three ways, because presenters arrive in three states:
-no equipment at all, equipment but nobody free to run it, and a theatre
-with a crew. The row that matters to the person reading is the last one
-in the comparison table, "staff you need to hire", because that is the
-only line on the page that costs them money.
+One document, numbered sections, from data/technical.json. Not three
+riders by venue size: a hall with no lighting rig is a line inside
+LIGHTING, which is where a technical director looks for it, and a rider
+that comes in variants is a rider somebody sends the wrong copy of.
+
+Every row carries who furnishes it, in the margin: P for the presenter,
+E for the ensemble, P/E for either. That column is the one a presenter
+reads the document for, so it is set in the margin of every row rather
+than described once in a paragraph.
 
 Anything still to be settled is written in the data file as
 [TBD: the question]. It renders as an amber marker, so an unfinished
 answer cannot be published without being seen, and this script counts
 them and prints where they are. There is no --check failure for a TBD:
-the page is meant to go up before every number is known.
+the rider is meant to go out before every number is known.
 """
 
 import html
@@ -28,14 +31,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo_block                                       # noqa: E402
 
 SITE = "https://creartbox.nyc"
-CSS = "assets/styles.css?v=209"
+CSS = "assets/styles.css?v=210"
 JS = "assets/site.js?v=65"
 DATA = "data/technical.json"
 OUT = "technical.html"
 
-DESCRIPTION = ("What CreArtBox needs from a venue, what the ensemble brings itself, "
-               "and whether you have to hire a technician: three scenarios, from a "
-               "church with no rig to a theatre with a crew.")
+DESCRIPTION = ("Technical rider for CreArtBox: stage, piano, blackout, lighting, "
+               "video projection, audio, power, personnel and schedule, with each "
+               "item marked as furnished by the presenter or supplied by the ensemble.")
+
+WHO_CLASS = {"P": "who-p", "E": "who-e", "P/E": "who-pe"}
+WHO_TITLE = {"P": "Furnished by the presenter",
+             "E": "Supplied by the ensemble",
+             "P/E": "Either, by arrangement",
+             "-": "Information"}
 
 
 # ------------------------------------------------------------------ text
@@ -47,50 +56,36 @@ ITAL_RE = re.compile(r"(?<!\*)\*([^*]+)\*(?!\*)")
 
 
 def tbd_questions(data):
-    """Every open question in the data file, with where it sits."""
+    """Every open question, with the section it sits in."""
     found = []
-
-    def walk(node, where):
-        if isinstance(node, str):
-            for m in TBD_RE.finditer(node):
-                found.append((where, m.group(1).strip()))
-        elif isinstance(node, list):
-            for i, item in enumerate(node):
-                walk(item, where)
-        elif isinstance(node, dict):
-            for key, item in node.items():
-                if key.startswith("_"):
-                    continue
-                label = node.get("name") or node.get("group") or node.get("title")
-                walk(item, "%s · %s" % (where, label) if label and label != where else where)
-
-    for key, node in data.items():
-        if not key.startswith("_"):
-            walk(node, key)
+    for section in data["sections"]:
+        where = "%s %s" % (section["n"], section["title"])
+        for row in section["rows"]:
+            for cell in row[:2]:
+                for m in TBD_RE.finditer(cell):
+                    found.append((where, row[0], m.group(1).strip()))
+        for m in TBD_RE.finditer(section.get("note", "")):
+            found.append((where, "note", m.group(1).strip()))
     return found
 
 
 def inline(text):
     """Escape, then the little markup the data file is allowed.
 
-    The TBD marker goes first and comes out as a finished span, so the
-    link pattern cannot mistake it for a label: both open with a
+    The TBD marker is resolved first and comes out as finished HTML, so
+    the link pattern cannot mistake it for a label: both open with a
     bracket, and only one of them is followed by a parenthesis.
     """
     out = html.escape(text, quote=True)
     out = TBD_RE.sub(
-        lambda m: ('<span class="tbd"><b>TBD</b> <i>%s</i></span>' % m.group(1).strip()),
+        lambda m: '<span class="tbd"><b>TBD</b> <i>%s</i></span>' % m.group(1).strip(),
         out)
     out = LINK_RE.sub(
         lambda m: '<a href="{}">{}</a>'.format(m.group(2), m.group(1)), out)
     out = BOLD_RE.sub(r"<strong>\1</strong>", out)
     out = ITAL_RE.sub(r"<em>\1</em>", out)
-    return out
-
-
-def items(lines, cls=""):
-    return "\n".join('          <li{c}>{t}</li>'.format(
-        c=' class="%s"' % cls if cls else "", t=inline(x)) for x in lines)
+    # an entity written deliberately in the data survives escaping
+    return out.replace("&amp;#8211;", "&#8211;")
 
 
 # ----------------------------------------------------------------- pieces
@@ -173,184 +168,85 @@ def foot():
 
 # ------------------------------------------------------------- the blocks
 
-def pick_table(scenarios):
-    """The comparison, as a table with the row labels down the side.
+def who_tag(code):
+    label = "&#8211;" if code == "-" else html.escape(code)
+    return '<span class="who {c}" title="{t}">{l}</span>'.format(
+        c=WHO_CLASS.get(code, "who-n"),
+        t=html.escape(WHO_TITLE.get(code, ""), quote=True), l=label)
 
-    Narrow screens turn it into three stacked cards: every cell carries
-    its row label in data-label, which the stylesheet prints in front of
-    the value once the table stops being a table.
-    """
-    heads = "".join(
-        '<th scope="col"><span class="tech-letter">{l}</span>{n}</th>'.format(
-            l=html.escape(s["letter"]), n=inline(s["name"])) for s in scenarios)
 
-    def row(label, key, cls=""):
-        cells = "".join(
-            '<td data-label="{lab}">{v}</td>'.format(
-                lab=html.escape(label, quote=True), v=inline(s[key]))
-            for s in scenarios)
-        return ('        <tr{c}><th scope="row">{lab}</th>{cells}</tr>'.format(
-            c=' class="%s"' % cls if cls else "", lab=html.escape(label), cells=cells))
-
-    rows = "\n".join([
-        row("Typical venue", "venuesShort"),
-        row("You provide", "youShort"),
-        row("We bring", "weShort"),
-        row("Staff to hire", "crew", "tech-crew-row"),
-    ])
-    return """      <div class="tech-table-wrap">
-      <table class="tech-table">
-        <thead>
-          <tr><td class="tech-corner"></td>{heads}</tr>
-        </thead>
-        <tbody>
+def section_block(s):
+    note = ('        <p class="rider-note">%s</p>\n' % inline(s["note"])
+            if s.get("note") else "")
+    rows = "\n".join(
+        '          <div class="rider-row">{who}<dt>{k}</dt><dd>{v}</dd></div>'.format(
+            who=who_tag(row[2] if len(row) > 2 else "-"),
+            k=inline(row[0]), v=inline(row[1]))
+        for row in s["rows"])
+    return """      <section class="rider-sec" id="s{n}">
+        <h2 class="rider-h"><span class="rider-n">{n}</span>{title}</h2>
+{note}        <dl class="rider-dl">
 {rows}
-        </tbody>
-      </table>
-      </div>""".format(heads=heads, rows=rows)
+        </dl>
+      </section>""".format(n=html.escape(s["n"]), title=inline(s["title"]),
+                           note=note, rows=rows)
 
 
-def scenario_block(s):
-    return """      <article class="tech-sc" id="scenario-{slug}">
-        <div class="tech-sc-head">
-          <span class="tech-letter tech-letter-big">{letter}</span>
-          <div>
-            <h3 class="tech-sc-title">{name}</h3>
-            <p class="tech-sc-venues">{venues}</p>
-          </div>
-        </div>
-        <div class="tech-sc-cols">
-          <div class="tech-col">
-            <span class="label">You provide</span>
-            <ul class="tech-list">
-{you}
-            </ul>
-          </div>
-          <div class="tech-col">
-            <span class="label">We bring</span>
-            <ul class="tech-list">
-{we}
-            </ul>
-          </div>
-        </div>
-        <div class="tech-sc-foot">
-          <p class="tech-crew"><span class="label">Staff you need to hire</span>
-            <strong>{crew}.</strong> {crewnote}</p>
-          <p class="tech-sched"><span class="label">Time in the room</span>{sched}</p>
-        </div>
-      </article>""".format(
-        slug=s["letter"].lower(), letter=html.escape(s["letter"]),
-        name=inline(s["name"]), venues=inline(s["venues"]),
-        you=items(s["you"]), we=items(s["we"]),
-        crew=inline(s["crew"]), crewnote=inline(s["crewNote"]),
-        sched=inline(s["schedule"]))
+def legend_block(legend):
+    return "\n".join(
+        '        <div class="rider-key-row">{who}<span>{t}</span></div>'.format(
+            who=who_tag("-" if code == "&#8211;" else code), t=inline(text))
+        for code, text in legend)
 
 
-def always_block(always):
-    cards = "\n".join(
-        '        <div class="tech-need">\n'
-        '          <h3 class="tech-need-h">{t}</h3>\n'
-        '          <p class="tech-need-b">{b}</p>\n'
-        '        </div>'.format(t=inline(a["title"]), b=inline(a["body"]))
-        for a in always)
-    return cards
-
-
-def spec_block(spec):
-    out = []
-    for group in spec:
-        rows = "\n".join(
-            '          <div class="tech-row"><dt>{k}</dt><dd>{v}</dd></div>'.format(
-                k=inline(k), v=inline(v)) for k, v in group["rows"])
-        out.append(
-            '      <div class="tech-spec">\n'
-            '        <h3 class="tech-spec-h">{g}</h3>\n'
-            '        <dl class="tech-dl">\n{rows}\n        </dl>\n'
-            '      </div>'.format(g=inline(group["group"]), rows=rows))
-    return "\n".join(out)
+def contents_block(sections):
+    return "\n".join(
+        '          <li><a href="#s{n}"><span class="rider-n">{n}</span>{t}</a></li>'.format(
+            n=html.escape(s["n"]), t=inline(s["title"])) for s in sections)
 
 
 def page(data):
-    contact = data["contact"]
-    subject = "Technical%20requirements"
-    return (head(data["title"] + " · CreArtBox", DESCRIPTION) + """
-<section class="section" id="top">
-  <div class="wrap two-col">
-    <div>
-      <span class="label">For presenters</span>
-      <h2 class="h-title" style="margin-top:14px">Technical <em>requirements</em>.</h2>
-    </div>
-    <div>
-      <p class="body">{lede}</p>
-      <p class="body tech-note">{note}</p>
-    </div>
-  </div>
-</section>
-
-<section class="section tech-pick" id="which">
+    return (head(data["docTitle"] + " · CreArtBox", DESCRIPTION) + """
+<section class="section rider">
   <div class="wrap">
-    <h3 class="section-title">Which of these are you?</h3>
-    <p class="body tech-sub">Three ways an engagement goes, depending on what your
-      building already has. The last row is the one that costs you money.</p>
-{table}
-  </div>
-</section>
 
-<section class="section tech-always" id="always">
-  <div class="wrap">
-    <h3 class="section-title">Four things we always need</h3>
-    <p class="body tech-sub">True in all three cases, in a cathedral and in a black box.</p>
-    <div class="tech-needs">
-{always}
-    </div>
-  </div>
-</section>
+    <header class="rider-head">
+      <p class="rider-org">{org}</p>
+      <h1 class="rider-title">{doc}</h1>
+      <p class="rider-rev">{rev}</p>
+      <p class="rider-stand">{stand}</p>
+    </header>
 
-<section class="section tech-scenarios" id="detail">
-  <div class="wrap">
-    <h3 class="section-title">The three in detail</h3>
-    <div class="tech-sc-list">
-{scenarios}
+    <div class="rider-key">
+{legend}
     </div>
-  </div>
-</section>
 
-<section class="section tech-specs" id="spec">
-  <div class="wrap">
-    <h3 class="section-title">Full specification</h3>
-    <p class="body tech-sub">For the technical director. Numbers, not adjectives.</p>
-    <div class="tech-spec-grid">
-{spec}
-    </div>
-  </div>
-</section>
-
-<section class="section tech-ask" id="ask">
-  <div class="wrap two-col">
-    <div>
-      <span class="label">Before you write</span>
-      <h3 class="h-title" style="margin-top:14px">Six <em>answers</em> and we can plan the evening.</h3>
-    </div>
-    <div>
-      <ol class="tech-q">
-{questions}
+    <nav class="rider-toc" aria-label="Contents">
+      <ol>
+{toc}
       </ol>
-      <p class="body" style="margin-top:26px">Send them to
-        <a href="mailto:{contact}?subject={subject}">{contact}</a> and we reply with
-        the scenario you fall into, what it needs and what it does not. If you would
-        rather talk it through, say so and we will call.</p>
-      <p class="body"><a class="btn btn-s" href="presenters.html">Programs, fees and booking <span class="ar">&#8594;</span></a></p>
+    </nav>
+
+    <div class="rider-body">
+{sections}
     </div>
+
+    <footer class="rider-foot">
+      <p>Advance and technical enquiries:
+        <a href="mailto:{contact}?subject=Technical%20advance">{contact}</a><br>
+        {org} &#183; 10&#8211;48 47th Road, Unit 1, Queens, NY 11101</p>
+      <p class="rider-print">This page prints to a single document. Use your browser&#x27;s
+        print command and save as PDF to forward it.</p>
+    </footer>
+
   </div>
 </section>
-""".format(lede=inline(data["lede"]), note=inline(data["note"]),
-           table=pick_table(data["scenarios"]),
-           always=always_block(data["always"]),
-           scenarios="\n".join(scenario_block(s) for s in data["scenarios"]),
-           spec=spec_block(data["spec"]),
-           questions="\n".join('        <li>%s</li>' % inline(q)
-                               for q in data["questions"]),
-           contact=contact, subject=subject)
+""".format(org=inline(data["org"]), doc=inline(data["docTitle"]),
+           rev=inline(data["revision"]), stand=inline(data["standfirst"]),
+           legend=legend_block(data["legend"]),
+           toc=contents_block(data["sections"]),
+           sections="\n".join(section_block(s) for s in data["sections"]),
+           contact=data["contact"])
             + foot())
 
 
@@ -375,20 +271,20 @@ def main():
 
     if check:
         if stale:
-            print("technical page out of date")
+            print("rider out of date")
             print("\nRun: python3 tools/build_technical.py")
             raise SystemExit(1)
-        print("technical page up to date")
+        print("rider up to date")
     elif stale:
         print("wrote " + OUT)
     else:
-        print("technical page already current")
+        print("rider already current")
 
     open_qs = tbd_questions(data)
     if open_qs:
-        print("\n%d thing(s) still to settle in %s:" % (len(open_qs), DATA))
-        for where, question in open_qs:
-            print("  - [%s] %s" % (where, question))
+        print("\n%d item(s) still to settle in %s:" % (len(open_qs), DATA))
+        for where, label, question in open_qs:
+            print("  §%-34s %-28s %s" % (where, label, question))
 
 
 if __name__ == "__main__":

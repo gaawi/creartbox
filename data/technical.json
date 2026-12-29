@@ -1,266 +1,184 @@
 {
   "_README": [
-    "The technical requirements page, built by tools/build_technical.py.",
+    "The technical rider, built by tools/build_technical.py into technical.html.",
+    "",
+    "One document, numbered sections, in the order a technical director reads",
+    "them. Variants by venue stay inside the section they belong to, not as",
+    "separate riders: a hall with no lighting rig is a line in LIGHTING, not a",
+    "different document.",
+    "",
+    "Every row is [label, text, who]. `who` is one of:",
+    "  P   furnished by the presenter",
+    "  E   supplied by the ensemble, carried with us",
+    "  P/E either: yours if you have it, ours if you do not",
+    "  -   information, not an item to be provided",
     "",
     "Anything still to be settled is written as [TBD: the question]. It renders",
-    "on the page as an amber marker so it cannot be published by accident, and",
-    "the generator counts them and prints where they are. Replace the whole",
-    "marker, brackets included, with the answer.",
+    "as an amber marker so it cannot be published unseen, and the generator",
+    "counts them and prints where they are. Replace the whole marker, brackets",
+    "included, with the answer.",
     "",
-    "Inline markup in any text: **bold**, *italic*, [label](url)."
+    "Inline markup in any value: **bold**, *italic*, [label](url)."
   ],
+
+  "org": "CreArtBox, Inc.",
+  "docTitle": "Technical Rider",
+  "revision": "Revision 1 · December 2026",
   "contact": "info@creartbox.nyc",
-  "title": "Technical requirements",
-  "lede": "Most of our programs are played in light we have designed, with projection running against the score. This page is for whoever has to make that happen in your building. It says what we need, what we can bring ourselves, and the question presenters actually ask first: whether you have to hire anyone.",
-  "note": "None of this is a wall. If something here is impossible in your room, tell us early and we will find the version that works. Almost everything can be arranged when it is discussed in time.",
-  "scenarios": [
-    {
-      "letter": "A",
-      "name": "We bring everything",
-      "venues": "A church, a museum, a library, a small hall, a private room. Anywhere with no lighting rig and no projector.",
-      "venuesShort": "Church, museum, library, small hall, private room. No rig, no projector.",
-      "crew": "Nobody",
-      "crewNote": "You do not need to hire a technician. We load in, set up, run the concert and strike.",
-      "youShort": "Darkness, power, a piano, a wall.",
-      "weShort": "8 PAR 16, 8 Dotz Par LED, up to 4 projectors, media server.",
-      "you": [
-        "A room that can be made dark.",
-        "A grand piano, tuned on the day of the concert.",
-        "A flat, unobstructed surface behind the players: a plain wall is fine.",
-        "[TBD: how many standard outlets, on how many circuits, and where relative to the stage?]",
-        "Somewhere to unload, and access to the room [TBD: how many hours before the doors?]"
-      ],
-      "we": [
-        "Lighting: **8 PAR 16** and **8 ADJ Dotz Par** LED fixtures, with stands and cable.",
-        "Projection: up to **4 projectors at 3,500 lumens**, [TBD: you wrote 1200x768. Projectors of this class are usually 1280x768 or 1280x800. Which is on the label?], with the media server and all content.",
-        "All cable, stands and control.",
-        "One of the five of us runs light and projection from the stage."
-      ],
-      "schedule": "[TBD: how many hours do you need in the room before the doors, for this kind of venue?]"
-    },
-    {
-      "letter": "B",
-      "name": "Your rig, we run it",
-      "venues": "A hall or black box with a lighting rig and a projector, but no technical staff free on the date.",
-      "venuesShort": "Hall or black box with a rig and a projector, but no staff free.",
-      "crew": "One technician, for the load-in and the focus only",
-      "crewNote": "Not for the performance. Once the rig is focused we run the show ourselves from the stage, so nobody has to sit through it on a board.",
-      "youShort": "The rig, a DMX line, a projection surface.",
-      "weShort": "Media server, QLab, the design. Run from the stage.",
-      "you": [
-        "A room that can be made dark.",
-        "A grand piano, tuned on the day of the concert.",
-        "The rig as it hangs, plus a DMX line we can patch into.",
-        "The house projector and a surface to project on.",
-        "One technician for the load-in and the focus.",
-        "Permission to put our own small wireless router on stage."
-      ],
-      "we": [
-        "The whole lighting design, cue by cue, and the projection content.",
-        "QLab and our media server, carried with us.",
-        "Light and projection run from the stage over our own network. One of the musicians holds the control, so **no operator has to follow the score**."
-      ],
-      "schedule": "[TBD: how many hours, and how much of that is focus?]"
-    },
-    {
-      "letter": "C",
-      "name": "Full production",
-      "venues": "A theatre with a working rig and a crew, where we use everything the house has.",
-      "venuesShort": "A theatre with a working rig and a crew.",
-      "crew": "Your usual crew for a visiting company",
-      "crewNote": "A lighting operator, stage crew for the load-in, and a sound operator if the program carries electronics. We do not ask for anyone your other visiting productions would not need.",
-      "youShort": "The house rig and crew, as for any visiting company.",
-      "weShort": "The design and the content. We operate the projections.",
-      "you": [
-        "The house rig and crew, as for any other visiting company.",
-        "A grand piano, tuned on the day of the concert.",
-        "Projection surface and projector, or the hanging points for one.",
-        "A DMX line, if we are running the lights ourselves."
-      ],
-      "we": [
-        "The full lighting design, written out cue by cue and piece by piece, sent [TBD: how far in advance do you send the plot and the cue sheet?] so your team can hang and focus before we arrive.",
-        "The projection content and the media server.",
-        "Projection operated from the stage by one of us, or handed to your projectionist, whichever you prefer."
-      ],
-      "schedule": "[TBD: how many hours, and do you need a separate focus session the day before?]"
-    }
+  "standfirst": "This rider forms part of the engagement agreement and is subject to advance. Where an item cannot be met, contact us before the contract is signed: most of it can be arranged when it is raised in time.",
+
+  "legend": [
+    ["P", "Furnished by the presenter, at the presenter's expense."],
+    ["E", "Supplied by the ensemble and carried with us, at no cost to the presenter."],
+    ["P/E", "Either. Yours if the venue has it, ours if it does not. House equipment is preferred in every case where it exists."],
+    ["&#8211;", "Information. Not an item to be provided."]
   ],
-  "always": [
+
+  "sections": [
     {
-      "title": "A room that goes dark",
-      "body": "This is the one that decides whether the visual half of the concert exists. Everything we project competes with whatever light is already in the room, and daylight through clear glass wins. **If your room cannot be made dark, the concert still happens.** We play it as a straight chamber concert, acoustic, with no lighting and no projection, and it loses nothing it needs. Daytime engagements in rooms full of windows are perfectly workable. Tell us which it is at booking and we plan for that version from the start, rather than discovering it on the afternoon."
-    },
-    {
-      "title": "A Steinway B, tuned on the day",
-      "body": "A **Steinway Model B** (6'11\"), in good regulation, **tuned on the day of the concert**, not the week before. A piano that has settled since its last tuning is audible from the back of any room, and with five players it is the instrument everything else tunes to. [TBD: pitch at A=440 or A=442? And is the tuner the presenter's cost? Saying so here saves an email every time.]"
-    },
-    {
-      "title": "Somewhere to project",
-      "body": "A flat, pale, unobstructed surface behind the players: a cyclorama, a screen, or a plain wall. We have put the picture straight onto the back wall of the hall as often as onto a screen. [TBD: smallest surface that still works, and the aspect ratio the content is built in?]"
-    },
-    {
-      "title": "Power at the stage",
-      "body": "[TBD: total draw of the portable kit, how many circuits, and whether a standard domestic supply is enough?]"
-    }
-  ],
-  "spec": [
-    {
-      "group": "Lighting",
+      "n": "1",
+      "title": "Ensemble and touring party",
       "rows": [
-        [
-          "Minimum rig",
-          "[TBD: the real minimum your design needs in a hall, by function. How many for the front wash, how many side, how many specials, any backlight, and do you ever use a follow spot?]"
-        ],
-        [
-          "What we can bring",
-          "**8 PAR 16** and **8 ADJ Dotz Par** LED, with stands and cable. We would rather light the concert with your fixtures where you have them: ours exist so that a room with no rig is still possible, not to replace a hall that already has one."
-        ],
-        [
-          "Getting them there",
-          "They fly with us or travel by car. [TBD: is the shipping or excess-baggage cost quoted separately in the fee, or absorbed?]"
-        ],
-        [
-          "Control",
-          "We can run the show from the stage if we can patch into a DMX line, and we carry QLab to do it. Where that is not possible we send the plot and the cue sheet and your operator runs it."
-        ],
-        [
-          "The design",
-          "Written per piece, not one state for the evening. Sent in advance so your team can hang and focus before we arrive."
-        ],
-        [
-          "Stand lights",
-          "Dimmable, and hooded or masked. Unshielded stand lights spill onto the projection surface and wash out the picture, which is the single most common problem in a hall that has never projected behind players before."
-        ],
-        [
-          "House lights",
-          "On a dimmer we can take to zero, and a separate control for the audience during applause."
-        ]
+        ["Musicians", "Five: flute, violin, viola, cello, piano. Some programs use fewer. Instrumentation for the engaged program is confirmed at advance.", "-"],
+        ["Touring crew", "None. Lighting and video are operated from the stage by a member of the ensemble. No technician travels with the group.", "-"],
+        ["Program duration", "[TBD: typical running time, and do you play with or without intermission?]", "-"],
+        ["Electronics", "Certain programs carry a live electronic part. See §7. We state at contract which programs these are.", "-"]
       ]
     },
     {
-      "group": "Projection",
+      "n": "2",
+      "title": "Stage",
       "rows": [
-        [
-          "Surface",
-          "[TBD: minimum width and height, and the aspect ratio of your content?]"
-        ],
-        [
-          "Projector",
-          "Yours, if you have one. Ours are **4 units at 3,500 lumens**, which is right for a dark room of modest size and not for a large hall. In a venue with a house projector, that projector wins: brighter, already hung, already aimed."
-        ],
-        [
-          "Source",
-          "We bring the media server and all the content. The projector takes [TBD: HDMI, SDI, or what, and at what resolution?]"
-        ],
-        [
-          "Operation",
-          "Run from the stage by one of the players, over a small wireless network we bring. Nobody at a desk has to read music or follow cues."
-        ],
-        [
-          "Sightlines",
-          "The picture sits behind and above the players. Worth checking from the front row and the side seats before the day."
-        ],
-        [
-          "Which to use",
-          "Worth deciding together at booking rather than on the day. Bringing four projectors across the country has a real cost, and where the house machine is better than ours, paying to ship ours makes the picture worse and the invoice larger."
-        ]
+        ["Minimum playing area", "[TBD: minimum width and depth, and the comfortable size?]", "P"],
+        ["Risers", "Not required.", "-"],
+        ["Chairs", "Armless, of playing height. [TBD: how many, and do you travel with your own?]", "P/E"],
+        ["Music stands", "[TBD: how many, and do you travel with your own?]", "P/E"],
+        ["Piano position", "[TBD: where does the piano sit, and which way does the lid open, relative to the projection surface?]", "-"],
+        ["Masking", "Black masking where available. The ensemble plays on an open stage; no soft goods are required.", "P"]
       ]
     },
     {
-      "group": "If you are renting",
+      "n": "3",
+      "title": "Piano",
+      "note": "Not an item the ensemble can substitute for. The instrument is the venue's in every case.",
       "rows": [
-        [
-          "Start here",
-          "Before anyone quotes a projector, measure two things and send them to us: **the surface** you want the picture on, width and height, and **the throw**, the distance from where a projector can physically sit to that surface. Lumens and lens follow from those two numbers, and no rental house can quote honestly without them."
-        ],
-        [
-          "Projector",
-          "[TBD: the minimum brightness you ask for in a rented room, and how it changes with surface size. For reference on the page: our own units are 3,500 lumens, which is right for a small dark room.] One projector per surface. Ask the rental company to size the lens to the throw: that is their job and they are good at it."
-        ],
-        [
-          "Resolution",
-          "[TBD: what resolution is your content mastered at, and what do you ask a rental projector to be? Anything modern will be 1080p or WUXGA.]"
-        ],
-        [
-          "Input and cable",
-          "[TBD: HDMI? And how long a run do you need from the machine to the projector, and does the rental need to include an HDBaseT extender for a long throw?] Say it here and the quote comes back complete."
-        ],
-        [
-          "Surface",
-          "A screen if the room has nowhere to project, with masking. If there is a plain pale wall behind the players, we would often rather use the wall: it costs nothing and it looks better than a screen in a frame."
-        ],
-        [
-          "What we bring",
-          "The media server and all the content, so the rental is projector, lens, cable and surface only. Nobody has to be hired to run it."
-        ],
-        [
-          "Worth asking",
-          "Whether the house already owns a projector before anything is rented. In a hall with its own machine the rental is usually unnecessary."
-        ]
+        ["Instrument", "**Steinway Model B** (6'11\") or an equivalent concert grand in good regulation and voicing.", "P"],
+        ["Tuning", "**Tuned on the day of the performance**, after any load-in that disturbs the room temperature, not in the days before.", "P"],
+        ["Pitch", "[TBD: A=440 or A=442?]", "P"],
+        ["Tuner", "[TBD: at the presenter's expense? That is the normal arrangement and it belongs in writing here.]", "P"],
+        ["Bench", "Adjustable, in working order.", "P"],
+        ["Not acceptable", "Digital instruments and upright pianos.", "-"],
+        ["Access", "[TBD: how long before the performance does the pianist need the instrument?]", "P"]
       ]
     },
     {
-      "group": "Audio",
+      "n": "4",
+      "title": "Blackout",
+      "note": "The one requirement the ensemble cannot bring with it.",
       "rows": [
-        [
-          "Most programs",
-          "No amplification. Five acoustic players in a room."
-        ],
-        [
-          "Programs with electronics",
-          "Some programs carry a live electronic part, and then we need a system. [TBD: how many channels, what microphone on the piano, and what do you need from the house PA?] We say at booking which programs these are."
-        ],
-        [
-          "Spoken introductions",
-          "[TBD: do you need a microphone for the introductions from the stage, or only in larger halls?]"
-        ]
+        ["Requirement", "Full blackout for any program carrying projection. House and work lights to zero, exit signage excepted, and daylight excluded.", "P"],
+        ["Where blackout is not achievable", "The program is performed **acoustic, without lighting or projection**, and loses nothing it requires. Daytime engagements and rooms with clear glazing are workable on this basis. Advise at advance so the engagement is planned for that version from the outset.", "-"]
       ]
     },
     {
-      "group": "Network",
+      "n": "5",
+      "title": "Lighting",
+      "note": "House rig preferred wherever one exists. The ensemble's fixtures are carried so that a venue without a rig remains possible, not to replace one that has it.",
       "rows": [
-        [
-          "What we need",
-          "Permission to run our own small wireless router on stage. We do not need your building's Wi-Fi, and we do not want it: the control link has to be ours."
-        ],
-        [
-          "Worth saying early",
-          "Some buildings do not allow an access point that is not theirs. If yours is one, tell us at booking rather than on the day, so we can plan around it."
-        ]
+        ["Minimum rig", "[TBD: the real minimum your design needs in a hall, by function. How many front wash, how many side, how many specials, any backlight, and do you ever call a follow spot?]", "P"],
+        ["Ensemble-supplied rig", "8 × PAR 16 and 8 × ADJ Dotz Par LED, with floor stands and cable, for venues with no installed rig. Transported by air or road.", "E"],
+        ["Carriage", "[TBD: is the carriage or excess-baggage cost on the ensemble's fixtures quoted separately in the fee, or absorbed?]", "-"],
+        ["Console", "ETC Eos family or equivalent, operated by house personnel. Alternatively a DMX line terminated at stage level, in which case the ensemble runs the cues from the stage from QLab, which we carry.", "P/E"],
+        ["Design delivery", "Plot and cue sheet, written per work rather than one state for the evening, supplied in advance. [TBD: how far in advance?]", "E"],
+        ["Stand lights", "Dimmable, fed from the board, hooded or otherwise masked. Unshielded stand lights spill onto the projection surface and raise its black level.", "P"],
+        ["House lights", "On a dimmer that reaches zero, with control available for the audience at applause.", "P"]
       ]
     },
     {
-      "group": "Stage",
+      "n": "6",
+      "title": "Video projection",
+      "note": "House projector preferred where one is installed: brighter, already rigged and already aligned.",
       "rows": [
-        [
-          "The ensemble",
-          "Five players: flute, violin, viola, cello and piano. Some programs use fewer."
-        ],
-        [
-          "Footprint",
-          "[TBD: minimum width and depth you can play in, and the comfortable size?]"
-        ],
-        [
-          "Furniture",
-          "[TBD: how many chairs and stands do you need provided, and do you travel with your own?]"
-        ],
-        [
-          "Piano position",
-          "[TBD: where does the piano sit, and which way does the lid open, relative to the projection surface?]"
-        ],
-        [
-          "Dressing room",
-          "[TBD: what do you ask for? One room for five, water, and somewhere to warm up?]"
-        ]
+        ["Advance information required", "Before any projector is specified or hired, the presenter supplies two measurements: **surface width and height**, and **throw distance** from the projector position to that surface. Brightness and lens follow from these.", "P"],
+        ["Surface", "Cyclorama, front-projection screen, or a plain pale wall behind the ensemble. A suitable wall is preferred to a framed screen. [TBD: minimum width and height, and the aspect ratio your content is mastered in?]", "P"],
+        ["Projector, house or hired", "[TBD: minimum brightness you specify, and how it scales with surface area?] One unit per surface. Lens sized to throw by the supplier.", "P"],
+        ["Projector, ensemble-supplied", "4 × 3,500 ANSI lumens, [TBD: you wrote 1200x768. Projectors of this class are normally 1280x768 or 1280x800. Which is on the plate?]. Suited to a darkened room of modest size; not a substitute for a house machine in a large hall.", "E"],
+        ["Resolution", "[TBD: native resolution of your content, and what you specify for a hired projector?]", "-"],
+        ["Signal", "[TBD: HDMI? Cable run required from the media server position to the projector, and does a hire need to include an HDBaseT extender?]", "P"],
+        ["Media server and content", "Supplied and operated by the ensemble. Nothing on the projection side needs to be hired or staffed beyond the projector itself.", "E"],
+        ["Sightlines", "Image sits above and behind the ensemble. Verify from the first row and the extreme side seats at advance.", "-"]
+      ]
+    },
+    {
+      "n": "7",
+      "title": "Audio",
+      "rows": [
+        ["Programs without electronics", "No reinforcement. Five acoustic instruments.", "-"],
+        ["Programs with electronics", "[TBD: how many channels, what microphone on the piano, what you need from the house PA, and do you bring your own interface and microphones?]", "P/E"],
+        ["Speech", "[TBD: is a microphone required for spoken introductions from the stage, and above what room size?]", "P"],
+        ["Recording", "[TBD: do you require a board feed or house recording as standard, or is that negotiated per engagement?]", "P"]
+      ]
+    },
+    {
+      "n": "8",
+      "title": "Power",
+      "rows": [
+        ["At stage level", "[TBD: how many outlets, on how many circuits, and where relative to the piano and the ensemble?]", "P"],
+        ["Ensemble-supplied rig", "[TBD: total draw of the lighting and projection kit, and is a standard domestic supply sufficient?]", "P"]
+      ]
+    },
+    {
+      "n": "9",
+      "title": "Network and control",
+      "rows": [
+        ["Wireless", "A private wireless router at stage level, supplied and operated by the ensemble. House Wi-Fi is not used and is not required.", "E"],
+        ["Operation", "Lighting cues and video playback are triggered from the stage by a performer. **No operator is required to follow the score.**", "E"],
+        ["Venue restrictions", "Venues that prohibit non-house access points must advise at advance.", "-"]
+      ]
+    },
+    {
+      "n": "10",
+      "title": "Personnel furnished by the presenter",
+      "note": "Three cases. The applicable one is fixed at advance.",
+      "rows": [
+        ["Venue with no installed rig", "None. The ensemble loads in, rigs, operates and strikes its own equipment.", "-"],
+        ["Venue with a rig, no crew on the date", "One lighting technician, for load-in and focus only. Not required for the performance: once the rig is focused and a DMX line is available at stage level, the ensemble runs the cues.", "P"],
+        ["Theatre with a house crew", "House crew per standard practice for a visiting company: stage crew for load-in, a lighting operator where the ensemble is not patching DMX, and an audio operator for programs carrying electronics.", "P"],
+        ["Front of house", "House staff per standard practice. [TBD: do you require a merchandise table for recordings, and staffing for it?]", "P"]
+      ]
+    },
+    {
+      "n": "11",
+      "title": "Schedule",
+      "rows": [
+        ["Venue with no installed rig", "[TBD: hours required in the room before doors?]", "-"],
+        ["Venue with a rig", "[TBD: hours required, and how much of that is focus?]", "-"],
+        ["Theatre", "[TBD: hours required, and is a separate focus call needed the day before?]", "-"],
+        ["Rehearsal", "[TBD: do you need a stage rehearsal with lighting and video, and of what length?]", "-"],
+        ["Strike", "Immediately following the final performance.", "-"]
+      ]
+    },
+    {
+      "n": "12",
+      "title": "Dressing rooms and hospitality",
+      "rows": [
+        ["Rooms", "[TBD: what do you ask for? One room for five, lockable, with a mirror and access to a restroom?]", "P"],
+        ["Warm-up", "[TBD: a separate room for warm-up, and does the pianist need stage access?]", "P"],
+        ["Catering", "[TBD: still water at the stage, and anything else?]", "P"]
+      ]
+    },
+    {
+      "n": "13",
+      "title": "Advance",
+      "note": "Sent with the contract, these settle the rider in one exchange.",
+      "rows": [
+        ["Room", "Seating capacity, whether the room can be fully darkened, and at what hour the performance falls.", "P"],
+        ["Piano", "Make, model and size; dates of last tuning and last regulation.", "P"],
+        ["Lighting", "Rig inventory and plan, console, and whether a DMX line can be terminated at stage level.", "P"],
+        ["Projection", "Surface width and height, throw distance, installed projector if any, and available inputs.", "P"],
+        ["Crew", "Which personnel are available on the date, and for how many hours.", "P"],
+        ["Power", "Outlet positions and circuits at stage level.", "P"]
       ]
     }
-  ],
-  "questions": [
-    "What is the room, and roughly how many seats?",
-    "Can it be made fully dark, and at what time of day is the concert?",
-    "What piano is in the room, and when was it last tuned and regulated?",
-    "Is there a lighting rig, and can we patch into a DMX line?",
-    "Is there a projector, and what is on the wall behind the players?",
-    "Will a technician be available, and for how long?"
   ]
 }

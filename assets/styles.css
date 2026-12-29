@@ -8250,22 +8250,116 @@ html.after-curtain .tn-after { display: block; }
 }
 
 /* ------------------------------------------------------------
-   Technical requirements (technical.html)
+   Technical rider (technical.html)
 
-   A presenter arrives at this page with one question, and it is
-   not "what fixtures do you use": it is "do I have to hire
-   somebody". So the comparison table carries that answer on its
-   last row, set apart from the rest, and the three scenarios
-   below repeat it in full. Everything else on the page is for
-   the technical director they forward it to.
+   A document, not a web page: one column, numbered sections,
+   and a margin column carrying who furnishes each line. That
+   margin is what the presenter opens the rider for, so it is
+   on every row rather than explained once in a paragraph.
    ------------------------------------------------------------ */
 
-.tech-sub { max-width: 54ch; margin: -26px 0 32px; color: var(--papel-dim); }
-.tech-note { color: var(--papel-dim); font-size: 15px; }
+.rider .wrap { max-width: 980px; }
 
-/* an unanswered question, visible on purpose: the page goes up
-   before every number is known, and a blank reads as an oversight
-   while an amber marker reads as a thing still being settled. */
+/* --- masthead of the document --------------------------------------- */
+.rider-head { border-bottom: 2px solid var(--senal); padding-bottom: 20px; }
+.rider-org {
+  font-family: var(--texto); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--papel-dim);
+  margin: 0 0 10px;
+}
+.rider-title {
+  font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.05; letter-spacing: -0.015em; margin: 0; color: var(--papel);
+}
+.rider-rev {
+  font-family: var(--texto); font-size: 12px; letter-spacing: 0.08em;
+  color: var(--papel-mudo); margin: 10px 0 0;
+}
+.rider-stand {
+  font-family: var(--texto); font-size: 14.5px; line-height: 1.65;
+  color: var(--papel-medio); margin: 18px 0 0; max-width: 62ch;
+}
+
+/* --- who furnishes it ------------------------------------------------ */
+.who {
+  display: inline-block; min-width: 34px; padding: 2px 0 3px;
+  font-family: var(--texto); font-size: 10.5px; font-weight: 700;
+  letter-spacing: 0.1em; text-align: center; line-height: 1.3;
+  border: 1px solid currentColor; border-radius: 2px;
+}
+.who-p  { color: var(--senal); }
+.who-e  { color: #7FC8A9; }
+.who-pe { color: var(--papel-dim); }
+.who-n  { color: var(--papel-mudo); border-color: transparent; }
+
+.rider-key {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 36px;
+  margin: 26px 0 0; padding: 20px 22px;
+  border: 1px solid var(--filete); background: var(--foso);
+}
+.rider-key-row {
+  display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start;
+  font-family: var(--texto); font-size: 13px; line-height: 1.55;
+  color: var(--papel-medio);
+}
+@media (max-width: 720px) { .rider-key { grid-template-columns: 1fr; } }
+
+/* --- contents -------------------------------------------------------- */
+.rider-toc { margin: 34px 0 0; padding: 0 0 26px; border-bottom: 1px solid var(--filete); }
+.rider-toc ol {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px 30px;
+}
+.rider-toc a {
+  display: block; font-family: var(--texto); font-size: 13px; line-height: 1.5;
+  color: var(--papel-dim);
+}
+.rider-toc a:hover, .rider-toc a:focus-visible { color: var(--senal); }
+@media (max-width: 860px) { .rider-toc ol { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .rider-toc ol { grid-template-columns: 1fr; } }
+
+.rider-n {
+  display: inline-block; min-width: 2.2em;
+  font-variant-numeric: tabular-nums; color: var(--papel-mudo);
+}
+
+/* --- the sections ---------------------------------------------------- */
+.rider-sec { padding: 34px 0 6px; }
+.rider-sec + .rider-sec { border-top: 1px solid var(--filete); }
+.rider-h {
+  font-family: var(--texto); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--papel);
+  margin: 0 0 16px;
+}
+.rider-h .rider-n { color: var(--senal); }
+.rider-note {
+  font-family: var(--texto); font-size: 13.5px; line-height: 1.6; font-style: italic;
+  color: var(--papel-dim); margin: -6px 0 18px; max-width: 70ch;
+}
+
+.rider-dl { margin: 0; }
+.rider-row {
+  display: grid; grid-template-columns: 44px 210px 1fr; gap: 0 20px;
+  align-items: start; padding: 11px 0; border-top: 1px solid var(--filete);
+}
+.rider-row:first-child { border-top: 0; }
+.rider-row dt {
+  font-family: var(--texto); font-size: 13.5px; font-weight: 600;
+  line-height: 1.5; color: var(--papel-dim); margin: 0;
+}
+.rider-row dd {
+  font-family: var(--texto); font-size: 14.5px; line-height: 1.62;
+  color: var(--papel-medio); margin: 0; max-width: 72ch;
+}
+.rider-row dd strong { color: var(--papel); font-weight: 600; }
+@media (max-width: 760px) {
+  .rider-row { grid-template-columns: 44px 1fr; gap: 0 14px; }
+  .rider-row dd { grid-column: 2; padding-top: 4px; }
+}
+
+/* an unanswered item, visible on purpose: the rider goes out before
+   every number is known, and a blank reads as an oversight while an
+   amber marker reads as a thing still being settled */
 .tbd {
   display: inline; padding: 1px 7px 2px;
   border: 1px solid var(--senal); border-radius: 2px;
@@ -8275,150 +8369,23 @@ html.after-curtain .tn-after { display: block; }
 .tbd b { font-weight: 700; letter-spacing: 0.08em; font-size: 0.9em; }
 .tbd i { font-style: italic; color: var(--papel-dim); }
 
-/* --- the comparison ------------------------------------------------- */
-.tech-table-wrap { overflow-x: auto; }
-.tech-table {
-  width: 100%; border-collapse: collapse;
-  font-family: var(--texto); font-size: 14.5px; line-height: 1.6;
-}
-.tech-table th, .tech-table td {
-  text-align: left; vertical-align: top;
-  padding: 16px 18px; border-top: 1px solid var(--filete);
-}
-.tech-table thead th {
-  width: 26%; border-top: 2px solid var(--senal);
-  font-family: var(--display); font-weight: 400; font-size: 19px;
-  line-height: 1.2; color: var(--papel);
-}
-.tech-corner { width: 22%; border: 0 !important; }
-.tech-table tbody th {
-  font-weight: 600; font-size: 11px; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--papel-mudo); white-space: nowrap;
-}
-.tech-table tbody td { color: var(--papel-medio); }
-.tech-letter {
-  display: block; font-family: var(--texto); font-weight: 700;
-  font-size: 11px; letter-spacing: 0.18em; color: var(--senal);
-  margin-bottom: 6px;
-}
-/* the row that costs money */
-.tech-crew-row th, .tech-crew-row td {
-  border-top: 1px solid var(--filete-alto);
-  background: rgba(255, 196, 3, 0.05);
-}
-.tech-crew-row td { color: var(--papel); font-weight: 600; }
-
-@media (max-width: 860px) {
-  /* the table stops being a table: three stacked cards, each cell
-     carrying the row label it lost when the header column went */
-  .tech-table, .tech-table tbody, .tech-table tr, .tech-table td { display: block; width: auto; }
-  .tech-table thead, .tech-table tbody th { display: none; }
-  .tech-table tr { border-top: 2px solid var(--senal); padding: 4px 0 14px; }
-  .tech-table td { border: 0; padding: 12px 0 0; }
-  .tech-table td::before {
-    content: attr(data-label); display: block; margin-bottom: 4px;
-    font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--papel-mudo);
-  }
-  /* one card per scenario means reading down the columns, so the
-     table is rebuilt column-first with the names as the headings */
-  .tech-table-wrap { overflow: visible; }
-}
-
-/* --- the four constants --------------------------------------------- */
-.tech-needs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--filete); }
-.tech-need { background: var(--sala); padding: 26px 24px 28px; }
-.tech-need-h {
-  font-family: var(--display); font-weight: 400; font-size: 21px;
-  line-height: 1.2; margin: 0 0 10px; color: var(--papel);
-}
-.tech-need-b {
-  font-family: var(--texto); font-size: 14.5px; line-height: 1.65;
-  color: var(--papel-medio); margin: 0;
-}
-@media (max-width: 760px) { .tech-needs { grid-template-columns: 1fr; } }
-
-/* --- the three, in full --------------------------------------------- */
-.tech-sc-list { display: grid; gap: 30px; }
-.tech-sc { border: 1px solid var(--filete); padding: 28px 26px 24px; }
-.tech-sc-head { display: flex; gap: 18px; align-items: baseline; margin-bottom: 22px; }
-.tech-letter-big {
-  font-size: 13px; letter-spacing: 0.2em; margin: 0;
-  border: 1px solid var(--senal); padding: 6px 10px; line-height: 1;
-}
-.tech-sc-title {
-  font-family: var(--display); font-weight: 400; font-size: 27px;
-  line-height: 1.15; margin: 0 0 6px; color: var(--papel);
-}
-.tech-sc-venues {
-  font-family: var(--texto); font-size: 14.5px; line-height: 1.6;
-  color: var(--papel-dim); margin: 0; max-width: 60ch;
-}
-.tech-sc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-.tech-col .label { display: block; margin-bottom: 12px; color: var(--papel-mudo); }
-.tech-list { list-style: none; margin: 0; padding: 0; }
-.tech-list li {
-  position: relative; padding: 0 0 10px 18px;
-  font-family: var(--texto); font-size: 14.5px; line-height: 1.6;
+/* --- foot of the document -------------------------------------------- */
+.rider-foot {
+  margin-top: 34px; padding-top: 22px; border-top: 2px solid var(--senal);
+  font-family: var(--texto); font-size: 14px; line-height: 1.7;
   color: var(--papel-medio);
 }
-.tech-list li::before {
-  content: ""; position: absolute; left: 0; top: 9px;
-  width: 6px; height: 1px; background: var(--senal);
-}
-.tech-sc-foot { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--filete); }
-.tech-crew, .tech-sched {
-  font-family: var(--texto); font-size: 14.5px; line-height: 1.6;
-  color: var(--papel-medio); margin: 0 0 10px;
-}
-.tech-crew strong { color: var(--senal); }
-.tech-crew .label, .tech-sched .label {
-  display: block; margin-bottom: 6px; color: var(--papel-mudo);
-}
-.tech-sched { margin-bottom: 0; }
-@media (max-width: 760px) {
-  .tech-sc { padding: 22px 18px 20px; }
-  .tech-sc-cols { grid-template-columns: 1fr; gap: 22px; }
-}
+.rider-foot p { margin: 0 0 10px; }
+.rider-print { font-size: 12.5px; color: var(--papel-mudo); }
 
-/* --- the specification ---------------------------------------------- */
-.tech-spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 48px; }
-.tech-spec-h {
-  font-family: var(--texto); font-size: 11px; font-weight: 600;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--senal);
-  margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--filete-alto);
-}
-.tech-dl { margin: 0; }
-.tech-row {
-  display: grid; grid-template-columns: 150px 1fr; gap: 18px;
-  padding: 11px 0; border-bottom: 1px solid var(--filete);
-}
-.tech-row dt {
-  font-family: var(--texto); font-size: 13px; font-weight: 600;
-  color: var(--papel-dim); margin: 0;
-}
-.tech-row dd {
-  font-family: var(--texto); font-size: 14.5px; line-height: 1.6;
-  color: var(--papel-medio); margin: 0;
-}
-@media (max-width: 980px) { .tech-spec-grid { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .tech-row { grid-template-columns: 1fr; gap: 4px; } }
-
-/* --- the six questions ----------------------------------------------- */
-.tech-q { margin: 0; padding-left: 1.2em; }
-.tech-q li {
-  font-family: var(--texto); font-size: 15.5px; line-height: 1.6;
-  color: var(--papel-medio); padding: 9px 0; border-bottom: 1px solid var(--filete);
-}
-.tech-q li::marker { color: var(--senal); font-weight: 600; }
-
-/* --- printing --------------------------------------------------------
-   Presenters do not read this page: they forward it to a technical
-   director, who prints it. Print to paper, not to a photograph of a
-   dark website. */
+/* --- print -----------------------------------------------------------
+   The rider exists to be forwarded to a technical director, who prints
+   it. Print a document on paper, not a photograph of a dark website. */
 @media print {
-  .masthead, .colophon, .nav-strip, .tech-sub { display: none !important; }
-  .tech-sc, .tech-need, .tech-table { break-inside: avoid; }
-  .tech-spec-grid, .tech-needs { grid-template-columns: 1fr; }
-  .section { padding: 10px 0 !important; }
+  .masthead, .nav-strip, .colophon, .rider-toc, .rider-print { display: none !important; }
+  .rider .wrap { max-width: none; }
+  .section { padding: 0 !important; }
+  .rider-sec { break-inside: avoid; padding: 18px 0 2px; }
+  .rider-row { break-inside: avoid; }
+  .rider-key { background: none; }
 }
