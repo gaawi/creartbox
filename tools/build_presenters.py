@@ -20,7 +20,7 @@ import sys
 import unicodedata
 
 SITE = "https://creartbox.nyc"
-CSS = "assets/styles.css?v=222"
+CSS = "assets/styles.css?v=223"
 JS = "assets/site.js?v=65"
 REPERTOIRE = "data/repertoire.txt"
 CONTACT = "info@creartbox.nyc"

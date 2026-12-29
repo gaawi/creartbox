@@ -8252,10 +8252,10 @@ html.after-curtain .tn-after { display: block; }
 /* ------------------------------------------------------------
    Technical rider (technical.html)
 
-   A document, not a web page. One column, numbered sections,
-   and a print stylesheet that turns it into white paper,
-   because the copy that matters is the PDF a presenter
-   forwards to their technical director.
+   A document, not a web page: numbered sections, two columns on a
+   wide screen and on paper, and a print stylesheet that turns it
+   into white paper, because the copy that matters is the PDF a
+   presenter forwards to their technical director.
    ------------------------------------------------------------ */
 
 .rider .wrap { max-width: 860px; }
@@ -8285,18 +8285,22 @@ html.after-curtain .tn-after { display: block; }
 
 .rider-dl { margin: 24px 0 0; }
 
-.rider-sec { padding: 30px 0 4px; }
-.rider-sec + .rider-sec { border-top: 1px solid var(--filete); }
+.rider-sec { padding: 26px 0 4px; }
 .rider-h {
+  display: flex; align-items: baseline; gap: 10px;
   font-family: var(--texto); font-size: 15px; font-weight: 700;
-  letter-spacing: 0.02em; color: var(--papel); margin: 0 0 14px;
+  letter-spacing: 0.02em; color: var(--papel); margin: 0 0 16px;
+  padding-bottom: 9px; border-bottom: 1px solid var(--filete-alto);
 }
-.rider-h .rider-n { color: var(--senal); font-variant-numeric: tabular-nums; }
+.rider-h .rider-n {
+  color: var(--senal); font-size: 28px; font-weight: 700; line-height: 1;
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
 
 .rider-sub {
   font-family: var(--texto); font-size: 13.5px; font-weight: 600;
-  letter-spacing: 0.02em; color: var(--papel); margin: 20px 0 10px;
-  padding-bottom: 7px; border-bottom: 1px solid var(--filete); max-width: 74ch;
+  letter-spacing: 0.02em; color: var(--papel); margin: 22px 0 10px;
+  padding-bottom: 7px; border-bottom: 1px solid var(--filete);
 }
 .rider-sub:first-of-type { margin-top: 14px; }
 
@@ -8305,6 +8309,7 @@ html.after-curtain .tn-after { display: block; }
   color: var(--papel-medio); margin: 0 0 12px; max-width: 74ch;
 }
 .rider-ul { list-style: none; margin: 0 0 14px; padding: 0; max-width: 74ch; }
+
 .rider-ul li {
   position: relative; padding: 0 0 9px 20px;
   font-family: var(--texto); font-size: 15px; line-height: 1.68;
@@ -8344,6 +8349,24 @@ html.after-curtain .tn-after { display: block; }
    tools/render_rider.js prints this page with Chromium, so these rules
    are the PDF. Black on white, no furniture, nothing that breaks across
    a page boundary mid-item. */
+/* Two columns once there is width for them, the same shape as the PDF.
+   Not below 1000px: at a narrow measure two columns would be a word or
+   two a line. On a page that scrolls, columns cost something paper does
+   not — you read the left one down and come back up for the right — so
+   sections are kept whole and the break falls between them, which puts
+   it in the same place as the printed sheet. */
+@media (min-width: 1000px) {
+  .rider .wrap { max-width: 1160px; }
+  .rider-body {
+    column-count: 2; column-gap: 56px;
+    column-rule: 1px solid var(--filete);
+  }
+  .rider-sec { break-inside: avoid; }
+  .rider-sec:first-child { padding-top: 0; }
+  .rider-p, .rider-ul, .rider-sub { max-width: none; }
+  .rider-close, .rider-foot { max-width: 74ch; }
+}
+
 @media print {
   .masthead, .nav-strip, .colophon, .rider-dl { display: none !important; }
   .rider-logo { display: block; }
