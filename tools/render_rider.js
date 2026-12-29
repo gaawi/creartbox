@@ -23,10 +23,17 @@ const DATA = path.join(ROOT, "data", "technical.json");
 const OUT = path.join(ROOT, "downloads", "creartbox-technical-rider.pdf");
 const STAMP = path.join(ROOT, "downloads", "creartbox-technical-rider.sha1");
 
+// the running footer takes its address from the rider itself, so the two
+// cannot name different people
+const rider = JSON.parse(fs.readFileSync(DATA, "utf8"));
+const email = (rider.contactTop || [])
+  .filter(([k]) => /email/i.test(k))
+  .map(([, v]) => v.replace(/^\[([^\]]+)\].*$/, "$1"))[0] || "info@creartbox.nyc";
+
 const FOOT = `
   <div style="width:100%;font-family:Helvetica,Arial,sans-serif;font-size:8pt;
               color:#666;padding:0 14mm;display:flex;justify-content:space-between;">
-    <span>CreArtBox, Inc. &middot; Technical Rider &middot; info@creartbox.nyc</span>
+    <span>CreArtBox, Inc. &middot; Technical Rider &middot; ${email}</span>
     <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
   </div>`;
 
@@ -49,7 +56,7 @@ const FOOT = `
     displayHeaderFooter: true,
     headerTemplate: "<span></span>",
     footerTemplate: FOOT,
-    margin: { top: "16mm", bottom: "16mm", left: "16mm", right: "16mm" },
+    margin: { top: "14mm", bottom: "15mm", left: "16mm", right: "16mm" },
   });
   await browser.close();
 

@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo_block                                       # noqa: E402
 
 SITE = "https://creartbox.nyc"
-CSS = "assets/styles.css?v=211"
+CSS = "assets/styles.css?v=215"
 JS = "assets/site.js?v=65"
 DATA = "data/technical.json"
 OUT = "technical.html"
@@ -55,8 +55,9 @@ def texts(data):
     for s in data["sections"]:
         where = "%s. %s" % (s["n"], s["title"])
         for block in s["blocks"]:
-            if "p" in block:
-                yield where, block["p"]
+            for key in ("p", "sub"):
+                if key in block:
+                    yield where, block[key]
             for line in block.get("ul", []):
                 yield where, line
 
@@ -182,6 +183,8 @@ def foot():
 def block_html(block):
     if "p" in block:
         return '        <p class="rider-p">%s</p>' % inline(block["p"])
+    if "sub" in block:
+        return '        <h3 class="rider-sub">%s</h3>' % inline(block["sub"])
     items = "\n".join('          <li>%s</li>' % inline(x) for x in block["ul"])
     return '        <ul class="rider-ul">\n%s\n        </ul>' % items
 
@@ -196,7 +199,10 @@ def section_block(s):
 
 
 def page(data):
-    contact = "<br>\n        ".join(inline(x) for x in data["contactLines"])
+    who = "\n".join(
+        '        <div class="rider-who-row"><dt>{k}</dt><dd>{v}</dd></div>'.format(
+            k=inline(k), v=inline(v)) for k, v in data["contactTop"])
+    tail = "<br>\n        ".join(inline(x) for x in data["footLines"])
     return (head("Technical Rider · CreArtBox", DESCRIPTION) + """
 <section class="section rider">
   <div class="wrap">
@@ -204,6 +210,9 @@ def page(data):
     <header class="rider-head">
       <h1 class="rider-title">{doc}</h1>
       <p class="rider-rev">{rev}</p>
+      <dl class="rider-who">
+{who}
+      </dl>
       <p class="rider-dl"><a class="btn btn-s" href="{pdf}" download>Download as PDF <span class="ar">&#8595;</span></a></p>
     </header>
 
@@ -212,15 +221,14 @@ def page(data):
     </div>
 
     <footer class="rider-foot">
-      <p class="rider-foot-h">Technical contact</p>
-      <p>{contact}</p>
+      <p>{tail}</p>
     </footer>
 
   </div>
 </section>
 """.format(doc=inline(data["docTitle"]), rev=inline(data["revision"]), pdf=PDF,
-           sections="\n".join(section_block(s) for s in data["sections"]),
-           contact=contact)
+           who=who, sections="\n".join(section_block(s) for s in data["sections"]),
+           tail=tail)
             + foot())
 
 

@@ -1,28 +1,38 @@
 {
   "_README": [
-    "The technical rider, built by tools/build_technical.py into technical.html.",
+    "The technical rider, built by tools/build_technical.py into technical.html",
+    "and, by tools/render_rider.js, into downloads/creartbox-technical-rider.pdf.",
     "",
     "Each section is a list of blocks, in the order they appear:",
-    "  {\"p\":  \"a paragraph\"}",
-    "  {\"ul\": [\"a bullet\", \"another bullet\"]}",
+    "  {\"p\":   \"a paragraph\"}",
+    "  {\"sub\": \"a sub-heading, such as an Option A / Option B split\"}",
+    "  {\"ul\":  [\"a bullet\", \"another bullet\"]}",
     "",
-    "A section can open with a paragraph, carry a list, and close with more",
-    "paragraphs: the order in the file is the order on the page.",
+    "The order in the file is the order on the page: a section can open with a",
+    "paragraph, carry a sub-heading and a list, and close with more paragraphs.",
     "",
     "Anything still to be settled can be written as [TBD: the question]. It",
     "renders as an amber marker so it cannot be published unseen, and the",
     "generator counts them and prints where they are.",
     "",
-    "Inline markup in any text: **bold**, *italic*, [label](url)."
+    "Inline markup in any text: **bold**, *italic*, [label](url).",
+    "",
+    "After editing, run both:",
+    "  python3 tools/build_technical.py && node tools/render_rider.js"
   ],
 
-  "docTitle": "CreArtBox &#8212; Technical Rider",
+  "docTitle": "CreArtBox — Technical Rider",
   "revision": "December 2026",
-  "contact": "info@creartbox.nyc",
-  "contactLines": [
-    "[info@creartbox.nyc](mailto:info@creartbox.nyc)",
-    "[creartbox.nyc](https://creartbox.nyc/)",
-    "CreArtBox, Inc. &#183; New York"
+
+  "contactTop": [
+    ["Technical Director", "Guillermo Laporta"],
+    ["Email", "[guillermo@creartbox.nyc](mailto:guillermo@creartbox.nyc)"],
+    ["Phone", "[+1 (646) 287-3158](tel:+16462873158)"]
+  ],
+
+  "footLines": [
+    "CreArtBox, Inc.",
+    "New York · [creartbox.nyc](https://creartbox.nyc/)"
   ],
 
   "sections": [
@@ -32,8 +42,7 @@
       "blocks": [
         {"ul": [
           "Flute, violin, viola, cello and piano.",
-          "Depending on the program, CreArtBox also travels as a trio or quartet.",
-          "The flutist serves as the ensemble's technical director."
+          "Depending on the program, CreArtBox also travels as a trio or quartet."
         ]}
       ]
     },
@@ -45,7 +54,7 @@
           "4 armless chairs.",
           "4 music stands."
         ]},
-        {"p": "Drawing on our experience performing in a wide variety of venues, we can suggest alternative arrangements for both musicians and audience seating to create a more immersive experience and make the best use of video projections, depending on the space."}
+        {"p": "Note: We can study the venue together with the presenter and explore different seating arrangements for both musicians and audience, taking into account the venue's experience, acoustics and projection possibilities."}
       ]
     },
     {
@@ -53,7 +62,7 @@
       "title": "Piano",
       "blocks": [
         {"ul": [
-          "Steinway Model B or equivalent grand piano.",
+          "Steinway Model B or larger, or an equivalent grand piano.",
           "Tuned on the day of the performance.",
           "Adjustable piano bench."
         ]}
@@ -64,29 +73,60 @@
       "title": "Lighting",
       "blocks": [
         {"p": "CreArtBox adapts its lighting design to the venue's existing equipment."},
+        {"sub": "Option A — House lighting (preferred)"},
         {"ul": [
-          "House lighting system preferred.",
-          "DMX connection at stage level, when available.",
-          "The flutist can trigger lighting and video cues from the stage using QLab Remote. However, we prefer to work with a lighting technician and a classical musician who can follow the score and trigger cues.",
-          "For venues without a lighting system, CreArtBox can provide 8 PAR 16 fixtures and 8 ADJ Dotz Par LED fixtures. Associated transportation costs, including additional checked baggage or rental vehicle expenses, must be covered by the presenter."
-        ]}
+          "4 × Fresnel or LED wash fixtures for front lighting.",
+          "4 × ETC Source Four (Lekos) or equivalent for musician specials.",
+          "4 × RGBW LED PAR fixtures for side lighting.",
+          "4 × RGBW LED PAR fixtures for backlighting.",
+          "Dimmable house lights.",
+          "DMX connection at stage level.",
+          "A house lighting technician to assist with setup, patching and focusing."
+        ]},
+        {"p": "The equipment listed above is a reference rather than a strict requirement. If the venue has fewer or different fixtures, we can adapt the lighting design accordingly."},
+        {"sub": "Option B — CreArtBox lighting equipment"},
+        {"p": "For venues without a suitable lighting system, CreArtBox can provide:"},
+        {"ul": [
+          "8 × PAR 16 fixtures, positioned around the musicians using microphone stands or compact lighting stands.",
+          "8 × ADJ Dotz Par LED fixtures, positioned directly on the stage floor.",
+          "Cables and lighting control equipment."
+        ]},
+        {"p": "This lighting setup requires no overhead rigging. All fixtures are installed at stage level and integrated into the stage setup."},
+        {"p": "Associated transportation costs, including additional checked baggage or rental vehicle expenses, must be covered by the presenter."}
       ]
     },
     {
       "n": "5",
       "title": "Video Projection",
       "blocks": [
-        {"p": "CreArtBox's visuals can be adapted to a wide variety of spaces and projection surfaces."},
+        {"p": "CreArtBox concerts can be presented without video projections, in a traditional chamber music concert format."},
+        {"sub": "Option A — Architectural projection"},
+        {"p": "For concert halls, churches and other venues where projections can be integrated into the architecture."},
         {"ul": [
-          "Minimum 3,000 ANSI lumens per projector; 4,000 or more preferred.",
-          "Larger projection surfaces may require brighter projectors.",
-          "Up to four projectors can be connected to the ensemble's computer.",
-          "Projection surfaces can include screens, cycloramas or plain walls.",
-          "Full blackout is required for programs with projections, except for mandatory safety lighting."
+          "4 × projectors, minimum 4,000 ANSI lumens each.",
+          "Tripods, compact stands or tables for projector placement.",
+          "HDMI connections from each projector to a central computer position.",
+          "Full blackout, except for mandatory safety lighting."
         ]},
-        {"p": "CreArtBox provides all video content, playback software and media control equipment."},
-        {"p": "If necessary, the ensemble can provide up to four 3,500-lumen projectors. Associated transportation costs must be covered by the presenter."},
-        {"p": "Programs without projections can also be presented by prior arrangement."}
+        {"p": "Projectors are usually positioned behind the audience or along the sides of the venue, depending on the surfaces used. They must be movable so that we can determine their placement during setup."},
+        {"p": "Projections are directed onto walls and ceilings rather than screens. A single projector may be sufficient in some venues, but multiple projectors allow us to create a more immersive experience. When setup time allows, we use video mapping."},
+        {"p": "If necessary, CreArtBox can provide four 3,500 ANSI lumen projectors. Associated transportation costs must be covered by the presenter."},
+        {"sub": "Option B — Theatre projection"},
+        {"p": "For theatres with an existing cyclorama."},
+        {"ul": [
+          "1 × projector, minimum 8,000 ANSI lumens.",
+          "Minimum native resolution: 1920 × 1080.",
+          "Appropriate projection lens to cover the cyclorama.",
+          "Cyclorama positioned upstage, behind the musicians.",
+          "HDMI connection to the central computer position.",
+          "Full blackout, except for mandatory safety lighting."
+        ]},
+        {"sub": "Playback and operation — Both options"},
+        {"ul": [
+          "CreArtBox provides the central computer, private Wi-Fi router, QLab, video content and mapping software.",
+          "When compatible with the production, MiniMad units are preferred to avoid long HDMI cable runs throughout the venue."
+        ]},
+        {"p": "Video cues can be triggered from the stage using QLab Remote or, preferably, by a classical musician who can follow the score during the performance."}
       ]
     },
     {
@@ -102,43 +142,6 @@
     },
     {
       "n": "7",
-      "title": "Power and Connectivity",
-      "blocks": [
-        {"ul": [
-          "Power outlets at stage level.",
-          "HDMI connections for video projection.",
-          "DMX connection for lighting control, where available.",
-          "No internet connection is required."
-        ]},
-        {"p": "CreArtBox provides its own computer, playback system and wireless control network."}
-      ]
-    },
-    {
-      "n": "8",
-      "title": "Technical Personnel",
-      "blocks": [
-        {"p": "Technical personnel requirements depend on the venue, available equipment and program."}
-      ]
-    },
-    {
-      "n": "9",
-      "title": "Schedule",
-      "blocks": [
-        {"p": "Load-in, technical setup and rehearsal times will be agreed with the presenter in advance."}
-      ]
-    },
-    {
-      "n": "10",
-      "title": "Hospitality",
-      "blocks": [
-        {"ul": [
-          "Dressing room with restroom access.",
-          "Drinking water for the musicians."
-        ]}
-      ]
-    },
-    {
-      "n": "11",
       "title": "Technical Advance",
       "blocks": [
         {"p": "Please provide the following information before the engagement:"},
@@ -147,7 +150,6 @@
           "Piano make and model.",
           "Lighting equipment inventory.",
           "Projector specifications.",
-          "Projection surface dimensions and throw distance.",
           "Blackout capabilities.",
           "Available technical personnel."
         ]},

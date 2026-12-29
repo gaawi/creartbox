@@ -8269,7 +8269,17 @@ html.after-curtain .tn-after { display: block; }
   font-family: var(--texto); font-size: 13px; letter-spacing: 0.06em;
   color: var(--papel-dim); margin: 10px 0 0;
 }
-.rider-dl { margin: 22px 0 0; }
+.rider-who {
+  margin: 20px 0 0; display: grid; gap: 4px;
+  font-family: var(--texto); font-size: 14px; line-height: 1.6;
+}
+.rider-who-row { display: grid; grid-template-columns: 148px 1fr; gap: 14px; }
+.rider-who dt { color: var(--papel-mudo); margin: 0; }
+.rider-who dd { color: var(--papel-medio); margin: 0; }
+.rider-who a { color: var(--senal); }
+@media (max-width: 480px) { .rider-who-row { grid-template-columns: 1fr; gap: 0; } }
+
+.rider-dl { margin: 24px 0 0; }
 
 .rider-sec { padding: 30px 0 4px; }
 .rider-sec + .rider-sec { border-top: 1px solid var(--filete); }
@@ -8278,6 +8288,13 @@ html.after-curtain .tn-after { display: block; }
   letter-spacing: 0.02em; color: var(--papel); margin: 0 0 14px;
 }
 .rider-h .rider-n { color: var(--senal); font-variant-numeric: tabular-nums; }
+
+.rider-sub {
+  font-family: var(--texto); font-size: 13.5px; font-weight: 600;
+  letter-spacing: 0.02em; color: var(--papel); margin: 20px 0 10px;
+  padding-bottom: 7px; border-bottom: 1px solid var(--filete); max-width: 74ch;
+}
+.rider-sub:first-of-type { margin-top: 14px; }
 
 .rider-p {
   font-family: var(--texto); font-size: 15px; line-height: 1.68;
@@ -8328,11 +8345,20 @@ html.after-curtain .tn-after { display: block; }
   .rider .wrap { max-width: none; padding: 0; }
   .section { padding: 0 !important; }
 
-  .rider-title, .rider-h, .rider-p strong, .rider-ul li strong { color: #000 !important; }
+  .rider-title, .rider-h, .rider-sub, .rider-p strong, .rider-ul li strong { color: #000 !important; }
+  .rider-who dd, .rider-who a { color: #1a1a1a !important; }
+  .rider-who dt { color: #555 !important; }
+  .rider-sub { border-color: #999 !important; }
   .rider-p, .rider-ul li, .rider-foot { color: #1a1a1a !important; }
   .rider-rev, .rider-foot-h { color: #555 !important; }
   .rider-h .rider-n, .rider-foot a { color: #000 !important; }
-  .rider-ul li::before { background: #000 !important; }
+  /* on screen the bullet dash is a 1px background rule; the PDF is
+     printed with backgrounds off, which would drop it, so on paper
+     it becomes a real character */
+  .rider-ul li::before {
+    content: "\2013"; background: none !important;
+    width: auto; height: auto; top: 0; color: #000 !important;
+  }
   .rider-head, .rider-foot { border-color: #000 !important; }
   .rider-sec + .rider-sec { border-color: #ccc !important; }
   .tbd { color: #000 !important; border-color: #000 !important; }
@@ -8340,12 +8366,21 @@ html.after-curtain .tn-after { display: block; }
 
   .rider-title { font-size: 24pt; }
   .rider-h { font-size: 11.5pt; margin-top: 2pt; }
+  .rider-sub { font-size: 10pt; margin: 12pt 0 6pt; max-width: none; break-after: avoid; }
+  .rider-who { font-size: 9.5pt; margin-top: 10pt; }
   .rider-p, .rider-ul, .rider-ul li { font-size: 10pt; line-height: 1.5; }
   /* the page margins set the measure; a ch-based max-width would be
      computed against two different font sizes and wrap the bullets
      wider than the paragraphs */
   .rider-p, .rider-ul { max-width: none; }
-  .rider-sec { padding: 14pt 0 2pt; break-inside: avoid; }
+  /* a whole section is too big to keep together: forcing it leaves half
+     a page blank. Keep the pieces whole instead, and never leave a
+     heading stranded at the foot of a page. */
+  .rider-sec { padding: 11pt 0 2pt; }
+  .rider-head { padding-bottom: 12pt; }
+  .rider-foot { margin-top: 18pt; padding-top: 10pt; font-size: 10pt; }
+  .rider-h, .rider-sub { break-after: avoid; }
+  .rider-ul { break-before: avoid; }
   .rider-ul li, .rider-p { break-inside: avoid; }
   .rider-foot { break-inside: avoid; }
   a[href]::after { content: none !important; }
