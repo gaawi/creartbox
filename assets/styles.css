@@ -8371,33 +8371,44 @@ html.after-curtain .tn-after { display: block; }
   .tbd { color: #000 !important; border-color: #000 !important; }
   .tbd i { color: #444 !important; }
 
-  /* Two pages. A presenter forwards this to a technical director who
-     reads it next to a plan of their own room, so it is set tight:
-     short leading, small gaps between items, and the measure left to
-     the page margins. A ch-based max-width would be computed against
-     two different font sizes and wrap the bullets wider than the
-     paragraphs. */
-  .rider-logo { width: 34mm; height: auto; margin: 0 0 7pt; }
-  .rider-title { font-size: 17pt; letter-spacing: -0.01em; }
-  .rider-rev { font-size: 8.5pt; margin-top: 3pt; }
-  .rider-who { font-size: 8.5pt; margin-top: 7pt; gap: 1pt; }
-  .rider-who-row { grid-template-columns: 90pt 1fr; gap: 8pt; }
-  .rider-head { padding-bottom: 7pt; }
+  /* ONE PAGE.
+     The masthead and the closing block run the full width; everything
+     between them flows down one column and up the next. Two columns,
+     not one: the whole rider on a single sheet in one column would need
+     the body at about 6.8pt, where two columns hold it at 8. The narrow
+     measure is what buys the size back. A ch-based max-width would be
+     computed against two different font sizes and wrap the bullets
+     wider than the paragraphs, so the column sets the measure. */
+  .rider-body {
+    column-count: 2; column-gap: 7mm;
+    /* balance, not auto: auto runs the first column to the full height
+       of the page and pushes the closing block onto a second sheet.
+       Balanced, both columns end level and leave it room. */
+    column-rule: 0.4pt solid #ddd; column-fill: balance;
+  }
 
-  .rider-h { font-size: 10pt; margin: 0 0 4pt; }
-  .rider-sub { font-size: 9pt; margin: 6pt 0 3pt; padding-bottom: 2pt; max-width: none; }
-  .rider-p, .rider-ul, .rider-ul li { font-size: 9pt; line-height: 1.4; }
+  .rider-logo { width: 30mm; height: auto; margin: 0 0 5pt; }
+  .rider-title { font-size: 14pt; letter-spacing: -0.01em; }
+  .rider-rev { font-size: 7.5pt; margin-top: 2pt; }
+  .rider-who { font-size: 7.5pt; margin-top: 5pt; gap: 0; }
+  .rider-who-row { grid-template-columns: 76pt 1fr; gap: 7pt; }
+  .rider-head { padding-bottom: 5pt; }
+
+  .rider-sec:first-child { padding-top: 0; }
+  .rider-sec { padding: 5pt 0 1pt; }
+  .rider-h { font-size: 8.5pt; margin: 0 0 3pt; }
+  .rider-sub { font-size: 8pt; margin: 5pt 0 2pt; padding-bottom: 1.5pt; max-width: none; }
+  .rider-p, .rider-ul, .rider-ul li { font-size: 8pt; line-height: 1.33; }
   .rider-p, .rider-ul { max-width: none; }
-  .rider-p { margin-bottom: 4pt; }
-  .rider-ul { margin-bottom: 5pt; }
-  .rider-ul li { padding: 0 0 2pt 12pt; }
-  .rider-sec { padding: 7pt 0 1pt; }
-  .rider-close { margin-top: 9pt; }
-  .rider-foot { margin-top: 9pt; padding-top: 6pt; font-size: 9pt; line-height: 1.5; }
+  .rider-p { margin-bottom: 3pt; }
+  .rider-ul { margin-bottom: 3pt; }
+  .rider-ul li { padding: 0 0 1.5pt 10pt; }
 
-  /* a whole section is too big to keep together: forcing it leaves
-     half a page blank. Keep the pieces whole instead, and never leave
-     a heading stranded at the foot of a page. */
+  .rider-close { margin-top: 6pt; font-size: 8pt; }
+  .rider-foot { margin-top: 4pt; padding-top: 4pt; font-size: 8pt; line-height: 1.4; }
+
+  /* nothing splits across the column break mid-item, and a heading is
+     never the last thing in a column */
   .rider-h, .rider-sub { break-after: avoid; }
   .rider-ul { break-before: avoid; }
   .rider-ul li, .rider-p, .rider-foot { break-inside: avoid; }

@@ -29,13 +29,28 @@ const STAMP = path.join(ROOT, "downloads", "creartbox-technical-rider.sha1");
 // back to the default face). So the footer carries the page number
 // alone, where a neutral face at 8pt in the corner passes unnoticed,
 // and every word of the rider stays in the site's own Archivo. The
-// address a presenter needs is in the masthead on the first page and in
-// the closing block on the last, both of them set in it.
+// address a presenter needs is in the masthead and in the closing
+// block, both of them set in it.
 const FOOT = `
   <div style="width:100%;font-family:Helvetica,Arial,sans-serif;font-size:8pt;
-              color:#777;padding:0 15mm;text-align:right;">
+              color:#777;padding:0 12mm;text-align:right;">
     <span class="pageNumber"></span> / <span class="totalPages"></span>
   </div>`;
+
+const PAPER = {
+  format: "Letter",
+  printBackground: false,
+  margin: { top: "11mm", bottom: "11mm", left: "12mm", right: "12mm" },
+};
+
+// Chromium will not say how many pages it made, so read it back off the
+// page tree. On anything unexpected, say two, which only means the
+// footer is drawn.
+function pageCount(buf) {
+  const counts = [...buf.toString("latin1").matchAll(/\/Count\s+(\d+)/g)]
+    .map((m) => Number(m[1]));
+  return counts.length ? Math.max(...counts) : 2;
+}
 
 (async () => {
   if (!fs.existsSync(PAGE)) {
@@ -54,20 +69,27 @@ const FOOT = `
   await page.waitForFunction(
     () => Array.from(document.images).every((i) => i.complete && i.naturalWidth > 0),
     null, { timeout: 15000 });
-  await page.pdf({
-    path: OUT,
-    format: "Letter",
-    printBackground: false,
-    displayHeaderFooter: true,
-    headerTemplate: "<span></span>",
-    footerTemplate: FOOT,
-    margin: { top: "13mm", bottom: "14mm", left: "15mm", right: "15mm" },
-  });
+  // A page number on a one-page rider is noise, and dropping the footer
+  // drops the one typeface in the document that is not the site's. So
+  // print it bare, and only if the rider has outgrown a single sheet
+  // print it again with the numbering.
+  let pdf = await page.pdf(PAPER);
+  const pages = pageCount(pdf);
+  if (pages > 1) {
+    pdf = await page.pdf({
+      ...PAPER,
+      displayHeaderFooter: true,
+      headerTemplate: "<span></span>",
+      footerTemplate: FOOT,
+    });
+  }
+  fs.writeFileSync(OUT, pdf);
   await browser.close();
 
   const hash = crypto.createHash("sha1").update(fs.readFileSync(DATA)).digest("hex");
   fs.writeFileSync(STAMP, hash + "\n");
 
-  const kb = (fs.statSync(OUT).size / 1024).toFixed(0);
-  console.log(`wrote downloads/creartbox-technical-rider.pdf (${kb} KB)`);
+  const kb = (pdf.length / 1024).toFixed(0);
+  console.log(`wrote downloads/creartbox-technical-rider.pdf (${pages} page(s), ${kb} KB)`
+    + (pages > 1 ? ", numbered" : ""));
 })();
