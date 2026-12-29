@@ -27,6 +27,11 @@ FOOT = [("news.html", "News"), ("presenters.html", "For presenters"),
 # in the footer, under Program, next to the calendar it belongs with
 FOOT_PROGRAM = [("classical-concerts-nyc.html", "Coming to a concert"),
                 ("discography.html", "Recordings")]
+# in the footer, directly behind "For presenters": the technical page is
+# the second thing a presenter opens, and anchoring it on About like the
+# rest of FOOT would file it between About and News, away from the page
+# it belongs to
+FOOT_PRESENTERS = [("technical.html", "Technical requirements")]
 # inside a submenu, after an item that is already there:
 #   (the submenu link to sit behind, the page, the label)
 SUBMENU = [("media.html#audio", "discography.html", "Recordings")]
@@ -40,6 +45,8 @@ MULTI = re.compile(
 
 ABOUT_LI = re.compile(r'<li><a href="((?:\.\./)*)about\.html">About</a></li>')
 CALENDAR_LI = re.compile(r'<li><a href="((?:\.\./)*)concerts\.html">Calendar</a></li>')
+PRESENTERS_LI = re.compile(
+    r'<li><a href="((?:\.\./)*)presenters\.html">For presenters</a></li>')
 
 
 def has_nav(src, page, item):
@@ -105,6 +112,15 @@ def add_submenu(src, after, page, item):
     return src[:m.end()] + "\n" + pad + link + src[m.end():]
 
 
+def add_foot_presenters(src, page, item):
+    if has_foot(src, page, item):
+        return src
+    return PRESENTERS_LI.sub(
+        lambda m: m.group(0) + '<li><a href="{}{}">{}</a></li>'.format(
+            m.group(1), page, item),
+        src, count=1)
+
+
 def add_foot_program(src, page, item):
     if has_foot(src, page, item):
         return src
@@ -133,6 +149,8 @@ def main():
             out = add_nav(out, page, item)
         for page, item in FOOT:
             out = add_foot(out, page, item)
+        for page, item in FOOT_PRESENTERS:
+            out = add_foot_presenters(out, page, item)
         for page, item in FOOT_PROGRAM:
             out = add_foot_program(out, page, item)
         for after, page, item in SUBMENU:
