@@ -370,7 +370,7 @@ def booking_page():
     programs = "\n".join(program_block(p) for p in PROGRAMS)
     past, past_n = past_programs_block()
     about = "\n      ".join("<p>%s</p>" % p for p in ABOUT)
-    return (head("For presenters &#183; CreArtBox",
+    return (head("For presenters · CreArtBox",
                  "Programmes on offer, the players, materials to download, and "
                  "who to write to about a date and a fee.",
                  SITE + "/presenters.html")
@@ -518,7 +518,7 @@ def repertoire_page():
             '        <ul class="rep-works">\n{items}\n        </ul>\n'
             '      </div>'.format(c=composer, items=items))
 
-    return (head("Repertoire &#183; CreArtBox",
+    return (head("Repertoire · CreArtBox",
                  "Every work CreArtBox has played, by composer: %d works by %d composers."
                  % (works, len(groups)),
                  SITE + "/repertoire.html")

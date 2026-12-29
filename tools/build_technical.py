@@ -273,7 +273,7 @@ def spec_block(spec):
 def page(data):
     contact = data["contact"]
     subject = "Technical%20requirements"
-    return (head(data["title"] + " &#183; CreArtBox", DESCRIPTION) + """
+    return (head(data["title"] + " · CreArtBox", DESCRIPTION) + """
 <section class="section" id="top">
   <div class="wrap two-col">
     <div>
